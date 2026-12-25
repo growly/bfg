@@ -1,0 +1,2 @@
+klayout==0.30.14
+protobuf==7.37.1

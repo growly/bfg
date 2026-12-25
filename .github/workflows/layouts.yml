@@ -1,0 +1,174 @@
+# Publishes the pictures of layouts drawn by CI to GitHub Pages, and comments on
+# the pull requests they belong to. See scripts/layouts/README.md.
+#
+# This is separate from CI because workflow_run workflows always run from the
+# default branch. That is the only branch which may deploy to Pages by default,
+# and it means that code from other branches never runs with write permissions.
+name: Layouts
+
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+
+permissions: {}
+
+env:
+  SHA: ${{ github.event.workflow_run.head_sha }}
+
+jobs:
+  # Pages are kept on the gh-pages branch, as a single commit so that old
+  # pictures don't accumulate in its history.
+  store:
+    if: >-
+      github.event.workflow_run.event == 'push' &&
+      github.event.workflow_run.conclusion != 'cancelled' &&
+      github.event.workflow_run.head_repository.full_name == github.repository
+    runs-on: self-hosted
+    permissions:
+      contents: write
+      actions: read
+    outputs:
+      stored: ${{ steps.store.outputs.stored }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: layouts-*
+          path: ${{ runner.temp }}/results
+          run-id: ${{ github.event.workflow_run.id }}
+          github-token: ${{ github.token }}
+
+      - name: Add to the gallery
+        id: store
+        env:
+          BRANCH: ${{ github.event.workflow_run.head_branch }}
+          SUBJECT: ${{ github.event.workflow_run.head_commit.message }}
+          DATE: ${{ github.event.workflow_run.created_at }}
+          RUN_URL: ${{ github.event.workflow_run.html_url }}
+          MAIN_BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          set -euo pipefail
+          if [ -z "$(find "$RUNNER_TEMP/results" -name '*.json' 2>/dev/null)" ]; then
+            echo "CI drew no layouts, probably because the build failed."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rev-list --topo-order --skip=1 --max-count=1000 "$SHA" \
+            > "$RUNNER_TEMP/ancestors"
+
+          # Another run might push first, in which case start again from that.
+          for attempt in 1 2 3 4 5; do
+            git ls-remote --heads origin > "$RUNNER_TEMP/heads"
+            sed 's#.*refs/heads/##' "$RUNNER_TEMP/heads" > "$RUNNER_TEMP/branches"
+            old=$(awk '$2 == "refs/heads/gh-pages" {print $1}' "$RUNNER_TEMP/heads")
+            site="$RUNNER_TEMP/site-$attempt"
+            if [ -n "$old" ]; then
+              git fetch --depth 1 origin "$old"
+              git worktree add --detach "$site" "$old"
+            else
+              git worktree add --detach --no-checkout "$site"
+            fi
+            python3 scripts/layouts/gallery.py add \
+              --site "$site" --results "$RUNNER_TEMP/results" \
+              --sha "$SHA" --branch "$BRANCH" --subject "$SUBJECT" \
+              --date "$DATE" --run_url "$RUN_URL" \
+              --ancestors "$RUNNER_TEMP/ancestors" \
+              --live_branches "$RUNNER_TEMP/branches" \
+              --main_branch "$MAIN_BRANCH"
+            git -C "$site" add --all --force .
+            commit=$(git commit-tree -m "layouts up to $SHA" \
+              "$(git -C "$site" write-tree)")
+            if git push --force-with-lease="refs/heads/gh-pages:$old" \
+                origin "$commit:refs/heads/gh-pages"; then
+              echo "stored=true" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            sleep $((attempt * 5))
+          done
+          echo "::error::Could not push to gh-pages"
+          exit 1
+
+  deploy:
+    needs: store
+    if: needs.store.outputs.stored == 'true'
+    runs-on: self-hosted
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    # A run that is skipped because a newer one is waiting loses nothing: each
+    # deploys everything stored so far.
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: gh-pages
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+      - id: deploy
+        uses: actions/deploy-pages@v4
+
+  # A push is commented on once it is stored. When a pull request is opened for
+  # a commit that was pushed earlier, that happens here too.
+  comment:
+    needs: store
+    if: >-
+      !cancelled() && needs.store.result != 'failure' &&
+      github.event.workflow_run.head_repository.full_name == github.repository
+    runs-on: self-hosted
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Comment on pull requests
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          OWNER: ${{ github.repository_owner }}
+          NAME: ${{ github.event.repository.name }}
+        run: |
+          set -euo pipefail
+          if ! git ls-remote --exit-code --heads origin gh-pages; then
+            exit 0
+          fi
+          git fetch --depth 1 origin gh-pages
+          git worktree add --detach "$RUNNER_TEMP/site" FETCH_HEAD
+          marker='<!-- layouts -->'
+          {
+            echo "$marker"
+            python3 scripts/layouts/gallery.py comment \
+              --site "$RUNNER_TEMP/site" --sha "$SHA" \
+              --page_url "https://$OWNER.github.io/$NAME" \
+              --image_url "https://raw.githubusercontent.com/$REPO/gh-pages/img"
+          } > comment.md
+          if [ "$(wc -l < comment.md)" -le 1 ]; then
+            echo "No layouts are stored for $SHA."
+            exit 0
+          fi
+          # Skip pull requests that have moved on to a newer commit.
+          gh api "repos/$REPO/commits/$SHA/pulls" \
+            --jq ".[] | select(.state == \"open\" and .head.sha == \"$SHA\") | .number" |
+          while read -r number; do
+            id=$(gh api --paginate "repos/$REPO/issues/$number/comments" \
+              --jq ".[] | select(.user.login == \"github-actions[bot]\" and (.body | startswith(\"$marker\"))) | .id" |
+              sed -n 1p)
+            if [ -n "$id" ]; then
+              gh api --method PATCH "repos/$REPO/issues/comments/$id" \
+                -F body=@comment.md --silent
+            else
+              gh api --method POST "repos/$REPO/issues/$number/comments" \
+                -F body=@comment.md --silent
+            fi
+          done
