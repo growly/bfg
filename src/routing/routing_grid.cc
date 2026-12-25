@@ -2505,8 +2505,7 @@ absl::StatusOr<RoutingPath*> RoutingGrid::ShortestPath(
     const RoutingBlockageCache &blockage_cache) {
   return ShortestPath(
       begin,
-      [=](RoutingVertex *v) { return v == end; },   // The target.
-      nullptr,
+      end,
       [&](RoutingVertex *v) {
         // To be able to land at the vertex there must be at least one layer on
         // which the net can connect.
@@ -2520,8 +2519,7 @@ absl::StatusOr<RoutingPath*> RoutingGrid::ShortestPath(
       },
       [&](RoutingEdge *e) {
         return blockage_cache.AvailableForAll(*e, ok_nets);
-      },
-      true);
+      });
 }
 
 absl::StatusOr<RoutingPath*> RoutingGrid::ShortestPath(
@@ -2530,8 +2528,7 @@ absl::StatusOr<RoutingPath*> RoutingGrid::ShortestPath(
     const RoutingBlockageCache &blockage_cache) {
   return ShortestPath(
       begin,
-      [=](RoutingVertex *v) { return v == end; },   // The target.
-      nullptr,
+      end,
       [&](RoutingVertex *v) { 
         // This is the same as checking if it is completely available.
         return blockage_cache.AvailableForAll(*v);
@@ -2542,8 +2539,7 @@ absl::StatusOr<RoutingPath*> RoutingGrid::ShortestPath(
       [&](RoutingEdge *e) {
         // This is the same as checking if it is completely available.
         return blockage_cache.AvailableForAll(*e);
-      },
-      true);
+      });
 }
 
 absl::StatusOr<RoutingPath*> RoutingGrid::ShortestPath(
@@ -2630,6 +2626,54 @@ absl::StatusOr<RoutingPath*> RoutingGrid::ShortestPath(
     std::function<bool(RoutingVertex*)> usable_vertex_for_via,
     std::function<bool(RoutingEdge*)> usable_edge,
     bool target_must_be_usable) REQUIRES_SHARED(lock_) {
+  return FindShortestPath(
+      begin,
+      is_target,
+      discovered_target,
+      usable_vertex,
+      usable_vertex_for_via,
+      usable_edge,
+      target_must_be_usable,
+      // With no single target there is nothing to estimate the distance to.
+      [](RoutingVertex*) { return 0.0; },
+      false);   // Consider all targets.
+}
+
+absl::StatusOr<RoutingPath*> RoutingGrid::ShortestPath(
+    RoutingVertex *begin,
+    RoutingVertex *target,
+    std::function<bool(RoutingVertex*)> usable_vertex,
+    std::function<bool(RoutingVertex*)> usable_vertex_for_via,
+    std::function<bool(RoutingEdge*)> usable_edge) REQUIRES_SHARED(lock_) {
+  return FindShortestPath(
+      begin,
+      [=](RoutingVertex *v) { return v == target; },
+      nullptr,
+      usable_vertex,
+      usable_vertex_for_via,
+      usable_edge,
+      true,   // The target must be usable.
+      // Edges are rectilinear and cost their length (see
+      // RoutingEdge::ApproximateCost), and vertex costs are not negative, so
+      // the L1 distance never overestimates the remaining cost. If edges get
+      // cheaper than their length this has to be scaled to match, otherwise
+      // the path found might not be the shortest.
+      [=](RoutingVertex *v) {
+        return static_cast<double>(v->L1DistanceTo(target->centre()));
+      },
+      true);   // There's only one target, so stop when we find it.
+}
+
+absl::StatusOr<RoutingPath*> RoutingGrid::FindShortestPath(
+    RoutingVertex *begin,
+    const std::function<bool(RoutingVertex*)> &is_target,
+    RoutingVertex **discovered_target,
+    const std::function<bool(RoutingVertex*)> &usable_vertex,
+    const std::function<bool(RoutingVertex*)> &usable_vertex_for_via,
+    const std::function<bool(RoutingEdge*)> &usable_edge,
+    bool target_must_be_usable,
+    const std::function<double(RoutingVertex*)> &estimate_cost_to_target,
+    bool stop_at_first_target) REQUIRES_SHARED(lock_) {
   if (!usable_vertex(begin)) {
     // NOTE(aryap): This happening is usually very bad.
     return absl::NotFoundError("Start vertex for path is not available");
@@ -2641,7 +2685,8 @@ absl::StatusOr<RoutingPath*> RoutingGrid::ShortestPath(
 
   // Prefer consistent C++/STLisms over e.g. bool seen[vertices_.size()];
   std::vector<double> cost(vertices_.size());
-  std::vector<bool> seen(vertices_.size());
+  // Vertices which have been taken off the queue, whose costs are final.
+  std::vector<bool> visited(vertices_.size());
 
   // Records the edges to follow backward to the start, forming the shortest
   // path. If RoutingEdge* is nullptr then this is invalid. The index into this
@@ -2652,16 +2697,35 @@ absl::StatusOr<RoutingPath*> RoutingGrid::ShortestPath(
   // https://google.github.io/styleguide/cppguide.html#Structs_vs._Classes
   std::vector<std::pair<size_t, RoutingEdge*>> prev(vertices_.size());
 
-  // We want the lowest value at the back of the array. But in a priority_queue,
-  // we want the highest value at the start of the collection so that the
-  // 'least' element is popped first (because that's how priority_queue works).
-  auto vertex_sort_fn = [&](RoutingVertex *a, RoutingVertex *b) {
-    return cost[a->contextual_index()] > cost[b->contextual_index()];
+  // Entries store the costs they were queued with, since changing the sort key
+  // of an element already in a priority_queue breaks its ordering. When a
+  // cheaper way to a vertex is found it is queued again, and the older, more
+  // expensive entry is skipped when it eventually surfaces.
+  struct QueueEntry {
+    // The cost to get to the vertex plus the estimated cost from there to the
+    // target.
+    double estimated_total_cost;
+    // The cost to get to the vertex.
+    double cost;
+    RoutingVertex *vertex;
   };
-  // All vertices sorted according to their cost.
-  std::priority_queue<RoutingVertex*,
-                      std::vector<RoutingVertex*>,
-                      decltype(vertex_sort_fn)> queue(vertex_sort_fn);
+  // priority_queue pops the 'greatest' element first, but we want the one with
+  // the lowest cost.
+  //
+  // Many paths across a grid have equal cost, so ties are common and how they
+  // are broken decides which of those paths we get. That in turn affects
+  // whether later nets still fit. Picking the vertex closest to the start
+  // follows the order Dijkstra's algorithm would use. (Picking the furthest is
+  // faster for A*, but left LutB with a net that couldn't be routed.)
+  auto entry_sort_fn = [](const QueueEntry &a, const QueueEntry &b) {
+    if (a.estimated_total_cost != b.estimated_total_cost) {
+      return a.estimated_total_cost > b.estimated_total_cost;
+    }
+    return a.cost > b.cost;
+  };
+  std::priority_queue<QueueEntry,
+                      std::vector<QueueEntry>,
+                      decltype(entry_sort_fn)> queue(entry_sort_fn);
   std::set<RoutingVertex*,
            bool (*)(RoutingVertex*, RoutingVertex*)> found_targets(
       RoutingVertex::Compare);
@@ -2682,28 +2746,29 @@ absl::StatusOr<RoutingPath*> RoutingGrid::ShortestPath(
     if (i == begin_index)
       continue;
     cost[i] = std::numeric_limits<double>::max();
-    seen[i] = false;
   }
 
-  queue.push(begin);
-  seen[begin_index] = true;
+  queue.push({estimate_cost_to_target(begin), 0.0, begin});
 
   while (!queue.empty()) {
     // NOTE(aryap): CPU profiler says this is slow:
     //  CPUPROFILE=bfg.prof LD_PRELOAD="/usr/local/lib/libprofiler.so" ./bfg
     //  pprof --gv bfg bfg.prof
-    // 
-    // Have to re-sort the queue so that new cost changes take effect. (The
-    // queue is already mostly sorted so an insertion would be fast.)
-    // std::sort(queue.begin(), queue.end(), vertex_sort_fn);
 
     struct DebugVertexStatus {
       bool is_target;
       bool is_unusable_vertex;
     };
 
-    RoutingVertex *current = queue.top();
+    RoutingVertex *current = queue.top().vertex;
     queue.pop();
+
+    size_t current_index = current->contextual_index();
+    if (visited[current_index]) {
+      // This is a stale entry; we already got here by a cheaper path.
+      continue;
+    }
+    visited[current_index] = true;
 
     DebugVertexStatus status = {
       .is_target = false,
@@ -2738,6 +2803,7 @@ absl::StatusOr<RoutingPath*> RoutingGrid::ShortestPath(
       if (is_target(current)) {
         status.is_target = true;
         found_targets.insert(current);
+        if (stop_at_first_target) break;
         continue;
       }
     } else {
@@ -2746,6 +2812,7 @@ absl::StatusOr<RoutingPath*> RoutingGrid::ShortestPath(
       if (is_target(current)) {
         status.is_target = true;
         found_targets.insert(current);
+        if (stop_at_first_target) break;
         continue;
       }
       if (!usable_vertex(current)) {
@@ -2753,8 +2820,6 @@ absl::StatusOr<RoutingPath*> RoutingGrid::ShortestPath(
         continue;
       }
     }
-
-    size_t current_index = current->contextual_index();
 
     for (RoutingEdge *edge : current->edges()) {
       if (!usable_edge(edge)) {
@@ -2789,6 +2854,9 @@ absl::StatusOr<RoutingPath*> RoutingGrid::ShortestPath(
       DCHECK_NOTNULL(next);
 
       size_t next_index = next->contextual_index();
+      if (visited[next_index]) {
+        continue;
+      }
 
       double next_cost = cost[current_index] + edge->cost() + next->cost();
 
@@ -2797,12 +2865,8 @@ absl::StatusOr<RoutingPath*> RoutingGrid::ShortestPath(
       if (next_cost < cost[next_index]) {
         cost[next_index] = next_cost;
         prev[next_index] = std::make_pair(current_index, edge);
-
-        // If we haven't seen this node before we should definitely visit it.
-        if (!seen[next_index]) {
-          queue.push(next);
-          seen[next_index] = true;
-        }
+        queue.push(
+            {next_cost + estimate_cost_to_target(next), next_cost, next});
       }
     }
   }
