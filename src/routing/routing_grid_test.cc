@@ -129,6 +129,47 @@ TEST_F(RoutingGridTest, ShortestPath_AroundCorner) {
   EXPECT_EQ((std::set<geometry::Layer>{met1_, met2_}), layers);
 }
 
+TEST_F(RoutingGridTest, ShortestPath_AStarCostMatchesDijkstra) {
+  // Put a wall in the way, open at the top, so that some paths need a detour
+  // that the L1 distance knows nothing about.
+  for (const geometry::Layer &layer : {met1_, met2_}) {
+    geometry::Rectangle wall({2300, 0}, {2700, 4000});
+    wall.set_layer(layer);
+    grid_->AddBlockage(wall);
+  }
+  RoutingBlockageCache cache(*grid_);
+
+  const std::vector<geometry::Point> points = {
+      {0, 0}, {500, 3000}, {1500, 1000}, {1500, 4900},
+      {3500, 500}, {4000, 2500}, {kSize, 0}, {kSize, kSize}};
+  int num_detours = 0;
+  for (const geometry::Point &from : points) {
+    for (const geometry::Point &to : points) {
+      RoutingVertex *begin = NearestVertex(from);
+      RoutingVertex *end = NearestVertex(to);
+      if (begin == end) {
+        continue;
+      }
+      auto a_star = ShortestPath(begin, end, cache);
+      auto dijkstra = ShortestPathByDijkstra(begin, end, cache);
+      ASSERT_TRUE(a_star.ok()) << from << " to " << to << ": "
+                               << a_star.status();
+      ASSERT_TRUE(dijkstra.ok()) << from << " to " << to << ": "
+                                 << dijkstra.status();
+      std::unique_ptr<RoutingPath> owned_a_star(*a_star);
+      std::unique_ptr<RoutingPath> owned_dijkstra(*dijkstra);
+      EXPECT_EQ(begin, owned_a_star->Begin());
+      EXPECT_EQ(end, owned_a_star->End());
+      EXPECT_DOUBLE_EQ(owned_dijkstra->Cost(), owned_a_star->Cost())
+          << from << " to " << to;
+      if (owned_a_star->Cost() > begin->L1DistanceTo(end->centre())) {
+        ++num_detours;
+      }
+    }
+  }
+  EXPECT_GT(num_detours, 0);
+}
+
 TEST_F(RoutingGridTest, AddRouteBetween) {
   std::unique_ptr<geometry::Port> begin = MakePort({500, 500}, "a");
   std::unique_ptr<geometry::Port> end = MakePort({4000, 3000}, "a");

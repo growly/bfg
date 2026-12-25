@@ -98,6 +98,24 @@ class RoutingGridTest : public testing::Test {
     return grid_->ShortestPath(begin, end, cache);
   }
 
+  // Like ShortestPath, but uses Dijkstra's algorithm instead of A*. The paths
+  // should have equal cost.
+  absl::StatusOr<RoutingPath*> ShortestPathByDijkstra(
+      RoutingVertex *begin, RoutingVertex *end,
+      const RoutingBlockageCache &cache) {
+    auto usable_vertex = [&](RoutingVertex *v) {
+      return cache.AvailableForAll(*v);
+    };
+    return grid_->ShortestPath(
+        begin,
+        [=](RoutingVertex *v) { return v == end; },
+        nullptr,
+        usable_vertex,
+        usable_vertex,
+        [&](RoutingEdge *e) { return cache.AvailableForAll(*e); },
+        true);
+  }
+
   PhysicalPropertiesDatabase physical_db_;
   std::unique_ptr<RoutingGrid> grid_;
   geometry::Layer met1_;

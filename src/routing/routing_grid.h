@@ -762,6 +762,8 @@ class RoutingGrid {
   // now owns the object. Places the actual target eventually decided on into
   // *discovered_target. The various lambdas control what counts as a target and
   // which vertices and edges are valid for traversal.
+  //
+  // This is Dijkstra's algorithm, for when the target isn't known in advance.
   absl::StatusOr<RoutingPath*> ShortestPath(
       RoutingVertex *start,
       std::function<bool(RoutingVertex*)> is_target,
@@ -770,6 +772,37 @@ class RoutingGrid {
       std::function<bool(RoutingVertex*)> usable_vertex_for_via,
       std::function<bool(RoutingEdge*)> usable_edge,
       bool target_must_be_usable);
+
+  // As above, but for a single known target, which must be usable. This is the
+  // A* algorithm, using the L1 distance to the target as the heuristic.
+  absl::StatusOr<RoutingPath*> ShortestPath(
+      RoutingVertex *begin,
+      RoutingVertex *target,
+      std::function<bool(RoutingVertex*)> usable_vertex,
+      std::function<bool(RoutingVertex*)> usable_vertex_for_via,
+      std::function<bool(RoutingEdge*)> usable_edge);
+
+  // The search shared by the ShortestPath(...) variants. Vertices are visited
+  // in order of the cost to reach them plus estimate_cost_to_target(vertex), so
+  // an estimate that is always 0 yields Dijkstra's algorithm and anything else
+  // yields A*.
+  //
+  // The estimate must be consistent: it can't differ between the two ends of an
+  // edge by more than the cost of traversing that edge, and must be 0 at the
+  // target.
+  //
+  // If stop_at_first_target is false, all reachable targets are found and the
+  // cheapest is used.
+  absl::StatusOr<RoutingPath*> FindShortestPath(
+      RoutingVertex *begin,
+      const std::function<bool(RoutingVertex*)> &is_target,
+      RoutingVertex **discovered_target,
+      const std::function<bool(RoutingVertex*)> &usable_vertex,
+      const std::function<bool(RoutingVertex*)> &usable_vertex_for_via,
+      const std::function<bool(RoutingEdge*)> &usable_edge,
+      bool target_must_be_usable,
+      const std::function<double(RoutingVertex*)> &estimate_cost_to_target,
+      bool stop_at_first_target);
 
   absl::Status InstallPath(
       RoutingPath *path,
