@@ -56,6 +56,9 @@ jobs:
             echo "CI drew no layouts, probably because the build failed."
             exit 0
           fi
+          # Self-hosted runners keep the repository between jobs, but not the
+          # temporary directory that earlier worktrees were in.
+          git worktree prune
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git rev-list --topo-order --skip=1 --max-count=1000 "$SHA" \
@@ -143,6 +146,9 @@ jobs:
           if ! git ls-remote --exit-code --heads origin gh-pages; then
             exit 0
           fi
+          # Self-hosted runners keep the repository between jobs, but not the
+          # temporary directory that earlier worktrees were in.
+          git worktree prune
           git fetch --depth 1 origin gh-pages
           git worktree add --detach "$RUNNER_TEMP/site" FETCH_HEAD
           marker='<!-- layouts -->'

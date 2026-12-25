@@ -2,3 +2,4 @@ watch_build
 build
 Testing
 build_coverage
+actions-runner
