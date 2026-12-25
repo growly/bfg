@@ -39,8 +39,6 @@ class Slice : public Tile {
 
     Interconnect::Parameters interconnect;
 
-    // TODO(aryap): Complete.
-
     void ToProto(proto::parameters::Slice *pb) const;
     void FromProto(const proto::parameters::Slice &pb); 
   };

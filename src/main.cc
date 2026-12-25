@@ -18,11 +18,14 @@
 #include "cell.h"
 #include "layout.h"
 #include "atoms/sky130_split_buffer.h"
+#include "atoms/sky130_buf.h"
 #include "atoms/sky130_carry1.h"
+#include "atoms/sky130_hd_mux2_1.h"
 #include "atoms/sky130_switch_complex.h"
 #include "atoms/sky130_interconnect_mux1.h"
 #include "atoms/sky130_interconnect_mux2.h"
 #include "atoms/sky130_simple_transistor.h"
+#include "atoms/sky130_tap.h"
 #include "atoms/sky130_transmission_gate.h"
 #include "atoms/sky130_transmission_gate_stack.h"
 #include "atoms/sky130_mux.h"
@@ -120,6 +123,14 @@ bfg::Cell *ReadParamsAndGenerate(
   params.FromProto(params_pb);
 
   Generator generator(params, design_db);
+  return generator.GenerateIntoDatabase(generator_name);
+}
+
+// For generators whose parameters have no proto equivalent.
+template<typename Generator>
+bfg::Cell *GenerateWithDefaults(
+    const std::string &generator_name, bfg::DesignDatabase *design_db) {
+  Generator generator({}, design_db);
   return generator.GenerateIntoDatabase(generator_name);
 }
 
@@ -239,6 +250,18 @@ int DispatchGenerator(
         bfg::proto::parameters::ReducedTile,
         bfg::tiles::ReducedTile::Parameters,
         bfg::tiles::ReducedTile>(generator_name, parameter_pb_path, design_db);
+  } else if (generator_name == "Sky130Buf") {
+    cell = GenerateWithDefaults<bfg::atoms::Sky130Buf>(
+        generator_name, design_db);
+  } else if (generator_name == "Sky130HdMux21") {
+    cell = GenerateWithDefaults<bfg::atoms::Sky130HdMux21>(
+        generator_name, design_db);
+  } else if (generator_name == "Sky130SwitchComplex") {
+    cell = GenerateWithDefaults<bfg::atoms::Sky130SwitchComplex>(
+        generator_name, design_db);
+  } else if (generator_name == "Sky130Tap") {
+    cell = GenerateWithDefaults<bfg::atoms::Sky130Tap>(
+        generator_name, design_db);
   } else {
     LOG(ERROR) << "Unrecognised generator name: " << generator_name;
     return EXIT_FAILURE;

@@ -26,3 +26,8 @@ particular files, run the summary directly:
 ```
 python3 scripts/coverage_summary.py src build_coverage/gcov --functions routing/routing_grid.cc
 ```
+
+## layouts
+
+Draws the layout of every generator, for the gallery that CI publishes. See
+[layouts/README.md](layouts/README.md).

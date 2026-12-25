@@ -35,6 +35,28 @@ jobs:
           cache-from: type=gha
           cache-to: type=gha,mode=max
 
+      # The layouts jobs run bfg outside of this image, so they need the shared
+      # libraries it uses too, other than those that come with glibc.
+      - name: Extract bfg
+        if: github.event_name == 'push'
+        run: |
+          mkdir -p bfg-binary/lib
+          docker run --rm -v "$PWD/bfg-binary:/out" bfg-builder sh -ec '
+            ldconfig
+            cp /src/bfg/build/bfg /out/
+            ldd /src/bfg/build/bfg | awk "\$3 ~ /^\// {print \$3}" |
+              grep -vE "/lib(c|m|dl|rt|pthread)\.so" |
+              xargs -I{} cp -L {} /out/lib/'
+          ls -lR bfg-binary
+
+      - name: Upload bfg
+        if: github.event_name == 'push'
+        uses: actions/upload-artifact@v4
+        with:
+          name: bfg-binary
+          path: bfg-binary
+          retention-days: 1
+
       # Results are written as JUnit XML to a mounted directory so that they
       # survive the container.
       - name: Run tests
@@ -48,3 +70,49 @@ jobs:
         if: (!cancelled())
         with:
           files: test-results/**/*.xml
+
+  # Draws every generator's layout. The Layouts workflow publishes the pictures.
+  layouts:
+    needs: test
+    # Draw them even if tests fail; that's when they are most useful.
+    if: (!cancelled()) && github.event_name == 'push'
+    runs-on: ubuntu-latest
+    # The same Debian release as docker/Dockerfile, for a compatible glibc.
+    container: python:3.13-slim-trixie
+    timeout-minutes: 60
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        generators: [small, LutB, S44, Interconnect, Slice]
+    steps:
+      # git is for checking out submodules, the libraries are for KLayout.
+      - name: Install packages
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends \
+            git ca-certificates libexpat1 libstdc++6 zlib1g
+
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: bfg-binary
+          path: bfg-binary
+
+      - name: Draw layouts
+        run: |
+          pip install -r scripts/layouts/requirements.txt
+          chmod +x bfg-binary/bfg
+          python3 scripts/layouts/render_layouts.py \
+            --bfg bfg-binary/bfg --library_path "$PWD/bfg-binary/lib" \
+            --out layouts ${{ matrix.generators }}
+
+      - uses: actions/upload-artifact@v4
+        if: (!cancelled())
+        with:
+          name: layouts-${{ matrix.generators }}
+          path: layouts

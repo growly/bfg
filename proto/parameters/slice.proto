@@ -2,5 +2,10 @@ syntax = "proto3";
 
 package bfg.proto.parameters;
 
+import "proto/parameters/interconnect.proto";
+
 message Slice {
+  optional uint32 num_luts_left = 1;
+  optional uint32 num_luts_right = 2;
+  optional Interconnect interconnect = 3;
 }

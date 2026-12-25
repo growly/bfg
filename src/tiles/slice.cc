@@ -17,11 +17,21 @@ namespace bfg {
 namespace tiles {
 
 void Slice::Parameters::ToProto(proto::parameters::Slice *pb) const {
-  // TODO(aryap): Complete.
+  pb->set_num_luts_left(num_luts_left);
+  pb->set_num_luts_right(num_luts_right);
+  interconnect.ToProto(pb->mutable_interconnect());
 }
 
 void Slice::Parameters::FromProto(const proto::parameters::Slice &pb) {
-  // TODO(aryap): Complete.
+  if (pb.has_num_luts_left()) {
+    num_luts_left = pb.num_luts_left();
+  }
+  if (pb.has_num_luts_right()) {
+    num_luts_right = pb.num_luts_right();
+  }
+  if (pb.has_interconnect()) {
+    interconnect.FromProto(pb.interconnect());
+  }
 }
 
 Cell *Slice::Generate() {
