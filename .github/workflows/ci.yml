@@ -116,3 +116,57 @@ jobs:
         with:
           name: layouts-${{ matrix.generators }}
           path: layouts
+
+  # Simulates circuits with a spice_server. See simulation/README.md.
+  simulations:
+    needs: test
+    # Only for pushes, so that pull requests from forks can't run code on our
+    # machines.
+    if: (!cancelled()) && github.event_name == 'push'
+    # Every self-hosted runner has a spice_server.
+    runs-on: self-hosted
+    timeout-minutes: 60
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        generators: [LutB]
+    env:
+      # If these variables aren't set in the repository's settings then
+      # run_simulations.py uses its defaults.
+      SPICE_SERVER: ${{ vars.SPICE_SERVER }}
+      SPICE_SERVER_PDK: ${{ vars.SPICE_SERVER_PDK }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      # Not in the workspace, which self-hosted runners keep between jobs.
+      - uses: actions/download-artifact@v4
+        with:
+          name: bfg-binary
+          path: ${{ runner.temp }}/bfg-binary
+
+      - name: Simulate
+        run: |
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/pip" install -r simulation/requirements.txt
+          chmod +x "$RUNNER_TEMP/bfg-binary/bfg"
+          "$RUNNER_TEMP/venv/bin/python" simulation/run_simulations.py \
+            --bfg "$RUNNER_TEMP/bfg-binary/bfg" \
+            --library_path "$RUNNER_TEMP/bfg-binary/lib" \
+            --out "$RUNNER_TEMP/simulations" ${{ matrix.generators }}
+
+      - name: Summarise
+        if: (!cancelled())
+        run: |
+          if [ -f "$RUNNER_TEMP/simulations/summary.md" ]; then
+            cat "$RUNNER_TEMP/simulations/summary.md" >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - uses: actions/upload-artifact@v4
+        if: (!cancelled())
+        with:
+          name: simulations-${{ matrix.generators }}
+          path: ${{ runner.temp }}/simulations
