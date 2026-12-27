@@ -1,0 +1,5 @@
+grpcio==1.86.1
+grpcio-tools==1.86.1
+numpy==2.5.5
+pandas==3.1.2
+protobuf==7.37.1

@@ -1,73 +1,79 @@
 #!/usr/bin/env python3
+"""Converts a circuit from BFG, a vlsir.circuit.Package, to a Spice netlist.
 
+  ./netlist.py [package.pb [netlist.sp [spice|xyce|ngspice|spectre]]] [--scale]
+"""
+
+import argparse
 import sys
-sys.path.extend(['../vlsir/VlsirTools', '../vlsir/bindings/python'])
-
-import os
-#from hdl21.prefix import m, u, n, p, f
-#import hdl21 as h
-#import hdl21.primitives as primitives
-#import hdl21.sim as sim
-#import sky130_hdl21 as sky130
-import vlsir.circuit_pb2 as circuit_pb
-#import vlsirtools.spice as spice
 from pathlib import Path
 
-import matplotlib.pyplot as plt
-import numpy as np
-import pandas as pd
+REPO = Path(__file__).resolve().parents[1]
+sys.path.extend([str(REPO / 'vlsir' / 'VlsirTools'),
+                 str(REPO / 'vlsir' / 'bindings' / 'python')])
 
-from vlsirtools.netlist.spice import SpiceNetlister
+import vlsir.circuit_pb2 as circuit_pb
+import vlsir.utils_pb2 as utils_pb
 from vlsirtools.netlist.spectre import SpectreNetlister
 from vlsirtools.netlist.spice import NgspiceNetlister
+from vlsirtools.netlist.spice import SpiceNetlister
 from vlsirtools.netlist.spice import XyceNetlister
 
-#PDK_PATH = Path(os.environ.get("PDK_ROOT")) / "sky130A"
-##PDK_PATH = "/home/arya/src/pdk-root/sky130A_dan"
-#sky130.install = sky130.Install(
-#    pdk_path=PDK_PATH,
-#    lib_path="libs.tech/ngspice/sky130.lib.spice",
-#    model_ref=""    # NOTE(aryap): This seems unused.
-#)
+NETLISTERS = {
+    'spice': SpiceNetlister,
+    'xyce': XyceNetlister,
+    'ngspice': NgspiceNetlister,
+    'spectre': SpectreNetlister,
+}
 
-#parser = argparse.ArgumentParser()
-#parser.add_argument('--scale', action='store', type=float, default=None)
-#args = parser.parse_args()
-# This way requires adding Hdl21 as a dependency, whereas it's more
-# straightforward to just modify the parameters on all the proto fields.
-#import util
-#if args.scale:
-#    util.scale_params(
+# Each of these is 1E6 times the last.
+SCALED_PREFIXES = {
+    utils_pb.PICO: utils_pb.MICRO,
+    utils_pb.NANO: utils_pb.MILLI,
+    utils_pb.MICRO: utils_pb.UNIT,
+}
+
+
+def read_package(path):
+    package_pb = circuit_pb.Package()
+    package_pb.ParseFromString(Path(path).read_bytes())
+    return package_pb
+
+
+def scale_params(package_pb):
+    """Multiplies instance parameters by 1E6, as Sky130's models need."""
+    for module in package_pb.modules:
+        for instance in module.instances:
+            for param in instance.parameters:
+                if param.value.WhichOneof('value') != 'prefixed':
+                    raise ValueError(
+                        f'cannot scale {module.name}/{instance.name} '
+                        f'parameter {param.name}: {param.value}')
+                prefixed = param.value.prefixed
+                prefixed.prefix = SCALED_PREFIXES[prefixed.prefix]
+
+
+def write_netlist(package_pb, out_path, spice_type='xyce'):
+    with open(out_path, 'w') as out_file:
+        NETLISTERS[spice_type](out_file).write_package(package_pb)
+
 
 def main():
-    #options = spice.SimOptions(
-    #    simulator=spice.SupportedSimulators.XYCE,
-    #    fmt=spice.ResultFormat.SIM_DATA,
-    #    rundir="./scratch"
-    #)
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument('package', nargs='?', default='../build/package.pb')
+    parser.add_argument('netlist', nargs='?', default='package.sp')
+    parser.add_argument('spice_type', nargs='?', default='spice',
+                        choices=NETLISTERS)
+    parser.add_argument('--scale', action='store_true',
+                        help='multiply all instance parameters by 1E6, which '
+                             'the Sky130 models need')
+    args = parser.parse_args()
 
-    in_file_name = sys.argv[1] if len(sys.argv) > 1 else '../build/package.pb'
-    out_file_name = sys.argv[2] if len(sys.argv) > 2 else 'package.sp'
-    spice_type = sys.argv[3] if len(sys.argv) > 3 else 'spice'
+    package_pb = read_package(args.package)
+    if args.scale:
+        scale_params(package_pb)
+    write_netlist(package_pb, args.netlist, args.spice_type)
 
-    package_pb = circuit_pb.Package()
-    with open(in_file_name, 'rb') as in_file:
-      package_pb.ParseFromString(in_file.read())
-
-    with open(out_file_name, 'w') as out_file:
-      if spice_type == 'spectre':
-        netlister = SpectreNetlister(out_file)
-      elif spice_type == 'ngspice':
-        netlister = NgspiceNetlister(out_file)
-      elif spice_type == 'spice':
-        netlister = SpiceNetlister(out_file)
-      elif spice_type == 'xyce':
-        netlister = XyceNetlister(out_file)
-      else:
-        print('no usable spice type specified')
-        sys.exit(1)
-      netlister.write_package(package_pb)
-    
 
 if __name__ == "__main__":
     main()

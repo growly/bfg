@@ -1,0 +1,48 @@
+// The parts of spice_server's API that spice_client.py uses, from
+// proto/spice_simulator.proto in https://github.com/growly/spice_server.
+//
+// Fields that are left out, such as the VLSIR input, must not be renumbered or
+// reused: this has to stay wire-compatible with the original.
+syntax = "proto3";
+
+package spiceserver;
+
+enum Flavour {
+  UNSET = 0;
+  XYCE = 1;
+}
+
+message FileInfo {
+  string path = 1;
+  bytes data = 2;
+}
+
+message VerbatimFileInput {
+  repeated FileInfo files = 1;
+}
+
+message SimulationRequest {
+  reserved 2;
+
+  Flavour simulator = 1;
+  // The first file is given to the simulator.
+  VerbatimFileInput verbatim_files = 3;
+  repeated string additional_args = 10;
+}
+
+message SimulationResponse {
+  enum StreamType {
+    STDOUT = 0;
+    STDERR = 1;
+  }
+
+  string output = 1;
+  StreamType stream_type = 2;
+  // Only set in the final message.
+  int32 exit_code = 3;
+  bool done = 4;
+}
+
+service SpiceSimulator {
+  rpc RunSimulation(SimulationRequest) returns (stream SimulationResponse);
+}
