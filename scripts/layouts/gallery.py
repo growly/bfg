@@ -1,12 +1,15 @@
 """Keeps a website of the layouts drawn by render_layouts.py for each commit.
 
+It also shows the simulations that simulation/run_simulations.py ran.
+
 The site is a directory of static files:
   index.html           lists the commits
   latest/index.html    the newest commit on the main branch
-  <sha>/index.html     the layouts at one commit
+  <sha>/index.html     the layouts and simulations at one commit
   data/<sha>.json      what the pages are made from
   img/<hash>.png       the pictures, named by a hash of the layout's geometry so
-                       that commits which don't change a layout share a picture
+                       that commits which don't change a layout share a picture.
+                       Plots of simulations are named by a hash of the file
 
   gallery.py add      adds a commit, drops old ones and rebuilds the pages
   gallery.py comment  prints a pull request comment about a commit
@@ -51,6 +54,14 @@ h1 { margin: 0 0 .25rem; font-size: 1.5rem; overflow-wrap: anywhere; }
 .tag { border-radius: 4px; padding: .1rem .4rem; font-size: .75rem;
        font-weight: 600; background: #1864ab; color: #fff; }
 .bad { background: #c92a2a; }
+h2 { margin: 2.5rem 0 0; font-size: 1.25rem; }
+.sim { margin-top: 1rem; }
+.sim h3 { margin: 0; font-size: 1rem; }
+.sim img { display: block; max-width: 100%; height: auto; margin: .75rem 0; }
+.sim table { margin-top: .5rem; font-size: .875rem; }
+.scroll { overflow-x: auto; }
+.scroll td, .scroll th { overflow-wrap: normal; }
+.num { font-variant-numeric: tabular-nums; }
 table { border-collapse: collapse; margin-top: 1.5rem; width: 100%; }
 td, th { text-align: left; padding: .4rem .8rem .4rem 0;
          border-bottom: 1px solid #343a40; overflow-wrap: anywhere; }
@@ -128,6 +139,101 @@ def result_card(commit, result):
     return out + '</div>'
 
 
+def simulation_tests(commit):
+    # Commits from before there were simulations don't have these.
+    return [t for s in commit.get('simulations', []) for t in s['tests']]
+
+
+def summarise_simulations(commit):
+    tests = simulation_tests(commit)
+    if not tests:
+        return 'none'
+    failed = sum(t['status'] != 'ok' for t in tests)
+    return f'{len(tests) - failed} passed' + (
+        f', {failed} failed' if failed else '')
+
+
+def with_unit(value, unit):
+    """Formats a number like 4.375e-10 s as 437.5 ps."""
+    if value is None:
+        return 'failed'
+    if value == 0:
+        return f'0 {unit}'
+    for scale, prefix in ((1, ''), (1e-3, 'm'), (1e-6, 'µ'), (1e-9, 'n'),
+                          (1e-12, 'p'), (1e-15, 'f')):
+        if abs(value) >= scale:
+            break
+    return f'{value / scale:.5g} {prefix}{unit}'
+
+
+def table(header, rows):
+    """The cells must already be HTML."""
+    head = ''.join(f'<th>{cell}</th>' for cell in header)
+    body = ''.join(
+        f'<tr>{"".join(f"<td class=num>{cell}</td>" for cell in row)}</tr>'
+        for row in rows)
+    return (f'<div class="scroll"><table><tr>{head}</tr>{body}</table></div>')
+
+
+def results_header(key):
+    """Turns max_delay_ps into max delay (ps)."""
+    for suffix, unit in (('_ps', 'ps'), ('_uw', 'µW')):
+        if key.endswith(suffix):
+            return f'{key.removesuffix(suffix).replace("_", " ")} ({unit})'
+    return key.replace('_', ' ')
+
+
+def simulation_section(simulation):
+    def anchor(test):
+        return f'{simulation["name"]}-{test["name"]}'
+
+    def status(test):
+        return ('passed' if test['status'] == 'ok'
+                else '<span class="tag bad">failed</span>')
+
+    # Whatever needs attention goes first.
+    tests = sorted(simulation['tests'], key=lambda t: t['status'] == 'ok')
+    out = f'<h2>Simulations of {simulation["name"]}</h2>'
+    if simulation['params']:
+        out += (f'<p class="note">Generated with '
+                f'{html.escape(simulation["params"])}</p>')
+
+    # A table for each set of tests that have the same results.
+    groups = {}
+    for test in tests:
+        groups.setdefault(tuple(test['results']), []).append(test)
+    for keys, group in groups.items():
+        rows = []
+        for test in group:
+            values = (test['results'][key] for key in keys)
+            rows.append([
+                f'<a href="#{anchor(test)}">{test["name"]}</a>', status(test),
+                *(html.escape(f'{v:.1f}' if isinstance(v, float) else str(v))
+                  for v in values)])
+        out += table(['Test', 'Status', *(html.escape(results_header(k))
+                                          for k in keys)], rows)
+
+    for test in tests:
+        out += (f'<div class="card sim" id="{anchor(test)}">'
+                f'<h3>{test["name"]}: {status(test)}</h3>')
+        if test['errors']:
+            errors = html.escape('\n'.join(test['errors']))
+            out += f'<pre>{errors}</pre>'
+        if 'plot' in test:
+            image = f'../img/{test["plot"]}.png'
+            out += (f'<a href="{image}"><img src="{image}" loading="lazy" '
+                    f'alt="Waveforms from {test["name"]}"></a>')
+        if test['measurements']:
+            rows = [[html.escape(m['name']), html.escape(m['description']),
+                     html.escape(with_unit(m['value'], m['unit']))]
+                    for m in test['measurements']]
+            out += (f'<details><summary>{len(rows)} measurements</summary>'
+                    f'{table(["Name", "Measurement", "Value"], rows)}'
+                    f'</details>')
+        out += '</div>'
+    return out
+
+
 def commit_page(commit):
     def order(result):
         # Whatever needs attention goes first.
@@ -139,8 +245,8 @@ def commit_page(commit):
             f'<h1>{html.escape(commit["subject"])}</h1>'
             f'<p class="meta">{sha[:10]} on {html.escape(commit["branch"])}, '
             f'{html.escape(commit["date"])}. {summarise(commit)}. '
-            f'<a href="{html.escape(commit["run_url"])}">CI run and GDS files'
-            f'</a></p>')
+            f'<a href="{html.escape(commit["run_url"])}">CI run, GDS files '
+            f'and netlists</a></p>')
     if commit['base']:
         body += (f'<p class="meta">Compared with '
                  f'{commit["base"]["sha"][:10]}.</p>')
@@ -149,21 +255,30 @@ def commit_page(commit):
                  f'See the CI run.</p>')
     cards = ''.join(result_card(commit, r)
                     for r in sorted(commit['results'], key=order))
+    simulations = ''.join(map(simulation_section,
+                              commit.get('simulations', [])))
+    if simulations:
+        body += (f'<p class="meta"><a href="#simulations">Simulations</a>: '
+                 f'{summarise_simulations(commit)}.</p>')
+    elif 'simulations' in commit:
+        body += '<p>No simulation results. See the CI run.</p>'
     return page(f'BFG layouts at {sha[:10]}',
-                f'{body}<div class="grid">{cards}</div>')
+                f'{body}<div class="grid">{cards}</div>'
+                f'<div id="simulations">{simulations}</div>')
 
 
 def index_page(commits):
     rows = ''.join(
         f'<tr><td><a href="{c["sha"]}/">{c["sha"][:10]}</a></td>'
         f'<td>{html.escape(c["branch"])}</td><td>{html.escape(c["subject"])}</td>'
-        f'<td>{summarise(c)}</td><td>{html.escape(c["date"][:10])}</td></tr>'
+        f'<td>{summarise(c)}</td><td>{summarise_simulations(c)}</td>'
+        f'<td>{html.escape(c["date"][:10])}</td></tr>'
         for c in commits)
     return page('BFG layouts', (
         '<h1>BFG layouts</h1><p class="meta">Every generator, drawn at each '
         'push. <a href="latest/">Latest on the main branch</a></p>'
         '<table><tr><th>Commit</th><th>Branch</th><th>Subject</th>'
-        f'<th>Layouts</th><th>Date</th></tr>{rows}</table>'))
+        f'<th>Layouts</th><th>Simulations</th><th>Date</th></tr>{rows}</table>'))
 
 
 def prune(commits, main_branch, live_branches):
@@ -193,6 +308,8 @@ def rebuild(site, commits, main_branch):
     hashes = set()
     for commit in commits:
         hashes.update(r['hash'] for r in commit['results'] if 'hash' in r)
+        hashes.update(t['plot'] for t in simulation_tests(commit)
+                      if 'plot' in t)
         if commit['base']:
             hashes.update(commit['base']['hashes'].values())
     for path in (site / 'img').glob('*.png'):
@@ -210,6 +327,25 @@ def rebuild(site, commits, main_branch):
     (site / 'index.html').write_text(index_page(commits))
     # Stops GitHub Pages from running the files through Jekyll.
     (site / '.nojekyll').touch()
+
+
+def add_simulations(site, directory):
+    """Copies plots to the site. Returns the results."""
+    simulations = []
+    for path in sorted(directory.rglob('*.json')):
+        simulation = json.loads(path.read_text())
+        for test in [simulation, *simulation['tests']]:
+            if not NAME.fullmatch(test['name']):
+                sys.exit(f'bad name in {path}')
+        for test in simulation['tests']:
+            if 'plot' in test:
+                if not HASH.fullmatch(test['plot']):
+                    sys.exit(f'bad hash in {path}')
+                shutil.copyfile(
+                    path.parent / simulation['name'] / test['name'] / 'plot.png',
+                    site / 'img' / f'{test["plot"]}.png')
+        simulations.append(simulation)
+    return simulations
 
 
 def add(args):
@@ -254,6 +390,8 @@ def add(args):
         'date': args.date, 'run_url': args.run_url, 'base': base,
         'results': results,
     }
+    if args.simulations:
+        commit['simulations'] = add_simulations(args.site, args.simulations)
     (args.site / 'data' / f'{args.sha}.json').write_text(
         json.dumps(commit, indent=1) + '\n')
 
@@ -274,6 +412,13 @@ def comment(args):
 
     print(f'### Layouts\n\n{summarise(commit)} at {args.sha[:10]}. '
           f'[See them all]({args.page_url}/{args.sha}/)\n')
+    if 'simulations' in commit:
+        print(f'Simulations: {summarise_simulations(commit)}. [See the plots '
+              f'and measurements]({args.page_url}/{args.sha}/#simulations)\n')
+        for test in simulation_tests(commit):
+            if test['status'] != 'ok':
+                print(f'- **{test["name"]}** failed')
+        print()
     if not commit['base']:
         print('There is nothing on the main branch to compare with yet.')
         return
@@ -313,6 +458,8 @@ def main():
     p.add_argument('--site', type=pathlib.Path, required=True)
     p.add_argument('--results', type=pathlib.Path, required=True,
                    help='searched recursively for render_layouts.py output')
+    p.add_argument('--simulations', type=pathlib.Path,
+                   help='searched recursively for run_simulations.py output')
     p.add_argument('--sha', required=True)
     p.add_argument('--branch', required=True)
     p.add_argument('--subject', required=True)

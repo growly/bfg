@@ -1,5 +1,5 @@
-# Publishes the pictures of layouts drawn by CI to GitHub Pages, and comments on
-# the pull requests they belong to. See scripts/layouts/README.md.
+# Publishes the pictures of layouts and simulations made by CI to GitHub Pages,
+# and comments on the pull requests they belong to. See scripts/layouts/README.md.
 #
 # This is separate from CI because workflow_run workflows always run from the
 # default branch. That is the only branch which may deploy to Pages by default,
@@ -42,6 +42,14 @@ jobs:
           run-id: ${{ github.event.workflow_run.id }}
           github-token: ${{ github.token }}
 
+      # Not with the layouts, since both have a <generator>.json.
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: simulations-*
+          path: ${{ runner.temp }}/simulations
+          run-id: ${{ github.event.workflow_run.id }}
+          github-token: ${{ github.token }}
+
       - name: Add to the gallery
         id: store
         env:
@@ -78,6 +86,7 @@ jobs:
             fi
             python3 scripts/layouts/gallery.py add \
               --site "$site" --results "$RUNNER_TEMP/results" \
+              --simulations "$RUNNER_TEMP/simulations" \
               --sha "$SHA" --branch "$BRANCH" --subject "$SUBJECT" \
               --date "$DATE" --run_url "$RUN_URL" \
               --ancestors "$RUNNER_TEMP/ancestors" \

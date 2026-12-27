@@ -2,8 +2,8 @@
 
 For each generator this writes, to the output directory:
   <name>/bfg.log       what the generator logged
-  <name>/<test>/       the input to Xyce, and what it printed
-  <name>.json          results
+  <name>/<test>/       the input to Xyce, what it printed, waveforms and a plot
+  <name>.json          results, which scripts/layouts/gallery.py reads
   summary.md           a table of results
 
 Example, from the root of the repository:
@@ -17,7 +17,9 @@ See simulation/README.md.
 import argparse
 import concurrent.futures
 import dataclasses
+import hashlib
 import json
+import multiprocessing
 import os
 import subprocess
 import sys
@@ -26,6 +28,8 @@ from pathlib import Path
 
 import lut_b_tests
 import netlist
+import numpy as np
+import plots
 import spice_client
 
 REPO = Path(__file__).resolve().parents[1]
@@ -72,20 +76,35 @@ def generate(generator, args, out):
     return Path(f'{prefix}.package.pb')
 
 
-def simulate(test, dut, args, out):
+def simulate(test, dut, args, out, plotters):
     """Runs one test. Returns its summary."""
     test_out = out / test.name
     test_out.mkdir(exist_ok=True)
     (test_out / 'main.sp').write_text(test.deck)
     (test_out / 'dut.sp').write_text(dut)
-    result = {'name': test.name, 'status': 'failed', 'results': {}}
+    result = {'name': test.name, 'status': 'failed', 'results': {},
+              'measurements': []}
     start = time.monotonic()
     output = ''
     try:
-        output = spice_client.run_xyce(
+        output, waveforms = spice_client.run_xyce(
             args.spice_server, {'main.sp': test.deck, 'dut.sp': dut},
-            args.timeout)
+            test.end_time, args.timeout)
+        np.savetxt(test_out / 'waveforms.csv', waveforms, '%.6g', ',',
+                   header=','.join(['time', *(t.expression
+                                              for t in test.traces)]),
+                   comments='')
+        plot = test_out / 'plot.png'
+        plotters.submit(plots.draw, plot, test.name, test.traces, test.windows,
+                        waveforms).result()
+        result['plot'] = hashlib.sha256(plot.read_bytes()).hexdigest()[:20]
+
         measured = spice_client.parse_measurements(output)
+        for name, value in measured.items():
+            description, unit = test.measurements[name]
+            result['measurements'].append({
+                'name': name, 'description': description, 'value': value,
+                'unit': unit})
         result['results'], result['errors'] = test.check(measured)
         if not result['errors']:
             result['status'] = 'ok'
@@ -114,9 +133,15 @@ def run(generator, args):
         tests = generator.make_tests([p.signal for p in top.ports], args.pdk)
     except Exception as e:
         return [{'name': 'generate', 'status': 'failed', 'results': {},
+                 'measurements': [],
                  'errors': [f'{type(e).__name__}: {e}']}]
-    with concurrent.futures.ThreadPoolExecutor(args.jobs) as pool:
-        return list(pool.map(lambda t: simulate(t, dut, args, out), tests))
+    # Drawing needs processes, since Matplotlib isn't thread-safe. They can't be
+    # forked, since gRPC doesn't support that.
+    with (concurrent.futures.ProcessPoolExecutor(
+              args.jobs, multiprocessing.get_context('spawn')) as plotters,
+          concurrent.futures.ThreadPoolExecutor(args.jobs) as pool):
+        return list(pool.map(
+            lambda t: simulate(t, dut, args, out, plotters), tests))
 
 
 def format_results(results):
@@ -176,7 +201,8 @@ def main():
     for name in dict.fromkeys(names):
         results = run(GENERATORS[name], args)
         (args.out / f'{name}.json').write_text(
-            json.dumps(results, indent=2) + '\n')
+            json.dumps({'name': name, 'params': GENERATORS[name].params,
+                        'tests': results}, indent=2) + '\n')
         summary.append(markdown(name, results))
         for r in results:
             print(f'{name}/{r["name"]}: {r["status"]}: '

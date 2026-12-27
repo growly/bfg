@@ -21,6 +21,9 @@ replaced, and one that only suits the bit order of the Cadence CLB.
 
 import dataclasses
 
+import spice_client
+from plots import Trace, Window
+
 VDD = 1.8
 EDGE = 50e-12
 SCAN_PERIOD = 2e-9
@@ -55,6 +58,11 @@ RANDOM = [0] + [int(bits, 2) for bits in map(''.join, zip(
 class Test:
     name: str
     deck: str
+    end_time: float
+    traces: list
+    windows: list
+    # What each measurement is, and its unit.
+    measurements: dict
     # Takes measurements by name. Returns results by name, and a list of errors.
     check: callable
 
@@ -73,7 +81,7 @@ def pattern(name, node, bits, start, bit_time):
             f'{bit_time:.6g} b{bits} 0)')
 
 
-def build_deck(title, ports, contents, addresses, measures, pdk):
+def build_deck(title, ports, contents, addresses, measures, traces, pdk):
     nets = {
         'S0': 's0', 'S1': 's1', 'S2': 's2', 'S3': 's3', 'X': '0',
         'MUX': 'mux', 'Q': 'q', 'CONFIG_IN': 'scan_in',
@@ -99,8 +107,15 @@ def build_deck(title, ports, contents, addresses, measures, pdk):
         bits = ''.join(str(address >> i & 1) for address in addresses)
         lines.append(pattern(f's{i}', f's{i}', bits, READ_START, READ_TIME))
     lines += [f'.tran 1p {end:.6g}', '.option measure use_lttm=1', *measures,
+              spice_client.print_waveforms(t.expression for t in traces),
               '.end', '']
     return '\n'.join(lines)
+
+
+def input_traces():
+    return [Trace('CLK', 'v(scan_clk)'), Trace('CONFIG_IN', 'v(scan_in)'),
+            Trace('CONFIG_OUT', 'v(scan_out)'),
+            *(Trace(f'S{i}', f'v(s{i})') for i in range(4))]
 
 
 def read_test(name, contents, addresses, ports, pdk):
@@ -123,6 +138,32 @@ def read_test(name, contents, addresses, ports, pdk):
         f'.measure tran i_read avg i(vpower) from={READ_START:.8g} '
         f'to={end:.8g}']
 
+    descriptions = {}
+    for i, address in enumerate(addresses):
+        descriptions[f'v{i}'] = (
+            f'MUX at the end of read {i}, of address {address}', 'V')
+        if i in toggles:
+            descriptions[f't{i}'] = (
+                f'When MUX last switches in read {i}, which starts at '
+                f'{starts[i] * 1e9:.2f} ns', 's')
+    descriptions['i_scan'] = ('Mean current of VPWR source while loading', 'A')
+    descriptions['i_read'] = ('Mean current of VPWR source while reading', 'A')
+
+    traces = [
+        *input_traces(),
+        Trace('MUX', 'v(mux)', is_output=True, expected=tuple(
+            (start + READ_TIME - EDGE, bit * VDD)
+            for start, bit in zip(starts, expected))),
+        # Sources count current that flows into them.
+        Trace('Supply current', 'i(vpower)', unit='mA', scale=-1e3),
+    ]
+    windows = [
+        Window('Loading', 0, READ_START),
+        Window('Reading each address', READ_START, end,
+               width=max(2, len(addresses) / 20),
+               ticks=tuple(zip(starts, map(str, addresses)))),
+    ]
+
     def check(measured):
         errors = []
         for i, bit in enumerate(expected):
@@ -144,8 +185,8 @@ def read_test(name, contents, addresses, ports, pdk):
                 slowest_read=f'{addresses[worst - 1]} to {addresses[worst]}')
         return results, errors
 
-    return Test(name, build_deck(name, ports, contents, addresses, measures,
-                                 pdk), check)
+    deck = build_deck(name, ports, contents, addresses, measures, traces, pdk)
+    return Test(name, deck, end, traces, windows, descriptions, check)
 
 
 def buffers_test(ports, pdk):
@@ -164,6 +205,24 @@ def buffers_test(ports, pdk):
                   f'from={READ_START:.8g}',
     }
     measures = [f'.measure tran {k} {v}' for k, v in delays.items()]
+    descriptions = {
+        name: (f'Delay from {"S0" if "s0" in name else "CLK"} to {name}', 's')
+        for name in delays}
+    traces = [
+        Trace('CLK', 'v(scan_clk)'),
+        *(Trace(name, f'v(xdut:{name})', is_output=True)
+          for name in delays if 's0' not in name),
+        Trace('S0', 'v(s0)'),
+        *(Trace(name, f'v(xdut:{name})', is_output=True)
+          for name in delays if 's0' in name),
+    ]
+    clock_rise = SCAN_PERIOD / 2
+    select_rise = READ_START + READ_TIME
+    windows = [
+        Window(title, start - 0.1e-9, start + 0.6e-9, width=1.2,
+               ticks=((start, ''),))
+        for title, start in (('CLK rises', clock_rise),
+                             ('S0 rises', select_rise))]
 
     def check(measured):
         errors = [f'{name} did not switch' for name in delays
@@ -171,8 +230,10 @@ def buffers_test(ports, pdk):
         return {f'{name}_ps': measured[name] * 1e12 for name in delays
                 if measured[name] is not None}, errors
 
-    return Test('buffers', build_deck('buffers', ports, EVEN_ONES, [0, 1],
-                                      measures, pdk), check)
+    deck = build_deck('buffers', ports, EVEN_ONES, [0, 1], measures, traces,
+                      pdk)
+    return Test('buffers', deck, READ_START + 2 * READ_TIME, traces, windows,
+                descriptions, check)
 
 
 def make_tests(ports, pdk):

@@ -4,6 +4,9 @@ CI draws the layout of every generator on each push and publishes the pictures
 to GitHub Pages. Pull requests get a comment with before and after pictures of
 the layouts they change.
 
+Each commit's page also has the waveforms and measurements from its simulations,
+which come from `simulation/run_simulations.py`. See `simulation/README.md`.
+
 * `render_layouts.py` runs the generators and draws the pictures. The list of
   generators, and the parameters used for those that can't run with their
   defaults, is at the top. Add new generators there. Large ones also need adding
