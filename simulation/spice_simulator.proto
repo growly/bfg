@@ -3,6 +3,9 @@
 //
 // Fields that are left out, such as the VLSIR input, must not be renumbered or
 // reused: this has to stay wire-compatible with the original.
+//
+// TODO(aryap): Import the definitions directly from the spice_server repository
+// (e.g. as a submodule) instead of keeping this copy.
 syntax = "proto3";
 
 package spiceserver;
