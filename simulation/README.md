@@ -26,7 +26,12 @@ On every push, the `simulations` job in `.github/workflows/ci.yml` generates
 circuits and simulates them with Xyce, through a
 [spice_server](https://github.com/growly/spice_server). It fails if a circuit
 doesn't work. Delays and power are reported in the job's summary, but there are
-no limits on them. Netlists and Xyce's output are attached to the run.
+no limits on them. Netlists, waveforms and Xyce's output are attached to the run.
+
+The Layouts workflow adds plots of the waveforms, and a table of everything that
+was measured, to the commit's page in the
+[layout gallery](https://growly.github.io/bfg/). It starts when CI finishes, so
+nothing is published while the `simulations` job waits for a runner.
 
 To do the same locally, from the root of the repository:
 ```
@@ -44,7 +49,8 @@ that you already have.
 
 To add a generator, write a function that returns its tests, like `make_tests`
 in `lut_b_tests.py`, and add it to `GENERATORS` in `run_simulations.py` and to
-the job's matrix. `lut_b_tests.py` also says which of the experiments in
+the job's matrix. Each test says which waveforms to plot, and describes its
+measurements. `lut_b_tests.py` also says which of the experiments in
 `experiments/clb_analysis/LutB` each test came from.
 
 These simulate the circuit that BFG intended, without parasitics from its
