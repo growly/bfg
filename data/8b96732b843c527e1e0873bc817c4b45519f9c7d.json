@@ -1,0 +1,6563 @@
+{
+ "sha": "8b96732b843c527e1e0873bc817c4b45519f9c7d",
+ "branch": "master",
+ "subject": "Merge pull request #23 from growly/simulation-plots",
+ "date": "2026-12-28T00:59:15Z",
+ "run_url": "https://github.com/growly/bfg/actions/runs/52198863285",
+ "base": {
+  "sha": "7ef50492763047042acafb0731728dc9c4f9a86e",
+  "hashes": {
+   "Interconnect": "89cd0dcaaf537cb67ec6",
+   "LutB": "24c60a3ee4b6a56d0083",
+   "S44": "ae0ce8682640223a5410",
+   "Slice": "7e5e2a5c976c4f43ce9f",
+   "InterconnectWireBlock": "64a5bb95f26a44f1bbef",
+   "LayoutDemo": "d5da76c4002e3b539962",
+   "Sky130Buf": "98316af090f4084e9cf5",
+   "Sky130Carry1": "03e5a4b05a6a084772e9",
+   "Sky130Decap": "0fe3029b6abb436c594a",
+   "Sky130Dfxtp": "9acb317cd04725f805c8",
+   "Sky130HdMux21": "39052e9807154ab22467",
+   "Sky130InterconnectMux1": "76d5574bc409dd456148",
+   "Sky130InterconnectMux2": "148278a056eb667589b9",
+   "Sky130Mux": "495dbea2af86e311eb52",
+   "Sky130PassiveMux3": "e9297e191924b0029589",
+   "Sky130SimpleTransistor": "4daed17f55f538b50b4d",
+   "Sky130SplitBuffer": "6ebcb9b42bb7ee36f504",
+   "Sky130SwitchComplex": "4164eafcaf803aa503cf",
+   "Sky130Tap": "39e086eb12c919128b1a",
+   "Sky130TransmissionGate": "5714b778996d87130ccd",
+   "Sky130TransmissionGateStack": "aab4a0060e458b13227b",
+   "Sky130Xor2": "bfc9591a645f13264473"
+  }
+ },
+ "results": [
+  {
+   "name": "Interconnect",
+   "params": "num_rows: 2 num_columns: 4",
+   "note": "2 x 4: the default, 8 x 16, needs about 54 GB of memory.",
+   "status": "ok",
+   "seconds": 41.8,
+   "hash": "89cd0dcaaf537cb67ec6",
+   "width_um": 45.23,
+   "height_um": 50.12,
+   "unrouted": 0
+  },
+  {
+   "name": "LutB",
+   "params": "",
+   "note": "",
+   "status": "ok",
+   "seconds": 192.3,
+   "hash": "24c60a3ee4b6a56d0083",
+   "width_um": 28.9,
+   "height_um": 24.96,
+   "unrouted": 0
+  },
+  {
+   "name": "S44",
+   "params": "",
+   "note": "",
+   "status": "ok",
+   "seconds": 323.5,
+   "hash": "ae0ce8682640223a5410",
+   "width_um": 28.9,
+   "height_um": 54.88,
+   "unrouted": 2
+  },
+  {
+   "name": "Slice",
+   "params": "num_luts_left: 2 num_luts_right: 2 interconnect { num_rows: 2 num_columns: 4 }",
+   "note": "2 + 2 LUTs and a 2 x 4 interconnect: the defaults need too much memory.",
+   "status": "ok",
+   "seconds": 164.4,
+   "hash": "7e5e2a5c976c4f43ce9f",
+   "width_um": 102.46,
+   "height_um": 50.36,
+   "unrouted": 0
+  },
+  {
+   "name": "InterconnectWireBlock",
+   "params": "channels { name: \"2X\" bundles { num_wires: 4 tap: true } }",
+   "note": "One channel of 4 wires: the default has no wires.",
+   "status": "ok",
+   "seconds": 0.1,
+   "hash": "64a5bb95f26a44f1bbef",
+   "width_um": 1.36,
+   "height_um": 30.0,
+   "unrouted": 0
+  },
+  {
+   "name": "LayoutDemo",
+   "params": "",
+   "note": "",
+   "status": "ok",
+   "seconds": 0.1,
+   "hash": "d5da76c4002e3b539962",
+   "width_um": 1.03,
+   "height_um": 0.86,
+   "unrouted": 0
+  },
+  {
+   "name": "Sky130Buf",
+   "params": "",
+   "note": "",
+   "status": "ok",
+   "seconds": 0.1,
+   "hash": "98316af090f4084e9cf5",
+   "width_um": 1.76,
+   "height_um": 3.2,
+   "unrouted": 0
+  },
+  {
+   "name": "Sky130Carry1",
+   "params": "",
+   "note": "",
+   "status": "ok",
+   "seconds": 0.1,
+   "hash": "03e5a4b05a6a084772e9",
+   "width_um": 20.16,
+   "height_um": 3.2,
+   "unrouted": 0
+  },
+  {
+   "name": "Sky130Decap",
+   "params": "",
+   "note": "",
+   "status": "ok",
+   "seconds": 0.1,
+   "hash": "0fe3029b6abb436c594a",
+   "width_um": 1.47,
+   "height_um": 3.2,
+   "unrouted": 0
+  },
+  {
+   "name": "Sky130Dfxtp",
+   "params": "",
+   "note": "",
+   "status": "ok",
+   "seconds": 0.1,
+   "hash": "9acb317cd04725f805c8",
+   "width_um": 6.82,
+   "height_um": 3.2,
+   "unrouted": 0
+  },
+  {
+   "name": "Sky130HdMux21",
+   "params": "",
+   "note": "",
+   "status": "ok",
+   "seconds": 0.1,
+   "hash": "39052e9807154ab22467",
+   "width_um": 4.52,
+   "height_um": 3.2,
+   "unrouted": 0
+  },
+  {
+   "name": "Sky130InterconnectMux1",
+   "params": "",
+   "note": "",
+   "status": "ok",
+   "seconds": 0.1,
+   "hash": "76d5574bc409dd456148",
+   "width_um": 11.42,
+   "height_um": 25.3,
+   "unrouted": 0
+  },
+  {
+   "name": "Sky130InterconnectMux2",
+   "params": "num_inputs: 7 num_outputs: 2",
+   "note": "7 inputs, 2 outputs: the defaults are not valid for this mux.",
+   "status": "ok",
+   "seconds": 0.2,
+   "hash": "148278a056eb667589b9",
+   "width_um": 17.86,
+   "height_um": 25.47,
+   "unrouted": 0
+  },
+  {
+   "name": "Sky130Mux",
+   "params": "",
+   "note": "",
+   "status": "ok",
+   "seconds": 0.1,
+   "hash": "495dbea2af86e311eb52",
+   "width_um": 8.95,
+   "height_um": 6.71,
+   "unrouted": 0
+  },
+  {
+   "name": "Sky130PassiveMux3",
+   "params": "",
+   "note": "",
+   "status": "ok",
+   "seconds": 0.1,
+   "hash": "e9297e191924b0029589",
+   "width_um": 6.36,
+   "height_um": 3.71,
+   "unrouted": 0
+  },
+  {
+   "name": "Sky130SimpleTransistor",
+   "params": "",
+   "note": "",
+   "status": "ok",
+   "seconds": 0.1,
+   "hash": "4daed17f55f538b50b4d",
+   "width_um": 0.72,
+   "height_um": 0.76,
+   "unrouted": 0
+  },
+  {
+   "name": "Sky130SplitBuffer",
+   "params": "",
+   "note": "",
+   "status": "ok",
+   "seconds": 0.1,
+   "hash": "6ebcb9b42bb7ee36f504",
+   "width_um": 3.725,
+   "height_um": 3.2,
+   "unrouted": 0
+  },
+  {
+   "name": "Sky130SwitchComplex",
+   "params": "",
+   "note": "",
+   "status": "ok",
+   "seconds": 0.1,
+   "hash": "4164eafcaf803aa503cf",
+   "width_um": 4.22,
+   "height_um": 1.85,
+   "unrouted": 0
+  },
+  {
+   "name": "Sky130Tap",
+   "params": "",
+   "note": "",
+   "status": "ok",
+   "seconds": 0.1,
+   "hash": "39e086eb12c919128b1a",
+   "width_um": 0.84,
+   "height_um": 3.2,
+   "unrouted": 0
+  },
+  {
+   "name": "Sky130TransmissionGate",
+   "params": "",
+   "note": "",
+   "status": "ok",
+   "seconds": 0.1,
+   "hash": "5714b778996d87130ccd",
+   "width_um": 1.0,
+   "height_um": 3.06,
+   "unrouted": 0
+  },
+  {
+   "name": "Sky130TransmissionGateStack",
+   "params": "",
+   "note": "",
+   "status": "ok",
+   "seconds": 0.1,
+   "hash": "aab4a0060e458b13227b",
+   "width_um": 5.52,
+   "height_um": 4.25,
+   "unrouted": 0
+  },
+  {
+   "name": "Sky130Xor2",
+   "params": "",
+   "note": "",
+   "status": "ok",
+   "seconds": 0.1,
+   "hash": "bfc9591a645f13264473",
+   "width_um": 3.27,
+   "height_um": 3.2,
+   "unrouted": 0
+  }
+ ],
+ "simulations": [
+  {
+   "name": "LutB",
+   "params": "add_s3_input_mux: false",
+   "tests": [
+    {
+     "name": "buffers",
+     "status": "ok",
+     "results": {
+      "clk_i_0_ps": 65.60263,
+      "clk_0_ps": 226.6268,
+      "clk_i_1_ps": 65.60263,
+      "clk_1_ps": 226.6268,
+      "mux_s0_b_ps": 27.10745,
+      "mux_s0_ps": 86.40912
+     },
+     "measurements": [
+      {
+       "name": "clk_i_0",
+       "description": "Delay from CLK to clk_i_0",
+       "value": 6.560263e-11,
+       "unit": "s"
+      },
+      {
+       "name": "clk_0",
+       "description": "Delay from CLK to clk_0",
+       "value": 2.266268e-10,
+       "unit": "s"
+      },
+      {
+       "name": "clk_i_1",
+       "description": "Delay from CLK to clk_i_1",
+       "value": 6.560263e-11,
+       "unit": "s"
+      },
+      {
+       "name": "clk_1",
+       "description": "Delay from CLK to clk_1",
+       "value": 2.266268e-10,
+       "unit": "s"
+      },
+      {
+       "name": "mux_s0_b",
+       "description": "Delay from S0 to mux_s0_b",
+       "value": 2.710745e-11,
+       "unit": "s"
+      },
+      {
+       "name": "mux_s0",
+       "description": "Delay from S0 to mux_s0",
+       "value": 8.640912e-11,
+       "unit": "s"
+      }
+     ],
+     "plot": "0b04bacc8f69619c907d",
+     "errors": [],
+     "seconds": 6.6
+    },
+    {
+     "name": "read_even_ones",
+     "status": "ok",
+     "results": {
+      "scan_power_uw": 157.52169,
+      "read_power_uw": 94.549644,
+      "max_delay_ps": 437.4499999999971,
+      "mean_delay_ps": 389.6962499999996,
+      "slowest_read": "0 to 1"
+     },
+     "measurements": [
+      {
+       "name": "v0",
+       "description": "MUX at the end of read 0, of address 0",
+       "value": 1.8,
+       "unit": "V"
+      },
+      {
+       "name": "v1",
+       "description": "MUX at the end of read 1, of address 1",
+       "value": 7.30571e-06,
+       "unit": "V"
+      },
+      {
+       "name": "v2",
+       "description": "MUX at the end of read 2, of address 2",
+       "value": 1.799975,
+       "unit": "V"
+      },
+      {
+       "name": "v3",
+       "description": "MUX at the end of read 3, of address 3",
+       "value": 3.89876e-06,
+       "unit": "V"
+      },
+      {
+       "name": "v4",
+       "description": "MUX at the end of read 4, of address 4",
+       "value": 1.799991,
+       "unit": "V"
+      },
+      {
+       "name": "v5",
+       "description": "MUX at the end of read 5, of address 5",
+       "value": 2.921238e-06,
+       "unit": "V"
+      },
+      {
+       "name": "v6",
+       "description": "MUX at the end of read 6, of address 6",
+       "value": 1.800006,
+       "unit": "V"
+      },
+      {
+       "name": "v7",
+       "description": "MUX at the end of read 7, of address 7",
+       "value": 3.636534e-06,
+       "unit": "V"
+      },
+      {
+       "name": "v8",
+       "description": "MUX at the end of read 8, of address 8",
+       "value": 1.799999,
+       "unit": "V"
+      },
+      {
+       "name": "v9",
+       "description": "MUX at the end of read 9, of address 9",
+       "value": 3.90527e-06,
+       "unit": "V"
+      },
+      {
+       "name": "v10",
+       "description": "MUX at the end of read 10, of address 10",
+       "value": 1.800004,
+       "unit": "V"
+      },
+      {
+       "name": "v11",
+       "description": "MUX at the end of read 11, of address 11",
+       "value": 4.300899e-06,
+       "unit": "V"
+      },
+      {
+       "name": "v12",
+       "description": "MUX at the end of read 12, of address 12",
+       "value": 1.799977,
+       "unit": "V"
+      },
+      {
+       "name": "v13",
+       "description": "MUX at the end of read 13, of address 13",
+       "value": 3.076423e-06,
+       "unit": "V"
+      },
+      {
+       "name": "v14",
+       "description": "MUX at the end of read 14, of address 14",
+       "value": 1.799997,
+       "unit": "V"
+      },
+      {
+       "name": "v15",
+       "description": "MUX at the end of read 15, of address 15",
+       "value": 3.271768e-06,
+       "unit": "V"
+      },
+      {
+       "name": "v16",
+       "description": "MUX at the end of read 16, of address 0",
+       "value": 1.800002,
+       "unit": "V"
+      },
+      {
+       "name": "t1",
+       "description": "When MUX last switches in read 1, which starts at 39.55 ns",
+       "value": 3.998745e-08,
+       "unit": "s"
+      },
+      {
+       "name": "t2",
+       "description": "When MUX last switches in read 2, which starts at 41.05 ns",
+       "value": 4.140079e-08,
+       "unit": "s"
+      },
+      {
+       "name": "t3",
+       "description": "When MUX last switches in read 3, which starts at 42.55 ns",
+       "value": 4.297626e-08,
+       "unit": "s"
+      },
+      {
+       "name": "t4",
+       "description": "When MUX last switches in read 4, which starts at 44.05 ns",
+       "value": 4.439909e-08,
+       "unit": "s"
+      },
+      {
+       "name": "t5",
+       "description": "When MUX last switches in read 5, which starts at 45.55 ns",
+       "value": 4.597978e-08,
+       "unit": "s"
+      },
+      {
+       "name": "t6",
+       "description": "When MUX last switches in read 6, which starts at 47.05 ns",
+       "value": 4.739988e-08,
+       "unit": "s"
+      },
+      {
+       "name": "t7",
+       "description": "When MUX last switches in read 7, which starts at 48.55 ns",
+       "value": 4.897638e-08,
+       "unit": "s"
+      },
+      {
+       "name": "t8",
+       "description": "When MUX last switches in read 8, which starts at 50.05 ns",
+       "value": 5.040348e-08,
+       "unit": "s"
+      },
+      {
+       "name": "t9",
+       "description": "When MUX last switches in read 9, which starts at 51.55 ns",
+       "value": 5.197749e-08,
+       "unit": "s"
+      },
+      {
+       "name": "t10",
+       "description": "When MUX last switches in read 10, which starts at 53.05 ns",
+       "value": 5.340056e-08,
+       "unit": "s"
+      },
+      {
+       "name": "t11",
+       "description": "When MUX last switches in read 11, which starts at 54.55 ns",
+       "value": 5.497615e-08,
+       "unit": "s"
+      },
+      {
+       "name": "t12",
+       "description": "When MUX last switches in read 12, which starts at 56.05 ns",
+       "value": 5.639889e-08,
+       "unit": "s"
+      },
+      {
+       "name": "t13",
+       "description": "When MUX last switches in read 13, which starts at 57.55 ns",
+       "value": 5.797975e-08,
+       "unit": "s"
+      },
+      {
+       "name": "t14",
+       "description": "When MUX last switches in read 14, which starts at 59.05 ns",
+       "value": 5.940028e-08,
+       "unit": "s"
+      },
+      {
+       "name": "t15",
+       "description": "When MUX last switches in read 15, which starts at 60.55 ns",
+       "value": 6.097636e-08,
+       "unit": "s"
+      },
+      {
+       "name": "t16",
+       "description": "When MUX last switches in read 16, which starts at 62.05 ns",
+       "value": 6.240255e-08,
+       "unit": "s"
+      },
+      {
+       "name": "i_scan",
+       "description": "Mean current of VPWR source while loading",
+       "value": -8.751205e-05,
+       "unit": "A"
+      },
+      {
+       "name": "i_read",
+       "description": "Mean current of VPWR source while reading",
+       "value": -5.252758e-05,
+       "unit": "A"
+      }
+     ],
+     "plot": "0b76f476a846270b7f29",
+     "errors": [],
+     "seconds": 9.7
+    },
+    {
+     "name": "read_odd_ones",
+     "status": "ok",
+     "results": {
+      "scan_power_uw": 174.030084,
+      "read_power_uw": 78.359202,
+      "max_delay_ps": 428.58999999999844,
+      "mean_delay_ps": 375.14687499999974,
+      "slowest_read": "1 to 2"
+     },
+     "measurements": [
+      {
+       "name": "v0",
+       "description": "MUX at the end of read 0, of address 0",
+       "value": 2.706208e-09,
+       "unit": "V"
+      },
+      {
+       "name": "v1",
+       "description": "MUX at the end of read 1, of address 1",
+       "value": 1.8,
+       "unit": "V"
+      },
+      {
+       "name": "v2",
+       "description": "MUX at the end of read 2, of address 2",
+       "value": 3.893575e-06,
+       "unit": "V"
+      },
+      {
+       "name": "v3",
+       "description": "MUX at the end of read 3, of address 3",
+       "value": 1.799992,
+       "unit": "V"
+      },
+      {
+       "name": "v4",
+       "description": "MUX at the end of read 4, of address 4",
+       "value": -7.032173e-07,
+       "unit": "V"
+      },
+      {
+       "name": "v5",
+       "description": "MUX at the end of read 5, of address 5",
+       "value": 1.800011,
+       "unit": "V"
+      },
+      {
+       "name": "v6",
+       "description": "MUX at the end of read 6, of address 6",
+       "value": 6.008398e-07,
+       "unit": "V"
+      },
+      {
+       "name": "v7",
+       "description": "MUX at the end of read 7, of address 7",
+       "value": 1.799997,
+       "unit": "V"
+      },
+      {
+       "name": "v8",
+       "description": "MUX at the end of read 8, of address 8",
+       "value": 4.228208e-06,
+       "unit": "V"
+      },
+      {
+       "name": "v9",
+       "description": "MUX at the end of read 9, of address 9",
+       "value": 1.799984,
+       "unit": "V"
+      },
+      {
+       "name": "v10",
+       "description": "MUX at the end of read 10, of address 10",
+       "value": 3.992075e-06,
+       "unit": "V"
+      },
+      {
+       "name": "v11",
+       "description": "MUX at the end of read 11, of address 11",
+       "value": 1.8,
+       "unit": "V"
+      },
+      {
+       "name": "v12",
+       "description": "MUX at the end of read 12, of address 12",
+       "value": -7.112962e-07,
+       "unit": "V"
+      },
+      {
+       "name": "v13",
+       "description": "MUX at the end of read 13, of address 13",
+       "value": 1.799983,
+       "unit": "V"
+      },
+      {
+       "name": "v14",
+       "description": "MUX at the end of read 14, of address 14",
+       "value": 4.374271e-07,
+       "unit": "V"
+      },
+      {
+       "name": "v15",
+       "description": "MUX at the end of read 15, of address 15",
+       "value": 1.799996,
+       "unit": "V"
+      },
+      {
+       "name": "v16",
+       "description": "MUX at the end of read 16, of address 0",
+       "value": 2.160645e-06,
+       "unit": "V"
+      },
+      {
+       "name": "t1",
+       "description": "When MUX last switches in read 1, which starts at 39.55 ns",
+       "value": 3.98784e-08,
+       "unit": "s"
+      },
+      {
+       "name": "t2",
+       "description": "When MUX last switches in read 2, which starts at 41.05 ns",
+       "value": 4.147859e-08,
+       "unit": "s"
+      },
+      {
+       "name": "t3",
+       "description": "When MUX last switches in read 3, which starts at 42.55 ns",
+       "value": 4.287331e-08,
+       "unit": "s"
+      },
+      {
+       "name": "t4",
+       "description": "When MUX last switches in read 4, which starts at 44.05 ns",
+       "value": 4.44769e-08,
+       "unit": "s"
+      },
+      {
+       "name": "t5",
+       "description": "When MUX last switches in read 5, which starts at 45.55 ns",
+       "value": 4.58745e-08,
+       "unit": "s"
+      },
+      {
+       "name": "t6",
+       "description": "When MUX last switches in read 6, which starts at 47.05 ns",
+       "value": 4.747823e-08,
+       "unit": "s"
+      },
+      {
+       "name": "t7",
+       "description": "When MUX last switches in read 7, which starts at 48.55 ns",
+       "value": 4.887457e-08,
+       "unit": "s"
+      },
+      {
+       "name": "t8",
+       "description": "When MUX last switches in read 8, which starts at 50.05 ns",
+       "value": 5.046961e-08,
+       "unit": "s"
+      },
+      {
+       "name": "t9",
+       "description": "When MUX last switches in read 9, which starts at 51.55 ns",
+       "value": 5.187457e-08,
+       "unit": "s"
+      },
+      {
+       "name": "t10",
+       "description": "When MUX last switches in read 10, which starts at 53.05 ns",
+       "value": 5.347858e-08,
+       "unit": "s"
+      },
+      {
+       "name": "t11",
+       "description": "When MUX last switches in read 11, which starts at 54.55 ns",
+       "value": 5.487356e-08,
+       "unit": "s"
+      },
+      {
+       "name": "t12",
+       "description": "When MUX last switches in read 12, which starts at 56.05 ns",
+       "value": 5.647689e-08,
+       "unit": "s"
+      },
+      {
+       "name": "t13",
+       "description": "When MUX last switches in read 13, which starts at 57.55 ns",
+       "value": 5.787296e-08,
+       "unit": "s"
+      },
+      {
+       "name": "t14",
+       "description": "When MUX last switches in read 14, which starts at 59.05 ns",
+       "value": 5.947823e-08,
+       "unit": "s"
+      },
+      {
+       "name": "t15",
+       "description": "When MUX last switches in read 15, which starts at 60.55 ns",
+       "value": 6.087268e-08,
+       "unit": "s"
+      },
+      {
+       "name": "t16",
+       "description": "When MUX last switches in read 16, which starts at 62.05 ns",
+       "value": 6.247077e-08,
+       "unit": "s"
+      },
+      {
+       "name": "i_scan",
+       "description": "Mean current of VPWR source while loading",
+       "value": -9.668338e-05,
+       "unit": "A"
+      },
+      {
+       "name": "i_read",
+       "description": "Mean current of VPWR source while reading",
+       "value": -4.353289e-05,
+       "unit": "A"
+      }
+     ],
+     "plot": "26e16b7cf95adc1f1b69",
+     "errors": [],
+     "seconds": 10.5
+    },
+    {
+     "name": "read_random",
+     "status": "ok",
+     "results": {
+      "scan_power_uw": 174.030084,
+      "read_power_uw": 85.147974,
+      "max_delay_ps": 432.42999999999824,
+      "mean_delay_ps": 371.86232323232434,
+      "slowest_read": "1 to 14"
+     },
+     "measurements": [
+      {
+       "name": "v0",
+       "description": "MUX at the end of read 0, of address 0",
+       "value": 2.706208e-09,
+       "unit": "V"
+      },
+      {
+       "name": "v1",
+       "description": "MUX at the end of read 1, of address 10",
+       "value": -1.500671e-07,
+       "unit": "V"
+      },
+      {
+       "name": "v2",
+       "description": "MUX at the end of read 2, of address 15",
+       "value": 1.799992,
+       "unit": "V"
+      },
+      {
+       "name": "v3",
+       "description": "MUX at the end of read 3, of address 10",
+       "value": 6.756026e-07,
+       "unit": "V"
+      },
+      {
+       "name": "v4",
+       "description": "MUX at the end of read 4, of address 1",
+       "value": 1.800005,
+       "unit": "V"
+      },
+      {
+       "name": "v5",
+       "description": "MUX at the end of read 5, of address 8",
+       "value": -5.081939e-07,
+       "unit": "V"
+      },
+      {
+       "name": "v6",
+       "description": "MUX at the end of read 6, of address 7",
+       "value": 1.800004,
+       "unit": "V"
+      },
+      {
+       "name": "v7",
+       "description": "MUX at the end of read 7, of address 0",
+       "value": 4.192084e-06,
+       "unit": "V"
+      },
+      {
+       "name": "v8",
+       "description": "MUX at the end of read 8, of address 7",
+       "value": 1.800009,
+       "unit": "V"
+      },
+      {
+       "name": "v9",
+       "description": "MUX at the end of read 9, of address 14",
+       "value": 1.970896e-06,
+       "unit": "V"
+      },
+      {
+       "name": "v10",
+       "description": "MUX at the end of read 10, of address 7",
+       "value": 1.79998,
+       "unit": "V"
+      },
+      {
+       "name": "v11",
+       "description": "MUX at the end of read 11, of address 4",
+       "value": 1.793863e-06,
+       "unit": "V"
+      },
+      {
+       "name": "v12",
+       "description": "MUX at the end of read 12, of address 15",
+       "value": 1.799997,
+       "unit": "V"
+      },
+      {
+       "name": "v13",
+       "description": "MUX at the end of read 13, of address 14",
+       "value": -1.811595e-06,
+       "unit": "V"
+      },
+      {
+       "name": "v14",
+       "description": "MUX at the end of read 14, of address 5",
+       "value": 1.799995,
+       "unit": "V"
+      },
+      {
+       "name": "v15",
+       "description": "MUX at the end of read 15, of address 2",
+       "value": 1.844305e-06,
+       "unit": "V"
+      },
+      {
+       "name": "v16",
+       "description": "MUX at the end of read 16, of address 1",
+       "value": 1.799981,
+       "unit": "V"
+      },
+      {
+       "name": "v17",
+       "description": "MUX at the end of read 17, of address 14",
+       "value": -3.707892e-07,
+       "unit": "V"
+      },
+      {
+       "name": "v18",
+       "description": "MUX at the end of read 18, of address 1",
+       "value": 1.800001,
+       "unit": "V"
+      },
+      {
+       "name": "v19",
+       "description": "MUX at the end of read 19, of address 10",
+       "value": 7.393069e-06,
+       "unit": "V"
+      },
+      {
+       "name": "v20",
+       "description": "MUX at the end of read 20, of address 11",
+       "value": 1.800023,
+       "unit": "V"
+      },
+      {
+       "name": "v21",
+       "description": "MUX at the end of read 21, of address 0",
+       "value": 2.024068e-06,
+       "unit": "V"
+      },
+      {
+       "name": "v22",
+       "description": "MUX at the end of read 22, of address 11",
+       "value": 1.800001,
+       "unit": "V"
+      },
+      {
+       "name": "v23",
+       "description": "MUX at the end of read 23, of address 4",
+       "value": -9.674692e-06,
+       "unit": "V"
+      },
+      {
+       "name": "v24",
+       "description": "MUX at the end of read 24, of address 3",
+       "value": 1.800002,
+       "unit": "V"
+      },
+      {
+       "name": "v25",
+       "description": "MUX at the end of read 25, of address 2",
+       "value": -1.813672e-06,
+       "unit": "V"
+      },
+      {
+       "name": "v26",
+       "description": "MUX at the end of read 26, of address 15",
+       "value": 1.8,
+       "unit": "V"
+      },
+      {
+       "name": "v27",
+       "description": "MUX at the end of read 27, of address 4",
+       "value": 2.002127e-06,
+       "unit": "V"
+      },
+      {
+       "name": "v28",
+       "description": "MUX at the end of read 28, of address 9",
+       "value": 1.799998,
+       "unit": "V"
+      },
+      {
+       "name": "v29",
+       "description": "MUX at the end of read 29, of address 4",
+       "value": -5.204534e-07,
+       "unit": "V"
+      },
+      {
+       "name": "v30",
+       "description": "MUX at the end of read 30, of address 11",
+       "value": 1.800006,
+       "unit": "V"
+      },
+      {
+       "name": "v31",
+       "description": "MUX at the end of read 31, of address 0",
+       "value": 2.039733e-06,
+       "unit": "V"
+      },
+      {
+       "name": "v32",
+       "description": "MUX at the end of read 32, of address 5",
+       "value": 1.80001,
+       "unit": "V"
+      },
+      {
+       "name": "v33",
+       "description": "MUX at the end of read 33, of address 6",
+       "value": 4.365265e-07,
+       "unit": "V"
+      },
+      {
+       "name": "v34",
+       "description": "MUX at the end of read 34, of address 15",
+       "value": 1.800004,
+       "unit": "V"
+      },
+      {
+       "name": "v35",
+       "description": "MUX at the end of read 35, of address 6",
+       "value": -2.758443e-07,
+       "unit": "V"
+      },
+      {
+       "name": "v36",
+       "description": "MUX at the end of read 36, of address 5",
+       "value": 1.800022,
+       "unit": "V"
+      },
+      {
+       "name": "v37",
+       "description": "MUX at the end of read 37, of address 14",
+       "value": 7.455319e-06,
+       "unit": "V"
+      },
+      {
+       "name": "v38",
+       "description": "MUX at the end of read 38, of address 3",
+       "value": 1.800003,
+       "unit": "V"
+      },
+      {
+       "name": "v39",
+       "description": "MUX at the end of read 39, of address 0",
+       "value": 1.610212e-06,
+       "unit": "V"
+      },
+      {
+       "name": "v40",
+       "description": "MUX at the end of read 40, of address 7",
+       "value": 1.800005,
+       "unit": "V"
+      },
+      {
+       "name": "v41",
+       "description": "MUX at the end of read 41, of address 8",
+       "value": 4.30997e-06,
+       "unit": "V"
+      },
+      {
+       "name": "v42",
+       "description": "MUX at the end of read 42, of address 9",
+       "value": 1.800009,
+       "unit": "V"
+      },
+      {
+       "name": "v43",
+       "description": "MUX at the end of read 43, of address 4",
+       "value": -5.233002e-07,
+       "unit": "V"
+      },
+      {
+       "name": "v44",
+       "description": "MUX at the end of read 44, of address 3",
+       "value": 1.800009,
+       "unit": "V"
+      },
+      {
+       "name": "v45",
+       "description": "MUX at the end of read 45, of address 2",
+       "value": -1.834644e-06,
+       "unit": "V"
+      },
+      {
+       "name": "v46",
+       "description": "MUX at the end of read 46, of address 7",
+       "value": 1.79999,
+       "unit": "V"
+      },
+      {
+       "name": "v47",
+       "description": "MUX at the end of read 47, of address 8",
+       "value": 4.313683e-06,
+       "unit": "V"
+      },
+      {
+       "name": "v48",
+       "description": "MUX at the end of read 48, of address 11",
+       "value": 1.800011,
+       "unit": "V"
+      },
+      {
+       "name": "v49",
+       "description": "MUX at the end of read 49, of address 10",
+       "value": -1.833629e-06,
+       "unit": "V"
+      },
+      {
+       "name": "v50",
+       "description": "MUX at the end of read 50, of address 15",
+       "value": 1.800008,
+       "unit": "V"
+      },
+      {
+       "name": "v51",
+       "description": "MUX at the end of read 51, of address 14",
+       "value": -1.844397e-06,
+       "unit": "V"
+      },
+      {
+       "name": "v52",
+       "description": "MUX at the end of read 52, of address 9",
+       "value": 1.799969,
+       "unit": "V"
+      },
+      {
+       "name": "v53",
+       "description": "MUX at the end of read 53, of address 10",
+       "value": 4.085672e-06,
+       "unit": "V"
+      },
+      {
+       "name": "v54",
+       "description": "MUX at the end of read 54, of address 9",
+       "value": 1.799997,
+       "unit": "V"
+      },
+      {
+       "name": "v55",
+       "description": "MUX at the end of read 55, of address 2",
+       "value": -4.787799e-06,
+       "unit": "V"
+      },
+      {
+       "name": "v56",
+       "description": "MUX at the end of read 56, of address 15",
+       "value": 1.800009,
+       "unit": "V"
+      },
+      {
+       "name": "v57",
+       "description": "MUX at the end of read 57, of address 0",
+       "value": -5.993355e-07,
+       "unit": "V"
+      },
+      {
+       "name": "v58",
+       "description": "MUX at the end of read 58, of address 9",
+       "value": 1.799981,
+       "unit": "V"
+      },
+      {
+       "name": "v59",
+       "description": "MUX at the end of read 59, of address 12",
+       "value": 1.763868e-06,
+       "unit": "V"
+      },
+      {
+       "name": "v60",
+       "description": "MUX at the end of read 60, of address 7",
+       "value": 1.80001,
+       "unit": "V"
+      },
+      {
+       "name": "v61",
+       "description": "MUX at the end of read 61, of address 4",
+       "value": 1.87694e-06,
+       "unit": "V"
+      },
+      {
+       "name": "v62",
+       "description": "MUX at the end of read 62, of address 15",
+       "value": 1.79998,
+       "unit": "V"
+      },
+      {
+       "name": "v63",
+       "description": "MUX at the end of read 63, of address 6",
+       "value": -2.843271e-07,
+       "unit": "V"
+      },
+      {
+       "name": "v64",
+       "description": "MUX at the end of read 64, of address 3",
+       "value": 1.800007,
+       "unit": "V"
+      },
+      {
+       "name": "v65",
+       "description": "MUX at the end of read 65, of address 2",
+       "value": 1.887675e-06,
+       "unit": "V"
+      },
+      {
+       "name": "v66",
+       "description": "MUX at the end of read 66, of address 3",
+       "value": 1.8,
+       "unit": "V"
+      },
+      {
+       "name": "v67",
+       "description": "MUX at the end of read 67, of address 6",
+       "value": 1.906087e-06,
+       "unit": "V"
+      },
+      {
+       "name": "v68",
+       "description": "MUX at the end of read 68, of address 15",
+       "value": 1.800005,
+       "unit": "V"
+      },
+      {
+       "name": "v69",
+       "description": "MUX at the end of read 69, of address 10",
+       "value": 5.09913e-07,
+       "unit": "V"
+      },
+      {
+       "name": "v70",
+       "description": "MUX at the end of read 70, of address 11",
+       "value": 1.800002,
+       "unit": "V"
+      },
+      {
+       "name": "v71",
+       "description": "MUX at the end of read 71, of address 6",
+       "value": 1.918035e-06,
+       "unit": "V"
+      },
+      {
+       "name": "v72",
+       "description": "MUX at the end of read 72, of address 5",
+       "value": 1.799997,
+       "unit": "V"
+      },
+      {
+       "name": "v73",
+       "description": "MUX at the end of read 73, of address 6",
+       "value": 4.411419e-07,
+       "unit": "V"
+      },
+      {
+       "name": "v74",
+       "description": "MUX at the end of read 74, of address 9",
+       "value": 1.799983,
+       "unit": "V"
+      },
+      {
+       "name": "v75",
+       "description": "MUX at the end of read 75, of address 0",
+       "value": 6.724814e-06,
+       "unit": "V"
+      },
+      {
+       "name": "v76",
+       "description": "MUX at the end of read 76, of address 9",
+       "value": 1.800019,
+       "unit": "V"
+      },
+      {
+       "name": "v77",
+       "description": "MUX at the end of read 77, of address 10",
+       "value": 4.114978e-06,
+       "unit": "V"
+      },
+      {
+       "name": "v78",
+       "description": "MUX at the end of read 78, of address 11",
+       "value": 1.800007,
+       "unit": "V"
+      },
+      {
+       "name": "v79",
+       "description": "MUX at the end of read 79, of address 14",
+       "value": 1.917043e-06,
+       "unit": "V"
+      },
+      {
+       "name": "v80",
+       "description": "MUX at the end of read 80, of address 7",
+       "value": 1.80001,
+       "unit": "V"
+      },
+      {
+       "name": "v81",
+       "description": "MUX at the end of read 81, of address 4",
+       "value": 1.88402e-06,
+       "unit": "V"
+      },
+      {
+       "name": "v82",
+       "description": "MUX at the end of read 82, of address 11",
+       "value": 1.80001,
+       "unit": "V"
+      },
+      {
+       "name": "v83",
+       "description": "MUX at the end of read 83, of address 14",
+       "value": 1.904807e-06,
+       "unit": "V"
+      },
+      {
+       "name": "v84",
+       "description": "MUX at the end of read 84, of address 11",
+       "value": 1.799987,
+       "unit": "V"
+      },
+      {
+       "name": "v85",
+       "description": "MUX at the end of read 85, of address 12",
+       "value": -7.2342e-07,
+       "unit": "V"
+      },
+      {
+       "name": "v86",
+       "description": "MUX at the end of read 86, of address 13",
+       "value": 1.799993,
+       "unit": "V"
+      },
+      {
+       "name": "v87",
+       "description": "MUX at the end of read 87, of address 0",
+       "value": 2.00583e-06,
+       "unit": "V"
+      },
+      {
+       "name": "v88",
+       "description": "MUX at the end of read 88, of address 7",
+       "value": 1.800003,
+       "unit": "V"
+      },
+      {
+       "name": "v89",
+       "description": "MUX at the end of read 89, of address 6",
+       "value": -1.862026e-06,
+       "unit": "V"
+      },
+      {
+       "name": "v90",
+       "description": "MUX at the end of read 90, of address 1",
+       "value": 1.799972,
+       "unit": "V"
+      },
+      {
+       "name": "v91",
+       "description": "MUX at the end of read 91, of address 6",
+       "value": 4.275012e-06,
+       "unit": "V"
+      },
+      {
+       "name": "v92",
+       "description": "MUX at the end of read 92, of address 3",
+       "value": 1.799995,
+       "unit": "V"
+      },
+      {
+       "name": "v93",
+       "description": "MUX at the end of read 93, of address 2",
+       "value": 1.909322e-06,
+       "unit": "V"
+      },
+      {
+       "name": "v94",
+       "description": "MUX at the end of read 94, of address 9",
+       "value": 1.800019,
+       "unit": "V"
+      },
+      {
+       "name": "v95",
+       "description": "MUX at the end of read 95, of address 0",
+       "value": 6.733147e-06,
+       "unit": "V"
+      },
+      {
+       "name": "v96",
+       "description": "MUX at the end of read 96, of address 7",
+       "value": 1.800003,
+       "unit": "V"
+      },
+      {
+       "name": "v97",
+       "description": "MUX at the end of read 97, of address 10",
+       "value": 4.200296e-06,
+       "unit": "V"
+      },
+      {
+       "name": "v98",
+       "description": "MUX at the end of read 98, of address 5",
+       "value": 1.800009,
+       "unit": "V"
+      },
+      {
+       "name": "v99",
+       "description": "MUX at the end of read 99, of address 2",
+       "value": 1.921834e-06,
+       "unit": "V"
+      },
+      {
+       "name": "v100",
+       "description": "MUX at the end of read 100, of address 5",
+       "value": 1.800004,
+       "unit": "V"
+      },
+      {
+       "name": "t2",
+       "description": "When MUX last switches in read 2, which starts at 41.05 ns",
+       "value": 4.136878e-08,
+       "unit": "s"
+      },
+      {
+       "name": "t3",
+       "description": "When MUX last switches in read 3, which starts at 42.55 ns",
+       "value": 4.297122e-08,
+       "unit": "s"
+      },
+      {
+       "name": "t4",
+       "description": "When MUX last switches in read 4, which starts at 44.05 ns",
+       "value": 4.438319e-08,
+       "unit": "s"
+      },
+      {
+       "name": "t5",
+       "description": "When MUX last switches in read 5, which starts at 45.55 ns",
+       "value": 4.59683e-08,
+       "unit": "s"
+      },
+      {
+       "name": "t6",
+       "description": "When MUX last switches in read 6, which starts at 47.05 ns",
+       "value": 4.736397e-08,
+       "unit": "s"
+      },
+      {
+       "name": "t7",
+       "description": "When MUX last switches in read 7, which starts at 48.55 ns",
+       "value": 4.896874e-08,
+       "unit": "s"
+      },
+      {
+       "name": "t8",
+       "description": "When MUX last switches in read 8, which starts at 50.05 ns",
+       "value": 5.036394e-08,
+       "unit": "s"
+      },
+      {
+       "name": "t9",
+       "description": "When MUX last switches in read 9, which starts at 51.55 ns",
+       "value": 5.196802e-08,
+       "unit": "s"
+      },
+      {
+       "name": "t10",
+       "description": "When MUX last switches in read 10, which starts at 53.05 ns",
+       "value": 5.337441e-08,
+       "unit": "s"
+      },
+      {
+       "name": "t11",
+       "description": "When MUX last switches in read 11, which starts at 54.55 ns",
+       "value": 5.496474e-08,
+       "unit": "s"
+      },
+      {
+       "name": "t12",
+       "description": "When MUX last switches in read 12, which starts at 56.05 ns",
+       "value": 5.636976e-08,
+       "unit": "s"
+      },
+      {
+       "name": "t13",
+       "description": "When MUX last switches in read 13, which starts at 57.55 ns",
+       "value": 5.796835e-08,
+       "unit": "s"
+      },
+      {
+       "name": "t14",
+       "description": "When MUX last switches in read 14, which starts at 59.05 ns",
+       "value": 5.938274e-08,
+       "unit": "s"
+      },
+      {
+       "name": "t15",
+       "description": "When MUX last switches in read 15, which starts at 60.55 ns",
+       "value": 6.097585e-08,
+       "unit": "s"
+      },
+      {
+       "name": "t16",
+       "description": "When MUX last switches in read 16, which starts at 62.05 ns",
+       "value": 6.238378e-08,
+       "unit": "s"
+      },
+      {
+       "name": "t17",
+       "description": "When MUX last switches in read 17, which starts at 63.55 ns",
+       "value": 6.398243e-08,
+       "unit": "s"
+      },
+      {
+       "name": "t18",
+       "description": "When MUX last switches in read 18, which starts at 65.05 ns",
+       "value": 6.538111e-08,
+       "unit": "s"
+      },
+      {
+       "name": "t19",
+       "description": "When MUX last switches in read 19, which starts at 66.55 ns",
+       "value": 6.697771e-08,
+       "unit": "s"
+      },
+      {
+       "name": "t20",
+       "description": "When MUX last switches in read 20, which starts at 68.05 ns",
+       "value": 6.837355e-08,
+       "unit": "s"
+      },
+      {
+       "name": "t21",
+       "description": "When MUX last switches in read 21, which starts at 69.55 ns",
+       "value": 6.996599e-08,
+       "unit": "s"
+      },
+      {
+       "name": "t22",
+       "description": "When MUX last switches in read 22, which starts at 71.05 ns",
+       "value": 7.137005e-08,
+       "unit": "s"
+      },
+      {
+       "name": "t23",
+       "description": "When MUX last switches in read 23, which starts at 72.55 ns",
+       "value": 7.297652e-08,
+       "unit": "s"
+      },
+      {
+       "name": "t24",
+       "description": "When MUX last switches in read 24, which starts at 74.05 ns",
+       "value": 7.436626e-08,
+       "unit": "s"
+      },
+      {
+       "name": "t25",
+       "description": "When MUX last switches in read 25, which starts at 75.55 ns",
+       "value": 7.596863e-08,
+       "unit": "s"
+      },
+      {
+       "name": "t26",
+       "description": "When MUX last switches in read 26, which starts at 77.05 ns",
+       "value": 7.736819e-08,
+       "unit": "s"
+      },
+      {
+       "name": "t27",
+       "description": "When MUX last switches in read 27, which starts at 78.55 ns",
+       "value": 7.89656e-08,
+       "unit": "s"
+      },
+      {
+       "name": "t28",
+       "description": "When MUX last switches in read 28, which starts at 80.05 ns",
+       "value": 8.037356e-08,
+       "unit": "s"
+      },
+      {
+       "name": "t29",
+       "description": "When MUX last switches in read 29, which starts at 81.55 ns",
+       "value": 8.197538e-08,
+       "unit": "s"
+      },
+      {
+       "name": "t30",
+       "description": "When MUX last switches in read 30, which starts at 83.05 ns",
+       "value": 8.33662e-08,
+       "unit": "s"
+      },
+      {
+       "name": "t31",
+       "description": "When MUX last switches in read 31, which starts at 84.55 ns",
+       "value": 8.496599e-08,
+       "unit": "s"
+      },
+      {
+       "name": "t32",
+       "description": "When MUX last switches in read 32, which starts at 86.05 ns",
+       "value": 8.636762e-08,
+       "unit": "s"
+      },
+      {
+       "name": "t33",
+       "description": "When MUX last switches in read 33, which starts at 87.55 ns",
+       "value": 8.797822e-08,
+       "unit": "s"
+      },
+      {
+       "name": "t34",
+       "description": "When MUX last switches in read 34, which starts at 89.05 ns",
+       "value": 8.937426e-08,
+       "unit": "s"
+      },
+      {
+       "name": "t35",
+       "description": "When MUX last switches in read 35, which starts at 90.55 ns",
+       "value": 9.096738e-08,
+       "unit": "s"
+      },
+      {
+       "name": "t36",
+       "description": "When MUX last switches in read 36, which starts at 92.05 ns",
+       "value": 9.238317e-08,
+       "unit": "s"
+      },
+      {
+       "name": "t37",
+       "description": "When MUX last switches in read 37, which starts at 93.55 ns",
+       "value": 9.397746e-08,
+       "unit": "s"
+      },
+      {
+       "name": "t38",
+       "description": "When MUX last switches in read 38, which starts at 95.05 ns",
+       "value": 9.537202e-08,
+       "unit": "s"
+      },
+      {
+       "name": "t39",
+       "description": "When MUX last switches in read 39, which starts at 96.55 ns",
+       "value": 9.696648e-08,
+       "unit": "s"
+      },
+      {
+       "name": "t40",
+       "description": "When MUX last switches in read 40, which starts at 98.05 ns",
+       "value": 9.83653e-08,
+       "unit": "s"
+      },
+      {
+       "name": "t41",
+       "description": "When MUX last switches in read 41, which starts at 99.55 ns",
+       "value": 9.99696e-08,
+       "unit": "s"
+      },
+      {
+       "name": "t42",
+       "description": "When MUX last switches in read 42, which starts at 101.05 ns",
+       "value": 1.01374e-07,
+       "unit": "s"
+      },
+      {
+       "name": "t43",
+       "description": "When MUX last switches in read 43, which starts at 102.55 ns",
+       "value": 1.029754e-07,
+       "unit": "s"
+      },
+      {
+       "name": "t44",
+       "description": "When MUX last switches in read 44, which starts at 104.05 ns",
+       "value": 1.043663e-07,
+       "unit": "s"
+      },
+      {
+       "name": "t45",
+       "description": "When MUX last switches in read 45, which starts at 105.55 ns",
+       "value": 1.059686e-07,
+       "unit": "s"
+      },
+      {
+       "name": "t46",
+       "description": "When MUX last switches in read 46, which starts at 107.05 ns",
+       "value": 1.073672e-07,
+       "unit": "s"
+      },
+      {
+       "name": "t47",
+       "description": "When MUX last switches in read 47, which starts at 108.55 ns",
+       "value": 1.089696e-07,
+       "unit": "s"
+      },
+      {
+       "name": "t48",
+       "description": "When MUX last switches in read 48, which starts at 110.05 ns",
+       "value": 1.103691e-07,
+       "unit": "s"
+      },
+      {
+       "name": "t49",
+       "description": "When MUX last switches in read 49, which starts at 111.55 ns",
+       "value": 1.119686e-07,
+       "unit": "s"
+      },
+      {
+       "name": "t50",
+       "description": "When MUX last switches in read 50, which starts at 113.05 ns",
+       "value": 1.133672e-07,
+       "unit": "s"
+      },
+      {
+       "name": "t51",
+       "description": "When MUX last switches in read 51, which starts at 114.55 ns",
+       "value": 1.149683e-07,
+       "unit": "s"
+      },
+      {
+       "name": "t52",
+       "description": "When MUX last switches in read 52, which starts at 116.05 ns",
+       "value": 1.163811e-07,
+       "unit": "s"
+      },
+      {
+       "name": "t53",
+       "description": "When MUX last switches in read 53, which starts at 117.55 ns",
+       "value": 1.179786e-07,
+       "unit": "s"
+      },
+      {
+       "name": "t54",
+       "description": "When MUX last switches in read 54, which starts at 119.05 ns",
+       "value": 1.193837e-07,
+       "unit": "s"
+      },
+      {
+       "name": "t55",
+       "description": "When MUX last switches in read 55, which starts at 120.55 ns",
+       "value": 1.209749e-07,
+       "unit": "s"
+      },
+      {
+       "name": "t56",
+       "description": "When MUX last switches in read 56, which starts at 122.05 ns",
+       "value": 1.223682e-07,
+       "unit": "s"
+      },
+      {
+       "name": "t57",
+       "description": "When MUX last switches in read 57, which starts at 123.55 ns",
+       "value": 1.239695e-07,
+       "unit": "s"
+      },
+      {
+       "name": "t58",
+       "description": "When MUX last switches in read 58, which starts at 125.05 ns",
+       "value": 1.253757e-07,
+       "unit": "s"
+      },
+      {
+       "name": "t59",
+       "description": "When MUX last switches in read 59, which starts at 126.55 ns",
+       "value": 1.269753e-07,
+       "unit": "s"
+      },
+      {
+       "name": "t60",
+       "description": "When MUX last switches in read 60, which starts at 128.05 ns",
+       "value": 1.283697e-07,
+       "unit": "s"
+      },
+      {
+       "name": "t61",
+       "description": "When MUX last switches in read 61, which starts at 129.55 ns",
+       "value": 1.299647e-07,
+       "unit": "s"
+      },
+      {
+       "name": "t62",
+       "description": "When MUX last switches in read 62, which starts at 131.05 ns",
+       "value": 1.313694e-07,
+       "unit": "s"
+      },
+      {
+       "name": "t63",
+       "description": "When MUX last switches in read 63, which starts at 132.55 ns",
+       "value": 1.329674e-07,
+       "unit": "s"
+      },
+      {
+       "name": "t64",
+       "description": "When MUX last switches in read 64, which starts at 134.05 ns",
+       "value": 1.343714e-07,
+       "unit": "s"
+      },
+      {
+       "name": "t65",
+       "description": "When MUX last switches in read 65, which starts at 135.55 ns",
+       "value": 1.359686e-07,
+       "unit": "s"
+      },
+      {
+       "name": "t66",
+       "description": "When MUX last switches in read 66, which starts at 137.05 ns",
+       "value": 1.373735e-07,
+       "unit": "s"
+      },
+      {
+       "name": "t67",
+       "description": "When MUX last switches in read 67, which starts at 138.55 ns",
+       "value": 1.38975e-07,
+       "unit": "s"
+      },
+      {
+       "name": "t68",
+       "description": "When MUX last switches in read 68, which starts at 140.05 ns",
+       "value": 1.403743e-07,
+       "unit": "s"
+      },
+      {
+       "name": "t69",
+       "description": "When MUX last switches in read 69, which starts at 141.55 ns",
+       "value": 1.419712e-07,
+       "unit": "s"
+      },
+      {
+       "name": "t70",
+       "description": "When MUX last switches in read 70, which starts at 143.05 ns",
+       "value": 1.433736e-07,
+       "unit": "s"
+      },
+      {
+       "name": "t71",
+       "description": "When MUX last switches in read 71, which starts at 144.55 ns",
+       "value": 1.44975e-07,
+       "unit": "s"
+      },
+      {
+       "name": "t72",
+       "description": "When MUX last switches in read 72, which starts at 146.05 ns",
+       "value": 1.463829e-07,
+       "unit": "s"
+      },
+      {
+       "name": "t73",
+       "description": "When MUX last switches in read 73, which starts at 147.55 ns",
+       "value": 1.479783e-07,
+       "unit": "s"
+      },
+      {
+       "name": "t74",
+       "description": "When MUX last switches in read 74, which starts at 149.05 ns",
+       "value": 1.493812e-07,
+       "unit": "s"
+      },
+      {
+       "name": "t75",
+       "description": "When MUX last switches in read 75, which starts at 150.55 ns",
+       "value": 1.50968e-07,
+       "unit": "s"
+      },
+      {
+       "name": "t76",
+       "description": "When MUX last switches in read 76, which starts at 152.05 ns",
+       "value": 1.523758e-07,
+       "unit": "s"
+      },
+      {
+       "name": "t77",
+       "description": "When MUX last switches in read 77, which starts at 153.55 ns",
+       "value": 1.539786e-07,
+       "unit": "s"
+      },
+      {
+       "name": "t78",
+       "description": "When MUX last switches in read 78, which starts at 155.05 ns",
+       "value": 1.553736e-07,
+       "unit": "s"
+      },
+      {
+       "name": "t79",
+       "description": "When MUX last switches in read 79, which starts at 156.55 ns",
+       "value": 1.56975e-07,
+       "unit": "s"
+      },
+      {
+       "name": "t80",
+       "description": "When MUX last switches in read 80, which starts at 158.05 ns",
+       "value": 1.583745e-07,
+       "unit": "s"
+      },
+      {
+       "name": "t81",
+       "description": "When MUX last switches in read 81, which starts at 159.55 ns",
+       "value": 1.599647e-07,
+       "unit": "s"
+      },
+      {
+       "name": "t82",
+       "description": "When MUX last switches in read 82, which starts at 161.05 ns",
+       "value": 1.613662e-07,
+       "unit": "s"
+      },
+      {
+       "name": "t83",
+       "description": "When MUX last switches in read 83, which starts at 162.55 ns",
+       "value": 1.62975e-07,
+       "unit": "s"
+      },
+      {
+       "name": "t84",
+       "description": "When MUX last switches in read 84, which starts at 164.05 ns",
+       "value": 1.643724e-07,
+       "unit": "s"
+      },
+      {
+       "name": "t85",
+       "description": "When MUX last switches in read 85, which starts at 165.55 ns",
+       "value": 1.659769e-07,
+       "unit": "s"
+      },
+      {
+       "name": "t86",
+       "description": "When MUX last switches in read 86, which starts at 167.05 ns",
+       "value": 1.673733e-07,
+       "unit": "s"
+      },
+      {
+       "name": "t87",
+       "description": "When MUX last switches in read 87, which starts at 168.55 ns",
+       "value": 1.689671e-07,
+       "unit": "s"
+      },
+      {
+       "name": "t88",
+       "description": "When MUX last switches in read 88, which starts at 170.05 ns",
+       "value": 1.703654e-07,
+       "unit": "s"
+      },
+      {
+       "name": "t89",
+       "description": "When MUX last switches in read 89, which starts at 171.55 ns",
+       "value": 1.719683e-07,
+       "unit": "s"
+      },
+      {
+       "name": "t90",
+       "description": "When MUX last switches in read 90, which starts at 173.05 ns",
+       "value": 1.733811e-07,
+       "unit": "s"
+      },
+      {
+       "name": "t91",
+       "description": "When MUX last switches in read 91, which starts at 174.55 ns",
+       "value": 1.749787e-07,
+       "unit": "s"
+      },
+      {
+       "name": "t92",
+       "description": "When MUX last switches in read 92, which starts at 176.05 ns",
+       "value": 1.76373e-07,
+       "unit": "s"
+      },
+      {
+       "name": "t93",
+       "description": "When MUX last switches in read 93, which starts at 177.55 ns",
+       "value": 1.779686e-07,
+       "unit": "s"
+      },
+      {
+       "name": "t94",
+       "description": "When MUX last switches in read 94, which starts at 179.05 ns",
+       "value": 1.793838e-07,
+       "unit": "s"
+      },
+      {
+       "name": "t95",
+       "description": "When MUX last switches in read 95, which starts at 180.55 ns",
+       "value": 1.80968e-07,
+       "unit": "s"
+      },
+      {
+       "name": "t96",
+       "description": "When MUX last switches in read 96, which starts at 182.05 ns",
+       "value": 1.823654e-07,
+       "unit": "s"
+      },
+      {
+       "name": "t97",
+       "description": "When MUX last switches in read 97, which starts at 183.55 ns",
+       "value": 1.839686e-07,
+       "unit": "s"
+      },
+      {
+       "name": "t98",
+       "description": "When MUX last switches in read 98, which starts at 185.05 ns",
+       "value": 1.85377e-07,
+       "unit": "s"
+      },
+      {
+       "name": "t99",
+       "description": "When MUX last switches in read 99, which starts at 186.55 ns",
+       "value": 1.869758e-07,
+       "unit": "s"
+      },
+      {
+       "name": "t100",
+       "description": "When MUX last switches in read 100, which starts at 188.05 ns",
+       "value": 1.883776e-07,
+       "unit": "s"
+      },
+      {
+       "name": "i_scan",
+       "description": "Mean current of VPWR source while loading",
+       "value": -9.668338e-05,
+       "unit": "A"
+      },
+      {
+       "name": "i_read",
+       "description": "Mean current of VPWR source while reading",
+       "value": -4.730443e-05,
+       "unit": "A"
+      }
+     ],
+     "plot": "bf55ceb0ac2cf5e28bb6",
+     "errors": [],
+     "seconds": 27.2
+    },
+    {
+     "name": "one_hot_0",
+     "status": "ok",
+     "results": {
+      "scan_power_uw": 94.620726,
+      "read_power_uw": 43.896906,
+      "max_delay_ps": 409.4600000000016,
+      "mean_delay_ps": 383.90499999999815,
+      "slowest_read": "0 to 1"
+     },
+     "measurements": [
+      {
+       "name": "v0",
+       "description": "MUX at the end of read 0, of address 0",
+       "value": 1.8,
+       "unit": "V"
+      },
+      {
+       "name": "v1",
+       "description": "MUX at the end of read 1, of address 1",
+       "value": -2.09023e-06,
+       "unit": "V"
+      },
+      {
+       "name": "v2",
+       "description": "MUX at the end of read 2, of address 2",
+       "value": -3.506897e-09,
+       "unit": "V"
+      },
+      {
+       "name": "v3",
+       "description": "MUX at the end of read 3, of address 3",
+       "value": -1.688363e-07,
+       "unit": "V"
+      },
+      {
+       "name": "v4",
+       "description": "MUX at the end of read 4, of address 4",
+       "value": 3.605456e-08,
+       "unit": "V"
+      },
+      {
+       "name": "v5",
+       "description": "MUX at the end of read 5, of address 5",
+       "value": -1.012559e-07,
+       "unit": "V"
+      },
+      {
+       "name": "v6",
+       "description": "MUX at the end of read 6, of address 6",
+       "value": 1.454047e-08,
+       "unit": "V"
+      },
+      {
+       "name": "v7",
+       "description": "MUX at the end of read 7, of address 7",
+       "value": -8.979749e-08,
+       "unit": "V"
+      },
+      {
+       "name": "v8",
+       "description": "MUX at the end of read 8, of address 8",
+       "value": -3.565599e-07,
+       "unit": "V"
+      },
+      {
+       "name": "v9",
+       "description": "MUX at the end of read 9, of address 9",
+       "value": 7.488578e-06,
+       "unit": "V"
+      },
+      {
+       "name": "v10",
+       "description": "MUX at the end of read 10, of address 10",
+       "value": -8.936125e-09,
+       "unit": "V"
+      },
+      {
+       "name": "v11",
+       "description": "MUX at the end of read 11, of address 11",
+       "value": 3.3985e-08,
+       "unit": "V"
+      },
+      {
+       "name": "v12",
+       "description": "MUX at the end of read 12, of address 12",
+       "value": -1.704859e-07,
+       "unit": "V"
+      },
+      {
+       "name": "v13",
+       "description": "MUX at the end of read 13, of address 13",
+       "value": 2.785146e-08,
+       "unit": "V"
+      },
+      {
+       "name": "v14",
+       "description": "MUX at the end of read 14, of address 14",
+       "value": 4.734553e-09,
+       "unit": "V"
+      },
+      {
+       "name": "v15",
+       "description": "MUX at the end of read 15, of address 15",
+       "value": 1.569317e-08,
+       "unit": "V"
+      },
+      {
+       "name": "v16",
+       "description": "MUX at the end of read 16, of address 0",
+       "value": 1.800016,
+       "unit": "V"
+      },
+      {
+       "name": "t1",
+       "description": "When MUX last switches in read 1, which starts at 39.55 ns",
+       "value": 3.995946e-08,
+       "unit": "s"
+      },
+      {
+       "name": "t16",
+       "description": "When MUX last switches in read 16, which starts at 62.05 ns",
+       "value": 6.240835e-08,
+       "unit": "s"
+      },
+      {
+       "name": "i_scan",
+       "description": "Mean current of VPWR source while loading",
+       "value": -5.256707e-05,
+       "unit": "A"
+      },
+      {
+       "name": "i_read",
+       "description": "Mean current of VPWR source while reading",
+       "value": -2.438717e-05,
+       "unit": "A"
+      }
+     ],
+     "plot": "2b3f73f402ca148fe4dd",
+     "errors": [],
+     "seconds": 6.1
+    },
+    {
+     "name": "one_hot_1",
+     "status": "ok",
+     "results": {
+      "scan_power_uw": 91.92375,
+      "read_power_uw": 43.090632,
+      "max_delay_ps": 391.5400000000001,
+      "mean_delay_ps": 362.6699999999987,
+      "slowest_read": "1 to 2"
+     },
+     "measurements": [
+      {
+       "name": "v0",
+       "description": "MUX at the end of read 0, of address 0",
+       "value": 2.706034e-09,
+       "unit": "V"
+      },
+      {
+       "name": "v1",
+       "description": "MUX at the end of read 1, of address 1",
+       "value": 1.799989,
+       "unit": "V"
+      },
+      {
+       "name": "v2",
+       "description": "MUX at the end of read 2, of address 2",
+       "value": 1.915679e-06,
+       "unit": "V"
+      },
+      {
+       "name": "v3",
+       "description": "MUX at the end of read 3, of address 3",
+       "value": -2.185699e-07,
+       "unit": "V"
+      },
+      {
+       "name": "v4",
+       "description": "MUX at the end of read 4, of address 4",
+       "value": 3.13772e-09,
+       "unit": "V"
+      },
+      {
+       "name": "v5",
+       "description": "MUX at the end of read 5, of address 5",
+       "value": -5.029493e-08,
+       "unit": "V"
+      },
+      {
+       "name": "v6",
+       "description": "MUX at the end of read 6, of address 6",
+       "value": -3.09631e-07,
+       "unit": "V"
+      },
+      {
+       "name": "v7",
+       "description": "MUX at the end of read 7, of address 7",
+       "value": 3.004513e-07,
+       "unit": "V"
+      },
+      {
+       "name": "v8",
+       "description": "MUX at the end of read 8, of address 8",
+       "value": 1.882384e-07,
+       "unit": "V"
+      },
+      {
+       "name": "v9",
+       "description": "MUX at the end of read 9, of address 9",
+       "value": 2.093799e-06,
+       "unit": "V"
+      },
+      {
+       "name": "v10",
+       "description": "MUX at the end of read 10, of address 10",
+       "value": 5.435485e-07,
+       "unit": "V"
+      },
+      {
+       "name": "v11",
+       "description": "MUX at the end of read 11, of address 11",
+       "value": 3.20457e-08,
+       "unit": "V"
+      },
+      {
+       "name": "v12",
+       "description": "MUX at the end of read 12, of address 12",
+       "value": 4.515093e-07,
+       "unit": "V"
+      },
+      {
+       "name": "v13",
+       "description": "MUX at the end of read 13, of address 13",
+       "value": 1.512911e-07,
+       "unit": "V"
+      },
+      {
+       "name": "v14",
+       "description": "MUX at the end of read 14, of address 14",
+       "value": -3.035658e-07,
+       "unit": "V"
+      },
+      {
+       "name": "v15",
+       "description": "MUX at the end of read 15, of address 15",
+       "value": 2.070795e-08,
+       "unit": "V"
+      },
+      {
+       "name": "v16",
+       "description": "MUX at the end of read 16, of address 0",
+       "value": -2.436111e-07,
+       "unit": "V"
+      },
+      {
+       "name": "t1",
+       "description": "When MUX last switches in read 1, which starts at 39.55 ns",
+       "value": 3.98838e-08,
+       "unit": "s"
+      },
+      {
+       "name": "t2",
+       "description": "When MUX last switches in read 2, which starts at 41.05 ns",
+       "value": 4.144154e-08,
+       "unit": "s"
+      },
+      {
+       "name": "i_scan",
+       "description": "Mean current of VPWR source while loading",
+       "value": -5.106875e-05,
+       "unit": "A"
+      },
+      {
+       "name": "i_read",
+       "description": "Mean current of VPWR source while reading",
+       "value": -2.393924e-05,
+       "unit": "A"
+      }
+     ],
+     "plot": "212ede2072b5a92d35d7",
+     "errors": [],
+     "seconds": 5.6
+    },
+    {
+     "name": "one_hot_2",
+     "status": "ok",
+     "results": {
+      "scan_power_uw": 97.369146,
+      "read_power_uw": 43.74522,
+      "max_delay_ps": 403.92999999999904,
+      "mean_delay_ps": 377.33999999999986,
+      "slowest_read": "2 to 3"
+     },
+     "measurements": [
+      {
+       "name": "v0",
+       "description": "MUX at the end of read 0, of address 0",
+       "value": 2.706194e-09,
+       "unit": "V"
+      },
+      {
+       "name": "v1",
+       "description": "MUX at the end of read 1, of address 1",
+       "value": -2.061362e-07,
+       "unit": "V"
+      },
+      {
+       "name": "v2",
+       "description": "MUX at the end of read 2, of address 2",
+       "value": 1.799997,
+       "unit": "V"
+      },
+      {
+       "name": "v3",
+       "description": "MUX at the end of read 3, of address 3",
+       "value": 3.443922e-06,
+       "unit": "V"
+      },
+      {
+       "name": "v4",
+       "description": "MUX at the end of read 4, of address 4",
+       "value": 1.95108e-07,
+       "unit": "V"
+      },
+      {
+       "name": "v5",
+       "description": "MUX at the end of read 5, of address 5",
+       "value": -5.294671e-08,
+       "unit": "V"
+      },
+      {
+       "name": "v6",
+       "description": "MUX at the end of read 6, of address 6",
+       "value": 1.856748e-08,
+       "unit": "V"
+      },
+      {
+       "name": "v7",
+       "description": "MUX at the end of read 7, of address 7",
+       "value": 8.10767e-08,
+       "unit": "V"
+      },
+      {
+       "name": "v8",
+       "description": "MUX at the end of read 8, of address 8",
+       "value": 1.046635e-07,
+       "unit": "V"
+      },
+      {
+       "name": "v9",
+       "description": "MUX at the end of read 9, of address 9",
+       "value": -1.037207e-07,
+       "unit": "V"
+      },
+      {
+       "name": "v10",
+       "description": "MUX at the end of read 10, of address 10",
+       "value": 1.205794e-06,
+       "unit": "V"
+      },
+      {
+       "name": "v11",
+       "description": "MUX at the end of read 11, of address 11",
+       "value": -3.46221e-06,
+       "unit": "V"
+      },
+      {
+       "name": "v12",
+       "description": "MUX at the end of read 12, of address 12",
+       "value": 4.270635e-07,
+       "unit": "V"
+      },
+      {
+       "name": "v13",
+       "description": "MUX at the end of read 13, of address 13",
+       "value": 1.853804e-08,
+       "unit": "V"
+      },
+      {
+       "name": "v14",
+       "description": "MUX at the end of read 14, of address 14",
+       "value": -2.04355e-08,
+       "unit": "V"
+      },
+      {
+       "name": "v15",
+       "description": "MUX at the end of read 15, of address 15",
+       "value": 1.356461e-08,
+       "unit": "V"
+      },
+      {
+       "name": "v16",
+       "description": "MUX at the end of read 16, of address 0",
+       "value": -2.558074e-07,
+       "unit": "V"
+      },
+      {
+       "name": "t2",
+       "description": "When MUX last switches in read 2, which starts at 41.05 ns",
+       "value": 4.140075e-08,
+       "unit": "s"
+      },
+      {
+       "name": "t3",
+       "description": "When MUX last switches in read 3, which starts at 42.55 ns",
+       "value": 4.295393e-08,
+       "unit": "s"
+      },
+      {
+       "name": "i_scan",
+       "description": "Mean current of VPWR source while loading",
+       "value": -5.409397e-05,
+       "unit": "A"
+      },
+      {
+       "name": "i_read",
+       "description": "Mean current of VPWR source while reading",
+       "value": -2.43029e-05,
+       "unit": "A"
+      }
+     ],
+     "plot": "b95dcfdb38025ce36f51",
+     "errors": [],
+     "seconds": 6.2
+    },
+    {
+     "name": "one_hot_3",
+     "status": "ok",
+     "results": {
+      "scan_power_uw": 98.979444,
+      "read_power_uw": 42.854868,
+      "max_delay_ps": 384.01000000000187,
+      "mean_delay_ps": 356.7349999999994,
+      "slowest_read": "3 to 4"
+     },
+     "measurements": [
+      {
+       "name": "v0",
+       "description": "MUX at the end of read 0, of address 0",
+       "value": 2.706083e-09,
+       "unit": "V"
+      },
+      {
+       "name": "v1",
+       "description": "MUX at the end of read 1, of address 1",
+       "value": -7.44252e-08,
+       "unit": "V"
+      },
+      {
+       "name": "v2",
+       "description": "MUX at the end of read 2, of address 2",
+       "value": 4.34008e-07,
+       "unit": "V"
+      },
+      {
+       "name": "v3",
+       "description": "MUX at the end of read 3, of address 3",
+       "value": 1.8,
+       "unit": "V"
+      },
+      {
+       "name": "v4",
+       "description": "MUX at the end of read 4, of address 4",
+       "value": -7.750669e-07,
+       "unit": "V"
+      },
+      {
+       "name": "v5",
+       "description": "MUX at the end of read 5, of address 5",
+       "value": -3.438002e-08,
+       "unit": "V"
+      },
+      {
+       "name": "v6",
+       "description": "MUX at the end of read 6, of address 6",
+       "value": -4.550786e-09,
+       "unit": "V"
+      },
+      {
+       "name": "v7",
+       "description": "MUX at the end of read 7, of address 7",
+       "value": 1.089497e-07,
+       "unit": "V"
+      },
+      {
+       "name": "v8",
+       "description": "MUX at the end of read 8, of address 8",
+       "value": -3.75314e-08,
+       "unit": "V"
+      },
+      {
+       "name": "v9",
+       "description": "MUX at the end of read 9, of address 9",
+       "value": -7.315651e-08,
+       "unit": "V"
+      },
+      {
+       "name": "v10",
+       "description": "MUX at the end of read 10, of address 10",
+       "value": -3.916537e-07,
+       "unit": "V"
+      },
+      {
+       "name": "v11",
+       "description": "MUX at the end of read 11, of address 11",
+       "value": 2.70901e-06,
+       "unit": "V"
+      },
+      {
+       "name": "v12",
+       "description": "MUX at the end of read 12, of address 12",
+       "value": 1.182767e-06,
+       "unit": "V"
+      },
+      {
+       "name": "v13",
+       "description": "MUX at the end of read 13, of address 13",
+       "value": -1.075704e-10,
+       "unit": "V"
+      },
+      {
+       "name": "v14",
+       "description": "MUX at the end of read 14, of address 14",
+       "value": -4.343847e-09,
+       "unit": "V"
+      },
+      {
+       "name": "v15",
+       "description": "MUX at the end of read 15, of address 15",
+       "value": 1.432172e-07,
+       "unit": "V"
+      },
+      {
+       "name": "v16",
+       "description": "MUX at the end of read 16, of address 0",
+       "value": -8.368937e-07,
+       "unit": "V"
+      },
+      {
+       "name": "t3",
+       "description": "When MUX last switches in read 3, which starts at 42.55 ns",
+       "value": 4.287946e-08,
+       "unit": "s"
+      },
+      {
+       "name": "t4",
+       "description": "When MUX last switches in read 4, which starts at 44.05 ns",
+       "value": 4.443401e-08,
+       "unit": "s"
+      },
+      {
+       "name": "i_scan",
+       "description": "Mean current of VPWR source while loading",
+       "value": -5.498858e-05,
+       "unit": "A"
+      },
+      {
+       "name": "i_read",
+       "description": "Mean current of VPWR source while reading",
+       "value": -2.380826e-05,
+       "unit": "A"
+      }
+     ],
+     "plot": "73344ccc3e7398e2f84c",
+     "errors": [],
+     "seconds": 6.3
+    },
+    {
+     "name": "one_hot_4",
+     "status": "ok",
+     "results": {
+      "scan_power_uw": 115.51582800000001,
+      "read_power_uw": 43.918758000000004,
+      "max_delay_ps": 405.2899999999958,
+      "mean_delay_ps": 378.56999999999823,
+      "slowest_read": "4 to 5"
+     },
+     "measurements": [
+      {
+       "name": "v0",
+       "description": "MUX at the end of read 0, of address 0",
+       "value": 2.706049e-09,
+       "unit": "V"
+      },
+      {
+       "name": "v1",
+       "description": "MUX at the end of read 1, of address 1",
+       "value": -1.596317e-07,
+       "unit": "V"
+      },
+      {
+       "name": "v2",
+       "description": "MUX at the end of read 2, of address 2",
+       "value": 7.419764e-10,
+       "unit": "V"
+      },
+      {
+       "name": "v3",
+       "description": "MUX at the end of read 3, of address 3",
+       "value": -1.842473e-07,
+       "unit": "V"
+      },
+      {
+       "name": "v4",
+       "description": "MUX at the end of read 4, of address 4",
+       "value": 1.800001,
+       "unit": "V"
+      },
+      {
+       "name": "v5",
+       "description": "MUX at the end of read 5, of address 5",
+       "value": 2.079906e-06,
+       "unit": "V"
+      },
+      {
+       "name": "v6",
+       "description": "MUX at the end of read 6, of address 6",
+       "value": 2.298425e-08,
+       "unit": "V"
+      },
+      {
+       "name": "v7",
+       "description": "MUX at the end of read 7, of address 7",
+       "value": -1.093767e-07,
+       "unit": "V"
+      },
+      {
+       "name": "v8",
+       "description": "MUX at the end of read 8, of address 8",
+       "value": 8.482518e-08,
+       "unit": "V"
+      },
+      {
+       "name": "v9",
+       "description": "MUX at the end of read 9, of address 9",
+       "value": -2.312134e-08,
+       "unit": "V"
+      },
+      {
+       "name": "v10",
+       "description": "MUX at the end of read 10, of address 10",
+       "value": -5.311881e-09,
+       "unit": "V"
+      },
+      {
+       "name": "v11",
+       "description": "MUX at the end of read 11, of address 11",
+       "value": 3.77432e-08,
+       "unit": "V"
+      },
+      {
+       "name": "v12",
+       "description": "MUX at the end of read 12, of address 12",
+       "value": 8.435256e-07,
+       "unit": "V"
+      },
+      {
+       "name": "v13",
+       "description": "MUX at the end of read 13, of address 13",
+       "value": -9.431614e-07,
+       "unit": "V"
+      },
+      {
+       "name": "v14",
+       "description": "MUX at the end of read 14, of address 14",
+       "value": 5.192129e-09,
+       "unit": "V"
+      },
+      {
+       "name": "v15",
+       "description": "MUX at the end of read 15, of address 15",
+       "value": -4.168992e-09,
+       "unit": "V"
+      },
+      {
+       "name": "v16",
+       "description": "MUX at the end of read 16, of address 0",
+       "value": -6.850663e-08,
+       "unit": "V"
+      },
+      {
+       "name": "t4",
+       "description": "When MUX last switches in read 4, which starts at 44.05 ns",
+       "value": 4.440185e-08,
+       "unit": "s"
+      },
+      {
+       "name": "t5",
+       "description": "When MUX last switches in read 5, which starts at 45.55 ns",
+       "value": 4.595529e-08,
+       "unit": "s"
+      },
+      {
+       "name": "i_scan",
+       "description": "Mean current of VPWR source while loading",
+       "value": -6.417546e-05,
+       "unit": "A"
+      },
+      {
+       "name": "i_read",
+       "description": "Mean current of VPWR source while reading",
+       "value": -2.439931e-05,
+       "unit": "A"
+      }
+     ],
+     "plot": "3e66ad868974e4b39439",
+     "errors": [],
+     "seconds": 7.2
+    },
+    {
+     "name": "one_hot_5",
+     "status": "ok",
+     "results": {
+      "scan_power_uw": 113.846472,
+      "read_power_uw": 43.164378,
+      "max_delay_ps": 393.72000000000014,
+      "mean_delay_ps": 362.20000000000107,
+      "slowest_read": "5 to 6"
+     },
+     "measurements": [
+      {
+       "name": "v0",
+       "description": "MUX at the end of read 0, of address 0",
+       "value": 2.706073e-09,
+       "unit": "V"
+      },
+      {
+       "name": "v1",
+       "description": "MUX at the end of read 1, of address 1",
+       "value": 4.85134e-08,
+       "unit": "V"
+      },
+      {
+       "name": "v2",
+       "description": "MUX at the end of read 2, of address 2",
+       "value": -3.506665e-07,
+       "unit": "V"
+      },
+      {
+       "name": "v3",
+       "description": "MUX at the end of read 3, of address 3",
+       "value": -2.18162e-07,
+       "unit": "V"
+      },
+      {
+       "name": "v4",
+       "description": "MUX at the end of read 4, of address 4",
+       "value": 1.155873e-07,
+       "unit": "V"
+      },
+      {
+       "name": "v5",
+       "description": "MUX at the end of read 5, of address 5",
+       "value": 1.799992,
+       "unit": "V"
+      },
+      {
+       "name": "v6",
+       "description": "MUX at the end of read 6, of address 6",
+       "value": 1.051192e-06,
+       "unit": "V"
+      },
+      {
+       "name": "v7",
+       "description": "MUX at the end of read 7, of address 7",
+       "value": 3.034353e-07,
+       "unit": "V"
+      },
+      {
+       "name": "v8",
+       "description": "MUX at the end of read 8, of address 8",
+       "value": -3.064553e-07,
+       "unit": "V"
+      },
+      {
+       "name": "v9",
+       "description": "MUX at the end of read 9, of address 9",
+       "value": 1.871388e-07,
+       "unit": "V"
+      },
+      {
+       "name": "v10",
+       "description": "MUX at the end of read 10, of address 10",
+       "value": -1.354189e-07,
+       "unit": "V"
+      },
+      {
+       "name": "v11",
+       "description": "MUX at the end of read 11, of address 11",
+       "value": 6.963759e-08,
+       "unit": "V"
+      },
+      {
+       "name": "v12",
+       "description": "MUX at the end of read 12, of address 12",
+       "value": 2.000243e-07,
+       "unit": "V"
+      },
+      {
+       "name": "v13",
+       "description": "MUX at the end of read 13, of address 13",
+       "value": 3.365063e-06,
+       "unit": "V"
+      },
+      {
+       "name": "v14",
+       "description": "MUX at the end of read 14, of address 14",
+       "value": 9.543441e-07,
+       "unit": "V"
+      },
+      {
+       "name": "v15",
+       "description": "MUX at the end of read 15, of address 15",
+       "value": 2.060265e-08,
+       "unit": "V"
+      },
+      {
+       "name": "v16",
+       "description": "MUX at the end of read 16, of address 0",
+       "value": 1.237234e-06,
+       "unit": "V"
+      },
+      {
+       "name": "t5",
+       "description": "When MUX last switches in read 5, which starts at 45.55 ns",
+       "value": 4.588068e-08,
+       "unit": "s"
+      },
+      {
+       "name": "t6",
+       "description": "When MUX last switches in read 6, which starts at 47.05 ns",
+       "value": 4.744372e-08,
+       "unit": "s"
+      },
+      {
+       "name": "i_scan",
+       "description": "Mean current of VPWR source while loading",
+       "value": -6.324804e-05,
+       "unit": "A"
+      },
+      {
+       "name": "i_read",
+       "description": "Mean current of VPWR source while reading",
+       "value": -2.398021e-05,
+       "unit": "A"
+      }
+     ],
+     "plot": "2c38de62826f9e0fbc7c",
+     "errors": [],
+     "seconds": 7.0
+    },
+    {
+     "name": "one_hot_6",
+     "status": "ok",
+     "results": {
+      "scan_power_uw": 117.261612,
+      "read_power_uw": 43.799904000000005,
+      "max_delay_ps": 404.98999999999944,
+      "mean_delay_ps": 378.7149999999981,
+      "slowest_read": "6 to 7"
+     },
+     "measurements": [
+      {
+       "name": "v0",
+       "description": "MUX at the end of read 0, of address 0",
+       "value": 2.706051e-09,
+       "unit": "V"
+      },
+      {
+       "name": "v1",
+       "description": "MUX at the end of read 1, of address 1",
+       "value": -2.088737e-07,
+       "unit": "V"
+      },
+      {
+       "name": "v2",
+       "description": "MUX at the end of read 2, of address 2",
+       "value": 1.837045e-08,
+       "unit": "V"
+      },
+      {
+       "name": "v3",
+       "description": "MUX at the end of read 3, of address 3",
+       "value": 7.60018e-08,
+       "unit": "V"
+      },
+      {
+       "name": "v4",
+       "description": "MUX at the end of read 4, of address 4",
+       "value": -4.129393e-09,
+       "unit": "V"
+      },
+      {
+       "name": "v5",
+       "description": "MUX at the end of read 5, of address 5",
+       "value": -5.666331e-08,
+       "unit": "V"
+      },
+      {
+       "name": "v6",
+       "description": "MUX at the end of read 6, of address 6",
+       "value": 1.799997,
+       "unit": "V"
+      },
+      {
+       "name": "v7",
+       "description": "MUX at the end of read 7, of address 7",
+       "value": 2.092418e-06,
+       "unit": "V"
+      },
+      {
+       "name": "v8",
+       "description": "MUX at the end of read 8, of address 8",
+       "value": 1.425641e-07,
+       "unit": "V"
+      },
+      {
+       "name": "v9",
+       "description": "MUX at the end of read 9, of address 9",
+       "value": -1.403337e-07,
+       "unit": "V"
+      },
+      {
+       "name": "v10",
+       "description": "MUX at the end of read 10, of address 10",
+       "value": 2.053553e-08,
+       "unit": "V"
+      },
+      {
+       "name": "v11",
+       "description": "MUX at the end of read 11, of address 11",
+       "value": 4.703301e-10,
+       "unit": "V"
+      },
+      {
+       "name": "v12",
+       "description": "MUX at the end of read 12, of address 12",
+       "value": 2.839118e-07,
+       "unit": "V"
+      },
+      {
+       "name": "v13",
+       "description": "MUX at the end of read 13, of address 13",
+       "value": 1.957013e-08,
+       "unit": "V"
+      },
+      {
+       "name": "v14",
+       "description": "MUX at the end of read 14, of address 14",
+       "value": 2.168585e-06,
+       "unit": "V"
+      },
+      {
+       "name": "v15",
+       "description": "MUX at the end of read 15, of address 15",
+       "value": -5.072423e-06,
+       "unit": "V"
+      },
+      {
+       "name": "v16",
+       "description": "MUX at the end of read 16, of address 0",
+       "value": -2.985436e-07,
+       "unit": "V"
+      },
+      {
+       "name": "t6",
+       "description": "When MUX last switches in read 6, which starts at 47.05 ns",
+       "value": 4.740244e-08,
+       "unit": "s"
+      },
+      {
+       "name": "t7",
+       "description": "When MUX last switches in read 7, which starts at 48.55 ns",
+       "value": 4.895499e-08,
+       "unit": "s"
+      },
+      {
+       "name": "i_scan",
+       "description": "Mean current of VPWR source while loading",
+       "value": -6.514534e-05,
+       "unit": "A"
+      },
+      {
+       "name": "i_read",
+       "description": "Mean current of VPWR source while reading",
+       "value": -2.433328e-05,
+       "unit": "A"
+      }
+     ],
+     "plot": "b55b1d75189a78064630",
+     "errors": [],
+     "seconds": 7.2
+    },
+    {
+     "name": "one_hot_7",
+     "status": "ok",
+     "results": {
+      "scan_power_uw": 118.87642799999999,
+      "read_power_uw": 42.860466,
+      "max_delay_ps": 362.5799999999998,
+      "mean_delay_ps": 346.1100000000006,
+      "slowest_read": "7 to 8"
+     },
+     "measurements": [
+      {
+       "name": "v0",
+       "description": "MUX at the end of read 0, of address 0",
+       "value": 2.706043e-09,
+       "unit": "V"
+      },
+      {
+       "name": "v1",
+       "description": "MUX at the end of read 1, of address 1",
+       "value": -2.059954e-07,
+       "unit": "V"
+      },
+      {
+       "name": "v2",
+       "description": "MUX at the end of read 2, of address 2",
+       "value": 1.63064e-08,
+       "unit": "V"
+      },
+      {
+       "name": "v3",
+       "description": "MUX at the end of read 3, of address 3",
+       "value": 8.595449e-08,
+       "unit": "V"
+      },
+      {
+       "name": "v4",
+       "description": "MUX at the end of read 4, of address 4",
+       "value": 3.396201e-08,
+       "unit": "V"
+      },
+      {
+       "name": "v5",
+       "description": "MUX at the end of read 5, of address 5",
+       "value": -7.037007e-08,
+       "unit": "V"
+      },
+      {
+       "name": "v6",
+       "description": "MUX at the end of read 6, of address 6",
+       "value": -5.361502e-07,
+       "unit": "V"
+      },
+      {
+       "name": "v7",
+       "description": "MUX at the end of read 7, of address 7",
+       "value": 1.799997,
+       "unit": "V"
+      },
+      {
+       "name": "v8",
+       "description": "MUX at the end of read 8, of address 8",
+       "value": 2.278368e-06,
+       "unit": "V"
+      },
+      {
+       "name": "v9",
+       "description": "MUX at the end of read 9, of address 9",
+       "value": -5.081626e-08,
+       "unit": "V"
+      },
+      {
+       "name": "v10",
+       "description": "MUX at the end of read 10, of address 10",
+       "value": 1.803916e-08,
+       "unit": "V"
+      },
+      {
+       "name": "v11",
+       "description": "MUX at the end of read 11, of address 11",
+       "value": 1.637835e-07,
+       "unit": "V"
+      },
+      {
+       "name": "v12",
+       "description": "MUX at the end of read 12, of address 12",
+       "value": 4.830513e-07,
+       "unit": "V"
+      },
+      {
+       "name": "v13",
+       "description": "MUX at the end of read 13, of address 13",
+       "value": -2.289419e-09,
+       "unit": "V"
+      },
+      {
+       "name": "v14",
+       "description": "MUX at the end of read 14, of address 14",
+       "value": -9.541498e-07,
+       "unit": "V"
+      },
+      {
+       "name": "v15",
+       "description": "MUX at the end of read 15, of address 15",
+       "value": 3.508263e-06,
+       "unit": "V"
+      },
+      {
+       "name": "v16",
+       "description": "MUX at the end of read 16, of address 0",
+       "value": -6.574323e-08,
+       "unit": "V"
+      },
+      {
+       "name": "t7",
+       "description": "When MUX last switches in read 7, which starts at 48.55 ns",
+       "value": 4.887964e-08,
+       "unit": "s"
+      },
+      {
+       "name": "t8",
+       "description": "When MUX last switches in read 8, which starts at 50.05 ns",
+       "value": 5.041258e-08,
+       "unit": "s"
+      },
+      {
+       "name": "i_scan",
+       "description": "Mean current of VPWR source while loading",
+       "value": -6.604246e-05,
+       "unit": "A"
+      },
+      {
+       "name": "i_read",
+       "description": "Mean current of VPWR source while reading",
+       "value": -2.381137e-05,
+       "unit": "A"
+      }
+     ],
+     "plot": "2594e2a21288f197aa6d",
+     "errors": [],
+     "seconds": 7.5
+    },
+    {
+     "name": "one_hot_8",
+     "status": "ok",
+     "results": {
+      "scan_power_uw": 110.501892,
+      "read_power_uw": 43.955298000000006,
+      "max_delay_ps": 405.6899999999976,
+      "mean_delay_ps": 382.2399999999968,
+      "slowest_read": "8 to 9"
+     },
+     "measurements": [
+      {
+       "name": "v0",
+       "description": "MUX at the end of read 0, of address 0",
+       "value": 2.705917e-09,
+       "unit": "V"
+      },
+      {
+       "name": "v1",
+       "description": "MUX at the end of read 1, of address 1",
+       "value": -8.310981e-07,
+       "unit": "V"
+      },
+      {
+       "name": "v2",
+       "description": "MUX at the end of read 2, of address 2",
+       "value": -1.855483e-09,
+       "unit": "V"
+      },
+      {
+       "name": "v3",
+       "description": "MUX at the end of read 3, of address 3",
+       "value": -1.880527e-07,
+       "unit": "V"
+      },
+      {
+       "name": "v4",
+       "description": "MUX at the end of read 4, of address 4",
+       "value": 5.127792e-08,
+       "unit": "V"
+      },
+      {
+       "name": "v5",
+       "description": "MUX at the end of read 5, of address 5",
+       "value": -1.001114e-07,
+       "unit": "V"
+      },
+      {
+       "name": "v6",
+       "description": "MUX at the end of read 6, of address 6",
+       "value": 1.853791e-08,
+       "unit": "V"
+      },
+      {
+       "name": "v7",
+       "description": "MUX at the end of read 7, of address 7",
+       "value": -1.031573e-07,
+       "unit": "V"
+      },
+      {
+       "name": "v8",
+       "description": "MUX at the end of read 8, of address 8",
+       "value": 1.799997,
+       "unit": "V"
+      },
+      {
+       "name": "v9",
+       "description": "MUX at the end of read 9, of address 9",
+       "value": 2.087082e-06,
+       "unit": "V"
+      },
+      {
+       "name": "v10",
+       "description": "MUX at the end of read 10, of address 10",
+       "value": -3.745627e-09,
+       "unit": "V"
+      },
+      {
+       "name": "v11",
+       "description": "MUX at the end of read 11, of address 11",
+       "value": 3.772199e-08,
+       "unit": "V"
+      },
+      {
+       "name": "v12",
+       "description": "MUX at the end of read 12, of address 12",
+       "value": -1.63827e-07,
+       "unit": "V"
+      },
+      {
+       "name": "v13",
+       "description": "MUX at the end of read 13, of address 13",
+       "value": 2.664642e-08,
+       "unit": "V"
+      },
+      {
+       "name": "v14",
+       "description": "MUX at the end of read 14, of address 14",
+       "value": 3.436916e-09,
+       "unit": "V"
+      },
+      {
+       "name": "v15",
+       "description": "MUX at the end of read 15, of address 15",
+       "value": -4.618889e-09,
+       "unit": "V"
+      },
+      {
+       "name": "v16",
+       "description": "MUX at the end of read 16, of address 0",
+       "value": -6.904912e-07,
+       "unit": "V"
+      },
+      {
+       "name": "t8",
+       "description": "When MUX last switches in read 8, which starts at 50.05 ns",
+       "value": 5.040879e-08,
+       "unit": "s"
+      },
+      {
+       "name": "t9",
+       "description": "When MUX last switches in read 9, which starts at 51.55 ns",
+       "value": 5.195569e-08,
+       "unit": "s"
+      },
+      {
+       "name": "i_scan",
+       "description": "Mean current of VPWR source while loading",
+       "value": -6.138994e-05,
+       "unit": "A"
+      },
+      {
+       "name": "i_read",
+       "description": "Mean current of VPWR source while reading",
+       "value": -2.441961e-05,
+       "unit": "A"
+      }
+     ],
+     "plot": "47cd7f04f649cf4c8bd8",
+     "errors": [],
+     "seconds": 6.9
+    },
+    {
+     "name": "one_hot_9",
+     "status": "ok",
+     "results": {
+      "scan_power_uw": 112.30860600000001,
+      "read_power_uw": 43.144164,
+      "max_delay_ps": 393.9700000000004,
+      "mean_delay_ps": 362.24499999999887,
+      "slowest_read": "9 to 10"
+     },
+     "measurements": [
+      {
+       "name": "v0",
+       "description": "MUX at the end of read 0, of address 0",
+       "value": 2.706155e-09,
+       "unit": "V"
+      },
+      {
+       "name": "v1",
+       "description": "MUX at the end of read 1, of address 1",
+       "value": -1.550286e-06,
+       "unit": "V"
+      },
+      {
+       "name": "v2",
+       "description": "MUX at the end of read 2, of address 2",
+       "value": 3.685256e-06,
+       "unit": "V"
+      },
+      {
+       "name": "v3",
+       "description": "MUX at the end of read 3, of address 3",
+       "value": -2.208771e-07,
+       "unit": "V"
+      },
+      {
+       "name": "v4",
+       "description": "MUX at the end of read 4, of address 4",
+       "value": 3.374691e-09,
+       "unit": "V"
+      },
+      {
+       "name": "v5",
+       "description": "MUX at the end of read 5, of address 5",
+       "value": -5.076109e-08,
+       "unit": "V"
+      },
+      {
+       "name": "v6",
+       "description": "MUX at the end of read 6, of address 6",
+       "value": -3.091575e-07,
+       "unit": "V"
+      },
+      {
+       "name": "v7",
+       "description": "MUX at the end of read 7, of address 7",
+       "value": 3.06712e-07,
+       "unit": "V"
+      },
+      {
+       "name": "v8",
+       "description": "MUX at the end of read 8, of address 8",
+       "value": -3.866201e-08,
+       "unit": "V"
+      },
+      {
+       "name": "v9",
+       "description": "MUX at the end of read 9, of address 9",
+       "value": 1.799985,
+       "unit": "V"
+      },
+      {
+       "name": "v10",
+       "description": "MUX at the end of read 10, of address 10",
+       "value": 1.072914e-06,
+       "unit": "V"
+      },
+      {
+       "name": "v11",
+       "description": "MUX at the end of read 11, of address 11",
+       "value": 5.458054e-08,
+       "unit": "V"
+      },
+      {
+       "name": "v12",
+       "description": "MUX at the end of read 12, of address 12",
+       "value": -1.983149e-07,
+       "unit": "V"
+      },
+      {
+       "name": "v13",
+       "description": "MUX at the end of read 13, of address 13",
+       "value": 1.505378e-07,
+       "unit": "V"
+      },
+      {
+       "name": "v14",
+       "description": "MUX at the end of read 14, of address 14",
+       "value": -3.108462e-07,
+       "unit": "V"
+      },
+      {
+       "name": "v15",
+       "description": "MUX at the end of read 15, of address 15",
+       "value": 3.002891e-08,
+       "unit": "V"
+      },
+      {
+       "name": "v16",
+       "description": "MUX at the end of read 16, of address 0",
+       "value": 3.92642e-07,
+       "unit": "V"
+      },
+      {
+       "name": "t9",
+       "description": "When MUX last switches in read 9, which starts at 51.55 ns",
+       "value": 5.188052e-08,
+       "unit": "s"
+      },
+      {
+       "name": "t10",
+       "description": "When MUX last switches in read 10, which starts at 53.05 ns",
+       "value": 5.344397e-08,
+       "unit": "s"
+      },
+      {
+       "name": "i_scan",
+       "description": "Mean current of VPWR source while loading",
+       "value": -6.239367e-05,
+       "unit": "A"
+      },
+      {
+       "name": "i_read",
+       "description": "Mean current of VPWR source while reading",
+       "value": -2.396898e-05,
+       "unit": "A"
+      }
+     ],
+     "plot": "bfaab5c91217f76a4fc9",
+     "errors": [],
+     "seconds": 6.7
+    },
+    {
+     "name": "one_hot_10",
+     "status": "ok",
+     "results": {
+      "scan_power_uw": 108.666954,
+      "read_power_uw": 43.787448,
+      "max_delay_ps": 403.93000000000563,
+      "mean_delay_ps": 377.6850000000006,
+      "slowest_read": "10 to 11"
+     },
+     "measurements": [
+      {
+       "name": "v0",
+       "description": "MUX at the end of read 0, of address 0",
+       "value": 2.706034e-09,
+       "unit": "V"
+      },
+      {
+       "name": "v1",
+       "description": "MUX at the end of read 1, of address 1",
+       "value": -2.086209e-07,
+       "unit": "V"
+      },
+      {
+       "name": "v2",
+       "description": "MUX at the end of read 2, of address 2",
+       "value": 2.784807e-06,
+       "unit": "V"
+      },
+      {
+       "name": "v3",
+       "description": "MUX at the end of read 3, of address 3",
+       "value": 5.082838e-06,
+       "unit": "V"
+      },
+      {
+       "name": "v4",
+       "description": "MUX at the end of read 4, of address 4",
+       "value": 3.238026e-08,
+       "unit": "V"
+      },
+      {
+       "name": "v5",
+       "description": "MUX at the end of read 5, of address 5",
+       "value": -5.513494e-08,
+       "unit": "V"
+      },
+      {
+       "name": "v6",
+       "description": "MUX at the end of read 6, of address 6",
+       "value": 2.497317e-08,
+       "unit": "V"
+      },
+      {
+       "name": "v7",
+       "description": "MUX at the end of read 7, of address 7",
+       "value": 9.005003e-08,
+       "unit": "V"
+      },
+      {
+       "name": "v8",
+       "description": "MUX at the end of read 8, of address 8",
+       "value": 2.036569e-08,
+       "unit": "V"
+      },
+      {
+       "name": "v9",
+       "description": "MUX at the end of read 9, of address 9",
+       "value": -1.35282e-07,
+       "unit": "V"
+      },
+      {
+       "name": "v10",
+       "description": "MUX at the end of read 10, of address 10",
+       "value": 1.800008,
+       "unit": "V"
+      },
+      {
+       "name": "v11",
+       "description": "MUX at the end of read 11, of address 11",
+       "value": 3.290675e-06,
+       "unit": "V"
+      },
+      {
+       "name": "v12",
+       "description": "MUX at the end of read 12, of address 12",
+       "value": 4.025059e-07,
+       "unit": "V"
+      },
+      {
+       "name": "v13",
+       "description": "MUX at the end of read 13, of address 13",
+       "value": 1.956127e-08,
+       "unit": "V"
+      },
+      {
+       "name": "v14",
+       "description": "MUX at the end of read 14, of address 14",
+       "value": 1.302066e-08,
+       "unit": "V"
+      },
+      {
+       "name": "v15",
+       "description": "MUX at the end of read 15, of address 15",
+       "value": 1.33035e-08,
+       "unit": "V"
+      },
+      {
+       "name": "v16",
+       "description": "MUX at the end of read 16, of address 0",
+       "value": -7.096523e-07,
+       "unit": "V"
+      },
+      {
+       "name": "t10",
+       "description": "When MUX last switches in read 10, which starts at 53.05 ns",
+       "value": 5.340144e-08,
+       "unit": "s"
+      },
+      {
+       "name": "t11",
+       "description": "When MUX last switches in read 11, which starts at 54.55 ns",
+       "value": 5.495393e-08,
+       "unit": "s"
+      },
+      {
+       "name": "i_scan",
+       "description": "Mean current of VPWR source while loading",
+       "value": -6.037053e-05,
+       "unit": "A"
+      },
+      {
+       "name": "i_read",
+       "description": "Mean current of VPWR source while reading",
+       "value": -2.432636e-05,
+       "unit": "A"
+      }
+     ],
+     "plot": "46343e01018b8e555533",
+     "errors": [],
+     "seconds": 6.8
+    },
+    {
+     "name": "one_hot_11",
+     "status": "ok",
+     "results": {
+      "scan_power_uw": 107.074656,
+      "read_power_uw": 42.8895,
+      "max_delay_ps": 384.3199999999948,
+      "mean_delay_ps": 357.43500000000085,
+      "slowest_read": "11 to 12"
+     },
+     "measurements": [
+      {
+       "name": "v0",
+       "description": "MUX at the end of read 0, of address 0",
+       "value": 2.706034e-09,
+       "unit": "V"
+      },
+      {
+       "name": "v1",
+       "description": "MUX at the end of read 1, of address 1",
+       "value": -2.447457e-07,
+       "unit": "V"
+      },
+      {
+       "name": "v2",
+       "description": "MUX at the end of read 2, of address 2",
+       "value": -8.897909e-07,
+       "unit": "V"
+      },
+      {
+       "name": "v3",
+       "description": "MUX at the end of read 3, of address 3",
+       "value": 1.131285e-06,
+       "unit": "V"
+      },
+      {
+       "name": "v4",
+       "description": "MUX at the end of read 4, of address 4",
+       "value": 1.276905e-06,
+       "unit": "V"
+      },
+      {
+       "name": "v5",
+       "description": "MUX at the end of read 5, of address 5",
+       "value": -2.134335e-08,
+       "unit": "V"
+      },
+      {
+       "name": "v6",
+       "description": "MUX at the end of read 6, of address 6",
+       "value": -5.891274e-09,
+       "unit": "V"
+      },
+      {
+       "name": "v7",
+       "description": "MUX at the end of read 7, of address 7",
+       "value": 1.056024e-07,
+       "unit": "V"
+      },
+      {
+       "name": "v8",
+       "description": "MUX at the end of read 8, of address 8",
+       "value": -1.975461e-10,
+       "unit": "V"
+      },
+      {
+       "name": "v9",
+       "description": "MUX at the end of read 9, of address 9",
+       "value": -5.714207e-08,
+       "unit": "V"
+      },
+      {
+       "name": "v10",
+       "description": "MUX at the end of read 10, of address 10",
+       "value": -4.09557e-07,
+       "unit": "V"
+      },
+      {
+       "name": "v11",
+       "description": "MUX at the end of read 11, of address 11",
+       "value": 1.799994,
+       "unit": "V"
+      },
+      {
+       "name": "v12",
+       "description": "MUX at the end of read 12, of address 12",
+       "value": 2.069279e-06,
+       "unit": "V"
+      },
+      {
+       "name": "v13",
+       "description": "MUX at the end of read 13, of address 13",
+       "value": 1.460619e-08,
+       "unit": "V"
+      },
+      {
+       "name": "v14",
+       "description": "MUX at the end of read 14, of address 14",
+       "value": -2.045665e-09,
+       "unit": "V"
+      },
+      {
+       "name": "v15",
+       "description": "MUX at the end of read 15, of address 15",
+       "value": 1.422495e-07,
+       "unit": "V"
+      },
+      {
+       "name": "v16",
+       "description": "MUX at the end of read 16, of address 0",
+       "value": -1.168005e-06,
+       "unit": "V"
+      },
+      {
+       "name": "t11",
+       "description": "When MUX last switches in read 11, which starts at 54.55 ns",
+       "value": 5.488055e-08,
+       "unit": "s"
+      },
+      {
+       "name": "t12",
+       "description": "When MUX last switches in read 12, which starts at 56.05 ns",
+       "value": 5.643432e-08,
+       "unit": "s"
+      },
+      {
+       "name": "i_scan",
+       "description": "Mean current of VPWR source while loading",
+       "value": -5.948592e-05,
+       "unit": "A"
+      },
+      {
+       "name": "i_read",
+       "description": "Mean current of VPWR source while reading",
+       "value": -2.38275e-05,
+       "unit": "A"
+      }
+     ],
+     "plot": "12e841a3a852da84c998",
+     "errors": [],
+     "seconds": 6.6
+    },
+    {
+     "name": "one_hot_12",
+     "status": "ok",
+     "results": {
+      "scan_power_uw": 103.85594999999999,
+      "read_power_uw": 43.862292,
+      "max_delay_ps": 405.2800000000059,
+      "mean_delay_ps": 378.3900000000004,
+      "slowest_read": "12 to 13"
+     },
+     "measurements": [
+      {
+       "name": "v0",
+       "description": "MUX at the end of read 0, of address 0",
+       "value": 2.706038e-09,
+       "unit": "V"
+      },
+      {
+       "name": "v1",
+       "description": "MUX at the end of read 1, of address 1",
+       "value": -1.422753e-07,
+       "unit": "V"
+      },
+      {
+       "name": "v2",
+       "description": "MUX at the end of read 2, of address 2",
+       "value": -3.104311e-10,
+       "unit": "V"
+      },
+      {
+       "name": "v3",
+       "description": "MUX at the end of read 3, of address 3",
+       "value": -1.78586e-07,
+       "unit": "V"
+      },
+      {
+       "name": "v4",
+       "description": "MUX at the end of read 4, of address 4",
+       "value": 2.256358e-06,
+       "unit": "V"
+      },
+      {
+       "name": "v5",
+       "description": "MUX at the end of read 5, of address 5",
+       "value": 8.727984e-06,
+       "unit": "V"
+      },
+      {
+       "name": "v6",
+       "description": "MUX at the end of read 6, of address 6",
+       "value": 1.809856e-08,
+       "unit": "V"
+      },
+      {
+       "name": "v7",
+       "description": "MUX at the end of read 7, of address 7",
+       "value": -9.99866e-08,
+       "unit": "V"
+      },
+      {
+       "name": "v8",
+       "description": "MUX at the end of read 8, of address 8",
+       "value": -2.223468e-08,
+       "unit": "V"
+      },
+      {
+       "name": "v9",
+       "description": "MUX at the end of read 9, of address 9",
+       "value": -2.356937e-08,
+       "unit": "V"
+      },
+      {
+       "name": "v10",
+       "description": "MUX at the end of read 10, of address 10",
+       "value": -8.56658e-09,
+       "unit": "V"
+      },
+      {
+       "name": "v11",
+       "description": "MUX at the end of read 11, of address 11",
+       "value": 3.599251e-08,
+       "unit": "V"
+      },
+      {
+       "name": "v12",
+       "description": "MUX at the end of read 12, of address 12",
+       "value": 1.800004,
+       "unit": "V"
+      },
+      {
+       "name": "v13",
+       "description": "MUX at the end of read 13, of address 13",
+       "value": 2.105546e-06,
+       "unit": "V"
+      },
+      {
+       "name": "v14",
+       "description": "MUX at the end of read 14, of address 14",
+       "value": 6.986359e-09,
+       "unit": "V"
+      },
+      {
+       "name": "v15",
+       "description": "MUX at the end of read 15, of address 15",
+       "value": -4.598488e-09,
+       "unit": "V"
+      },
+      {
+       "name": "v16",
+       "description": "MUX at the end of read 16, of address 0",
+       "value": -2.209359e-07,
+       "unit": "V"
+      },
+      {
+       "name": "t12",
+       "description": "When MUX last switches in read 12, which starts at 56.05 ns",
+       "value": 5.64015e-08,
+       "unit": "s"
+      },
+      {
+       "name": "t13",
+       "description": "When MUX last switches in read 13, which starts at 57.55 ns",
+       "value": 5.795528e-08,
+       "unit": "s"
+      },
+      {
+       "name": "i_scan",
+       "description": "Mean current of VPWR source while loading",
+       "value": -5.769775e-05,
+       "unit": "A"
+      },
+      {
+       "name": "i_read",
+       "description": "Mean current of VPWR source while reading",
+       "value": -2.436794e-05,
+       "unit": "A"
+      }
+     ],
+     "plot": "4198fa7e21f0ffb8d11f",
+     "errors": [],
+     "seconds": 6.3
+    },
+    {
+     "name": "one_hot_13",
+     "status": "ok",
+     "results": {
+      "scan_power_uw": 105.53544000000001,
+      "read_power_uw": 43.101341999999995,
+      "max_delay_ps": 393.6099999999982,
+      "mean_delay_ps": 361.9049999999997,
+      "slowest_read": "13 to 14"
+     },
+     "measurements": [
+      {
+       "name": "v0",
+       "description": "MUX at the end of read 0, of address 0",
+       "value": 2.706042e-09,
+       "unit": "V"
+      },
+      {
+       "name": "v1",
+       "description": "MUX at the end of read 1, of address 1",
+       "value": 1.614858e-07,
+       "unit": "V"
+      },
+      {
+       "name": "v2",
+       "description": "MUX at the end of read 2, of address 2",
+       "value": -3.490152e-07,
+       "unit": "V"
+      },
+      {
+       "name": "v3",
+       "description": "MUX at the end of read 3, of address 3",
+       "value": -2.167248e-07,
+       "unit": "V"
+      },
+      {
+       "name": "v4",
+       "description": "MUX at the end of read 4, of address 4",
+       "value": 1.316115e-07,
+       "unit": "V"
+      },
+      {
+       "name": "v5",
+       "description": "MUX at the end of read 5, of address 5",
+       "value": 1.954923e-06,
+       "unit": "V"
+      },
+      {
+       "name": "v6",
+       "description": "MUX at the end of read 6, of address 6",
+       "value": 6.240802e-07,
+       "unit": "V"
+      },
+      {
+       "name": "v7",
+       "description": "MUX at the end of read 7, of address 7",
+       "value": 2.866019e-07,
+       "unit": "V"
+      },
+      {
+       "name": "v8",
+       "description": "MUX at the end of read 8, of address 8",
+       "value": 1.28732e-07,
+       "unit": "V"
+      },
+      {
+       "name": "v9",
+       "description": "MUX at the end of read 9, of address 9",
+       "value": 1.852939e-07,
+       "unit": "V"
+      },
+      {
+       "name": "v10",
+       "description": "MUX at the end of read 10, of address 10",
+       "value": -1.205672e-07,
+       "unit": "V"
+      },
+      {
+       "name": "v11",
+       "description": "MUX at the end of read 11, of address 11",
+       "value": 5.050186e-08,
+       "unit": "V"
+      },
+      {
+       "name": "v12",
+       "description": "MUX at the end of read 12, of address 12",
+       "value": 3.140089e-07,
+       "unit": "V"
+      },
+      {
+       "name": "v13",
+       "description": "MUX at the end of read 13, of address 13",
+       "value": 1.800014,
+       "unit": "V"
+      },
+      {
+       "name": "v14",
+       "description": "MUX at the end of read 14, of address 14",
+       "value": 9.806424e-07,
+       "unit": "V"
+      },
+      {
+       "name": "v15",
+       "description": "MUX at the end of read 15, of address 15",
+       "value": 2.122803e-08,
+       "unit": "V"
+      },
+      {
+       "name": "v16",
+       "description": "MUX at the end of read 16, of address 0",
+       "value": -1.308854e-06,
+       "unit": "V"
+      },
+      {
+       "name": "t13",
+       "description": "When MUX last switches in read 13, which starts at 57.55 ns",
+       "value": 5.78802e-08,
+       "unit": "s"
+      },
+      {
+       "name": "t14",
+       "description": "When MUX last switches in read 14, which starts at 59.05 ns",
+       "value": 5.944361e-08,
+       "unit": "s"
+      },
+      {
+       "name": "i_scan",
+       "description": "Mean current of VPWR source while loading",
+       "value": -5.86308e-05,
+       "unit": "A"
+      },
+      {
+       "name": "i_read",
+       "description": "Mean current of VPWR source while reading",
+       "value": -2.394519e-05,
+       "unit": "A"
+      }
+     ],
+     "plot": "1ea4fedaac327b5a5f36",
+     "errors": [],
+     "seconds": 6.4
+    },
+    {
+     "name": "one_hot_14",
+     "status": "ok",
+     "results": {
+      "scan_power_uw": 102.11409,
+      "read_power_uw": 43.73328600000001,
+      "max_delay_ps": 403.55000000000365,
+      "mean_delay_ps": 377.94500000000085,
+      "slowest_read": "14 to 15"
+     },
+     "measurements": [
+      {
+       "name": "v0",
+       "description": "MUX at the end of read 0, of address 0",
+       "value": 2.706042e-09,
+       "unit": "V"
+      },
+      {
+       "name": "v1",
+       "description": "MUX at the end of read 1, of address 1",
+       "value": -2.143765e-07,
+       "unit": "V"
+      },
+      {
+       "name": "v2",
+       "description": "MUX at the end of read 2, of address 2",
+       "value": 1.069713e-08,
+       "unit": "V"
+      },
+      {
+       "name": "v3",
+       "description": "MUX at the end of read 3, of address 3",
+       "value": 4.326985e-08,
+       "unit": "V"
+      },
+      {
+       "name": "v4",
+       "description": "MUX at the end of read 4, of address 4",
+       "value": 2.625516e-08,
+       "unit": "V"
+      },
+      {
+       "name": "v5",
+       "description": "MUX at the end of read 5, of address 5",
+       "value": -5.441677e-08,
+       "unit": "V"
+      },
+      {
+       "name": "v6",
+       "description": "MUX at the end of read 6, of address 6",
+       "value": 7.561557e-07,
+       "unit": "V"
+      },
+      {
+       "name": "v7",
+       "description": "MUX at the end of read 7, of address 7",
+       "value": 5.635926e-06,
+       "unit": "V"
+      },
+      {
+       "name": "v8",
+       "description": "MUX at the end of read 8, of address 8",
+       "value": 3.162398e-08,
+       "unit": "V"
+      },
+      {
+       "name": "v9",
+       "description": "MUX at the end of read 9, of address 9",
+       "value": -1.284312e-07,
+       "unit": "V"
+      },
+      {
+       "name": "v10",
+       "description": "MUX at the end of read 10, of address 10",
+       "value": 1.167114e-08,
+       "unit": "V"
+      },
+      {
+       "name": "v11",
+       "description": "MUX at the end of read 11, of address 11",
+       "value": -9.569276e-10,
+       "unit": "V"
+      },
+      {
+       "name": "v12",
+       "description": "MUX at the end of read 12, of address 12",
+       "value": 3.69081e-07,
+       "unit": "V"
+      },
+      {
+       "name": "v13",
+       "description": "MUX at the end of read 13, of address 13",
+       "value": 1.86165e-08,
+       "unit": "V"
+      },
+      {
+       "name": "v14",
+       "description": "MUX at the end of read 14, of address 14",
+       "value": 1.80002,
+       "unit": "V"
+      },
+      {
+       "name": "v15",
+       "description": "MUX at the end of read 15, of address 15",
+       "value": 2.686535e-06,
+       "unit": "V"
+      },
+      {
+       "name": "v16",
+       "description": "MUX at the end of read 16, of address 0",
+       "value": -6.65412e-07,
+       "unit": "V"
+      },
+      {
+       "name": "t14",
+       "description": "When MUX last switches in read 14, which starts at 59.05 ns",
+       "value": 5.940234e-08,
+       "unit": "s"
+      },
+      {
+       "name": "t15",
+       "description": "When MUX last switches in read 15, which starts at 60.55 ns",
+       "value": 6.095355e-08,
+       "unit": "s"
+      },
+      {
+       "name": "i_scan",
+       "description": "Mean current of VPWR source while loading",
+       "value": -5.673005e-05,
+       "unit": "A"
+      },
+      {
+       "name": "i_read",
+       "description": "Mean current of VPWR source while reading",
+       "value": -2.429627e-05,
+       "unit": "A"
+      }
+     ],
+     "plot": "962dd256c41415c502cb",
+     "errors": [],
+     "seconds": 6.0
+    },
+    {
+     "name": "one_hot_15",
+     "status": "ok",
+     "results": {
+      "scan_power_uw": 100.514286,
+      "read_power_uw": 42.843258,
+      "max_delay_ps": 351.5499999999976,
+      "mean_delay_ps": 340.6500000000038,
+      "slowest_read": "15 to 0"
+     },
+     "measurements": [
+      {
+       "name": "v0",
+       "description": "MUX at the end of read 0, of address 0",
+       "value": 2.706053e-09,
+       "unit": "V"
+      },
+      {
+       "name": "v1",
+       "description": "MUX at the end of read 1, of address 1",
+       "value": -2.339586e-07,
+       "unit": "V"
+      },
+      {
+       "name": "v2",
+       "description": "MUX at the end of read 2, of address 2",
+       "value": 3.110864e-08,
+       "unit": "V"
+      },
+      {
+       "name": "v3",
+       "description": "MUX at the end of read 3, of address 3",
+       "value": -7.423202e-08,
+       "unit": "V"
+      },
+      {
+       "name": "v4",
+       "description": "MUX at the end of read 4, of address 4",
+       "value": 6.009749e-08,
+       "unit": "V"
+      },
+      {
+       "name": "v5",
+       "description": "MUX at the end of read 5, of address 5",
+       "value": -9.423962e-08,
+       "unit": "V"
+      },
+      {
+       "name": "v6",
+       "description": "MUX at the end of read 6, of address 6",
+       "value": -3.589819e-07,
+       "unit": "V"
+      },
+      {
+       "name": "v7",
+       "description": "MUX at the end of read 7, of address 7",
+       "value": 7.80788e-07,
+       "unit": "V"
+      },
+      {
+       "name": "v8",
+       "description": "MUX at the end of read 8, of address 8",
+       "value": 5.534198e-07,
+       "unit": "V"
+      },
+      {
+       "name": "v9",
+       "description": "MUX at the end of read 9, of address 9",
+       "value": -5.806971e-08,
+       "unit": "V"
+      },
+      {
+       "name": "v10",
+       "description": "MUX at the end of read 10, of address 10",
+       "value": 2.217584e-08,
+       "unit": "V"
+      },
+      {
+       "name": "v11",
+       "description": "MUX at the end of read 11, of address 11",
+       "value": 1.696852e-07,
+       "unit": "V"
+      },
+      {
+       "name": "v12",
+       "description": "MUX at the end of read 12, of address 12",
+       "value": 4.618475e-07,
+       "unit": "V"
+      },
+      {
+       "name": "v13",
+       "description": "MUX at the end of read 13, of address 13",
+       "value": -6.377047e-09,
+       "unit": "V"
+      },
+      {
+       "name": "v14",
+       "description": "MUX at the end of read 14, of address 14",
+       "value": -5.742337e-07,
+       "unit": "V"
+      },
+      {
+       "name": "v15",
+       "description": "MUX at the end of read 15, of address 15",
+       "value": 1.800019,
+       "unit": "V"
+      },
+      {
+       "name": "v16",
+       "description": "MUX at the end of read 16, of address 0",
+       "value": -5.641027e-07,
+       "unit": "V"
+      },
+      {
+       "name": "t15",
+       "description": "When MUX last switches in read 15, which starts at 60.55 ns",
+       "value": 6.087975e-08,
+       "unit": "s"
+      },
+      {
+       "name": "t16",
+       "description": "When MUX last switches in read 16, which starts at 62.05 ns",
+       "value": 6.240155e-08,
+       "unit": "s"
+      },
+      {
+       "name": "i_scan",
+       "description": "Mean current of VPWR source while loading",
+       "value": -5.584127e-05,
+       "unit": "A"
+      },
+      {
+       "name": "i_read",
+       "description": "Mean current of VPWR source while reading",
+       "value": -2.380181e-05,
+       "unit": "A"
+      }
+     ],
+     "plot": "b70272ef61ca3923e4a1",
+     "errors": [],
+     "seconds": 6.3
+    },
+    {
+     "name": "one_cold_0",
+     "status": "ok",
+     "results": {
+      "scan_power_uw": 111.19914,
+      "read_power_uw": 44.235324,
+      "max_delay_ps": 431.81999999999573,
+      "mean_delay_ps": 383.0999999999963,
+      "slowest_read": "15 to 0"
+     },
+     "measurements": [
+      {
+       "name": "v0",
+       "description": "MUX at the end of read 0, of address 0",
+       "value": 2.706022e-09,
+       "unit": "V"
+      },
+      {
+       "name": "v1",
+       "description": "MUX at the end of read 1, of address 1",
+       "value": 1.8,
+       "unit": "V"
+      },
+      {
+       "name": "v2",
+       "description": "MUX at the end of read 2, of address 2",
+       "value": 1.8,
+       "unit": "V"
+      },
+      {
+       "name": "v3",
+       "description": "MUX at the end of read 3, of address 3",
+       "value": 1.8,
+       "unit": "V"
+      },
+      {
+       "name": "v4",
+       "description": "MUX at the end of read 4, of address 4",
+       "value": 1.8,
+       "unit": "V"
+      },
+      {
+       "name": "v5",
+       "description": "MUX at the end of read 5, of address 5",
+       "value": 1.8,
+       "unit": "V"
+      },
+      {
+       "name": "v6",
+       "description": "MUX at the end of read 6, of address 6",
+       "value": 1.8,
+       "unit": "V"
+      },
+      {
+       "name": "v7",
+       "description": "MUX at the end of read 7, of address 7",
+       "value": 1.8,
+       "unit": "V"
+      },
+      {
+       "name": "v8",
+       "description": "MUX at the end of read 8, of address 8",
+       "value": 1.8,
+       "unit": "V"
+      },
+      {
+       "name": "v9",
+       "description": "MUX at the end of read 9, of address 9",
+       "value": 1.799997,
+       "unit": "V"
+      },
+      {
+       "name": "v10",
+       "description": "MUX at the end of read 10, of address 10",
+       "value": 1.8,
+       "unit": "V"
+      },
+      {
+       "name": "v11",
+       "description": "MUX at the end of read 11, of address 11",
+       "value": 1.8,
+       "unit": "V"
+      },
+      {
+       "name": "v12",
+       "description": "MUX at the end of read 12, of address 12",
+       "value": 1.8,
+       "unit": "V"
+      },
+      {
+       "name": "v13",
+       "description": "MUX at the end of read 13, of address 13",
+       "value": 1.8,
+       "unit": "V"
+      },
+      {
+       "name": "v14",
+       "description": "MUX at the end of read 14, of address 14",
+       "value": 1.799999,
+       "unit": "V"
+      },
+      {
+       "name": "v15",
+       "description": "MUX at the end of read 15, of address 15",
+       "value": 1.8,
+       "unit": "V"
+      },
+      {
+       "name": "v16",
+       "description": "MUX at the end of read 16, of address 0",
+       "value": -2.659956e-06,
+       "unit": "V"
+      },
+      {
+       "name": "t1",
+       "description": "When MUX last switches in read 1, which starts at 39.55 ns",
+       "value": 3.988438e-08,
+       "unit": "s"
+      },
+      {
+       "name": "t16",
+       "description": "When MUX last switches in read 16, which starts at 62.05 ns",
+       "value": 6.248182e-08,
+       "unit": "s"
+      },
+      {
+       "name": "i_scan",
+       "description": "Mean current of VPWR source while loading",
+       "value": -6.17773e-05,
+       "unit": "A"
+      },
+      {
+       "name": "i_read",
+       "description": "Mean current of VPWR source while reading",
+       "value": -2.457518e-05,
+       "unit": "A"
+      }
+     ],
+     "plot": "9fb39cf77f2efaa4a912",
+     "errors": [],
+     "seconds": 6.7
+    },
+    {
+     "name": "one_cold_1",
+     "status": "ok",
+     "results": {
+      "scan_power_uw": 105.139476,
+      "read_power_uw": 45.922301999999995,
+      "max_delay_ps": 441.57999999999674,
+      "mean_delay_ps": 382.06499999999727,
+      "slowest_read": "0 to 1"
+     },
+     "measurements": [
+      {
+       "name": "v0",
+       "description": "MUX at the end of read 0, of address 0",
+       "value": 1.8,
+       "unit": "V"
+      },
+      {
+       "name": "v1",
+       "description": "MUX at the end of read 1, of address 1",
+       "value": -4.432509e-07,
+       "unit": "V"
+      },
+      {
+       "name": "v2",
+       "description": "MUX at the end of read 2, of address 2",
+       "value": 1.799997,
+       "unit": "V"
+      },
+      {
+       "name": "v3",
+       "description": "MUX at the end of read 3, of address 3",
+       "value": 1.8,
+       "unit": "V"
+      },
+      {
+       "name": "v4",
+       "description": "MUX at the end of read 4, of address 4",
+       "value": 1.8,
+       "unit": "V"
+      },
+      {
+       "name": "v5",
+       "description": "MUX at the end of read 5, of address 5",
+       "value": 1.8,
+       "unit": "V"
+      },
+      {
+       "name": "v6",
+       "description": "MUX at the end of read 6, of address 6",
+       "value": 1.8,
+       "unit": "V"
+      },
+      {
+       "name": "v7",
+       "description": "MUX at the end of read 7, of address 7",
+       "value": 1.8,
+       "unit": "V"
+      },
+      {
+       "name": "v8",
+       "description": "MUX at the end of read 8, of address 8",
+       "value": 1.799999,
+       "unit": "V"
+      },
+      {
+       "name": "v9",
+       "description": "MUX at the end of read 9, of address 9",
+       "value": 1.799995,
+       "unit": "V"
+      },
+      {
+       "name": "v10",
+       "description": "MUX at the end of read 10, of address 10",
+       "value": 1.799999,
+       "unit": "V"
+      },
+      {
+       "name": "v11",
+       "description": "MUX at the end of read 11, of address 11",
+       "value": 1.8,
+       "unit": "V"
+      },
+      {
+       "name": "v12",
+       "description": "MUX at the end of read 12, of address 12",
+       "value": 1.8,
+       "unit": "V"
+      },
+      {
+       "name": "v13",
+       "description": "MUX at the end of read 13, of address 13",
+       "value": 1.8,
+       "unit": "V"
+      },
+      {
+       "name": "v14",
+       "description": "MUX at the end of read 14, of address 14",
+       "value": 1.800001,
+       "unit": "V"
+      },
+      {
+       "name": "v15",
+       "description": "MUX at the end of read 15, of address 15",
+       "value": 1.8,
+       "unit": "V"
+      },
+      {
+       "name": "v16",
+       "description": "MUX at the end of read 16, of address 0",
+       "value": 1.8,
+       "unit": "V"
+      },
+      {
+       "name": "t1",
+       "description": "When MUX last switches in read 1, which starts at 39.55 ns",
+       "value": 3.999158e-08,
+       "unit": "s"
+      },
+      {
+       "name": "t2",
+       "description": "When MUX last switches in read 2, which starts at 41.05 ns",
+       "value": 4.137255e-08,
+       "unit": "s"
+      },
+      {
+       "name": "i_scan",
+       "description": "Mean current of VPWR source while loading",
+       "value": -5.841082e-05,
+       "unit": "A"
+      },
+      {
+       "name": "i_read",
+       "description": "Mean current of VPWR source while reading",
+       "value": -2.551239e-05,
+       "unit": "A"
+      }
+     ],
+     "plot": "753ee35e1597eb826b3d",
+     "errors": [],
+     "seconds": 6.5
+    },
+    {
+     "name": "one_cold_2",
+     "status": "ok",
+     "results": {
+      "scan_power_uw": 113.03017200000001,
+      "read_power_uw": 44.577306,
+      "max_delay_ps": 440.3399999999985,
+      "mean_delay_ps": 387.24499999999745,
+      "slowest_read": "1 to 2"
+     },
+     "measurements": [
+      {
+       "name": "v0",
+       "description": "MUX at the end of read 0, of address 0",
+       "value": 1.8,
+       "unit": "V"
+      },
+      {
+       "name": "v1",
+       "description": "MUX at the end of read 1, of address 1",
+       "value": 1.8,
+       "unit": "V"
+      },
+      {
+       "name": "v2",
+       "description": "MUX at the end of read 2, of address 2",
+       "value": -2.365479e-06,
+       "unit": "V"
+      },
+      {
+       "name": "v3",
+       "description": "MUX at the end of read 3, of address 3",
+       "value": 1.8,
+       "unit": "V"
+      },
+      {
+       "name": "v4",
+       "description": "MUX at the end of read 4, of address 4",
+       "value": 1.8,
+       "unit": "V"
+      },
+      {
+       "name": "v5",
+       "description": "MUX at the end of read 5, of address 5",
+       "value": 1.8,
+       "unit": "V"
+      },
+      {
+       "name": "v6",
+       "description": "MUX at the end of read 6, of address 6",
+       "value": 1.8,
+       "unit": "V"
+      },
+      {
+       "name": "v7",
+       "description": "MUX at the end of read 7, of address 7",
+       "value": 1.8,
+       "unit": "V"
+      },
+      {
+       "name": "v8",
+       "description": "MUX at the end of read 8, of address 8",
+       "value": 1.8,
+       "unit": "V"
+      },
+      {
+       "name": "v9",
+       "description": "MUX at the end of read 9, of address 9",
+       "value": 1.8,
+       "unit": "V"
+      },
+      {
+       "name": "v10",
+       "description": "MUX at the end of read 10, of address 10",
+       "value": 1.800001,
+       "unit": "V"
+      },
+      {
+       "name": "v11",
+       "description": "MUX at the end of read 11, of address 11",
+       "value": 1.799997,
+       "unit": "V"
+      },
+      {
+       "name": "v12",
+       "description": "MUX at the end of read 12, of address 12",
+       "value": 1.8,
+       "unit": "V"
+      },
+      {
+       "name": "v13",
+       "description": "MUX at the end of read 13, of address 13",
+       "value": 1.8,
+       "unit": "V"
+      },
+      {
+       "name": "v14",
+       "description": "MUX at the end of read 14, of address 14",
+       "value": 1.8,
+       "unit": "V"
+      },
+      {
+       "name": "v15",
+       "description": "MUX at the end of read 15, of address 15",
+       "value": 1.8,
+       "unit": "V"
+      },
+      {
+       "name": "v16",
+       "description": "MUX at the end of read 16, of address 0",
+       "value": 1.8,
+       "unit": "V"
+      },
+      {
+       "name": "t2",
+       "description": "When MUX last switches in read 2, which starts at 41.05 ns",
+       "value": 4.149034e-08,
+       "unit": "s"
+      },
+      {
+       "name": "t3",
+       "description": "When MUX last switches in read 3, which starts at 42.55 ns",
+       "value": 4.288415e-08,
+       "unit": "s"
+      },
+      {
+       "name": "i_scan",
+       "description": "Mean current of VPWR source while loading",
+       "value": -6.279454e-05,
+       "unit": "A"
+      },
+      {
+       "name": "i_read",
+       "description": "Mean current of VPWR source while reading",
+       "value": -2.476517e-05,
+       "unit": "A"
+      }
+     ],
+     "plot": "e55a46e2e4de33beb7be",
+     "errors": [],
+     "seconds": 7.0
+    },
+    {
+     "name": "one_cold_3",
+     "status": "ok",
+     "results": {
+      "scan_power_uw": 114.60061800000001,
+      "read_power_uw": 45.952074,
+      "max_delay_ps": 440.02000000000237,
+      "mean_delay_ps": 367.7550000000017,
+      "slowest_read": "2 to 3"
+     },
+     "measurements": [
+      {
+       "name": "v0",
+       "description": "MUX at the end of read 0, of address 0",
+       "value": 1.8,
+       "unit": "V"
+      },
+      {
+       "name": "v1",
+       "description": "MUX at the end of read 1, of address 1",
+       "value": 1.8,
+       "unit": "V"
+      },
+      {
+       "name": "v2",
+       "description": "MUX at the end of read 2, of address 2",
+       "value": 1.799999,
+       "unit": "V"
+      },
+      {
+       "name": "v3",
+       "description": "MUX at the end of read 3, of address 3",
+       "value": -4.726291e-06,
+       "unit": "V"
+      },
+      {
+       "name": "v4",
+       "description": "MUX at the end of read 4, of address 4",
+       "value": 1.799997,
+       "unit": "V"
+      },
+      {
+       "name": "v5",
+       "description": "MUX at the end of read 5, of address 5",
+       "value": 1.8,
+       "unit": "V"
+      },
+      {
+       "name": "v6",
+       "description": "MUX at the end of read 6, of address 6",
+       "value": 1.8,
+       "unit": "V"
+      },
+      {
+       "name": "v7",
+       "description": "MUX at the end of read 7, of address 7",
+       "value": 1.8,
+       "unit": "V"
+      },
+      {
+       "name": "v8",
+       "description": "MUX at the end of read 8, of address 8",
+       "value": 1.8,
+       "unit": "V"
+      },
+      {
+       "name": "v9",
+       "description": "MUX at the end of read 9, of address 9",
+       "value": 1.8,
+       "unit": "V"
+      },
+      {
+       "name": "v10",
+       "description": "MUX at the end of read 10, of address 10",
+       "value": 1.8,
+       "unit": "V"
+      },
+      {
+       "name": "v11",
+       "description": "MUX at the end of read 11, of address 11",
+       "value": 1.799997,
+       "unit": "V"
+      },
+      {
+       "name": "v12",
+       "description": "MUX at the end of read 12, of address 12",
+       "value": 1.800001,
+       "unit": "V"
+      },
+      {
+       "name": "v13",
+       "description": "MUX at the end of read 13, of address 13",
+       "value": 1.8,
+       "unit": "V"
+      },
+      {
+       "name": "v14",
+       "description": "MUX at the end of read 14, of address 14",
+       "value": 1.8,
+       "unit": "V"
+      },
+      {
+       "name": "v15",
+       "description": "MUX at the end of read 15, of address 15",
+       "value": 1.8,
+       "unit": "V"
+      },
+      {
+       "name": "v16",
+       "description": "MUX at the end of read 16, of address 0",
+       "value": 1.799999,
+       "unit": "V"
+      },
+      {
+       "name": "t3",
+       "description": "When MUX last switches in read 3, which starts at 42.55 ns",
+       "value": 4.299002e-08,
+       "unit": "s"
+      },
+      {
+       "name": "t4",
+       "description": "When MUX last switches in read 4, which starts at 44.05 ns",
+       "value": 4.434549e-08,
+       "unit": "s"
+      },
+      {
+       "name": "i_scan",
+       "description": "Mean current of VPWR source while loading",
+       "value": -6.366701e-05,
+       "unit": "A"
+      },
+      {
+       "name": "i_read",
+       "description": "Mean current of VPWR source while reading",
+       "value": -2.552893e-05,
+       "unit": "A"
+      }
+     ],
+     "plot": "bf341fc2bec15d6b19cb",
+     "errors": [],
+     "seconds": 7.2
+    },
+    {
+     "name": "one_cold_4",
+     "status": "ok",
+     "results": {
+      "scan_power_uw": 130.81437,
+      "read_power_uw": 44.382042,
+      "max_delay_ps": 438.8300000000002,
+      "mean_delay_ps": 386.3200000000004,
+      "slowest_read": "3 to 4"
+     },
+     "measurements": [
+      {
+       "name": "v0",
+       "description": "MUX at the end of read 0, of address 0",
+       "value": 1.8,
+       "unit": "V"
+      },
+      {
+       "name": "v1",
+       "description": "MUX at the end of read 1, of address 1",
+       "value": 1.8,
+       "unit": "V"
+      },
+      {
+       "name": "v2",
+       "description": "MUX at the end of read 2, of address 2",
+       "value": 1.8,
+       "unit": "V"
+      },
+      {
+       "name": "v3",
+       "description": "MUX at the end of read 3, of address 3",
+       "value": 1.8,
+       "unit": "V"
+      },
+      {
+       "name": "v4",
+       "description": "MUX at the end of read 4, of address 4",
+       "value": -8.927973e-07,
+       "unit": "V"
+      },
+      {
+       "name": "v5",
+       "description": "MUX at the end of read 5, of address 5",
+       "value": 1.800012,
+       "unit": "V"
+      },
+      {
+       "name": "v6",
+       "description": "MUX at the end of read 6, of address 6",
+       "value": 1.799999,
+       "unit": "V"
+      },
+      {
+       "name": "v7",
+       "description": "MUX at the end of read 7, of address 7",
+       "value": 1.8,
+       "unit": "V"
+      },
+      {
+       "name": "v8",
+       "description": "MUX at the end of read 8, of address 8",
+       "value": 1.799998,
+       "unit": "V"
+      },
+      {
+       "name": "v9",
+       "description": "MUX at the end of read 9, of address 9",
+       "value": 1.8,
+       "unit": "V"
+      },
+      {
+       "name": "v10",
+       "description": "MUX at the end of read 10, of address 10",
+       "value": 1.8,
+       "unit": "V"
+      },
+      {
+       "name": "v11",
+       "description": "MUX at the end of read 11, of address 11",
+       "value": 1.8,
+       "unit": "V"
+      },
+      {
+       "name": "v12",
+       "description": "MUX at the end of read 12, of address 12",
+       "value": 1.799998,
+       "unit": "V"
+      },
+      {
+       "name": "v13",
+       "description": "MUX at the end of read 13, of address 13",
+       "value": 1.799996,
+       "unit": "V"
+      },
+      {
+       "name": "v14",
+       "description": "MUX at the end of read 14, of address 14",
+       "value": 1.8,
+       "unit": "V"
+      },
+      {
+       "name": "v15",
+       "description": "MUX at the end of read 15, of address 15",
+       "value": 1.8,
+       "unit": "V"
+      },
+      {
+       "name": "v16",
+       "description": "MUX at the end of read 16, of address 0",
+       "value": 1.8,
+       "unit": "V"
+      },
+      {
+       "name": "t4",
+       "description": "When MUX last switches in read 4, which starts at 44.05 ns",
+       "value": 4.448883e-08,
+       "unit": "s"
+      },
+      {
+       "name": "t5",
+       "description": "When MUX last switches in read 5, which starts at 45.55 ns",
+       "value": 4.588381e-08,
+       "unit": "s"
+      },
+      {
+       "name": "i_scan",
+       "description": "Mean current of VPWR source while loading",
+       "value": -7.267465e-05,
+       "unit": "A"
+      },
+      {
+       "name": "i_read",
+       "description": "Mean current of VPWR source while reading",
+       "value": -2.465669e-05,
+       "unit": "A"
+      }
+     ],
+     "plot": "c52ee121793866f530f1",
+     "errors": [],
+     "seconds": 7.5
+    },
+    {
+     "name": "one_cold_5",
+     "status": "ok",
+     "results": {
+      "scan_power_uw": 129.198978,
+      "read_power_uw": 45.947916,
+      "max_delay_ps": 440.10999999999797,
+      "mean_delay_ps": 380.8449999999988,
+      "slowest_read": "4 to 5"
+     },
+     "measurements": [
+      {
+       "name": "v0",
+       "description": "MUX at the end of read 0, of address 0",
+       "value": 1.8,
+       "unit": "V"
+      },
+      {
+       "name": "v1",
+       "description": "MUX at the end of read 1, of address 1",
+       "value": 1.8,
+       "unit": "V"
+      },
+      {
+       "name": "v2",
+       "description": "MUX at the end of read 2, of address 2",
+       "value": 1.8,
+       "unit": "V"
+      },
+      {
+       "name": "v3",
+       "description": "MUX at the end of read 3, of address 3",
+       "value": 1.8,
+       "unit": "V"
+      },
+      {
+       "name": "v4",
+       "description": "MUX at the end of read 4, of address 4",
+       "value": 1.799999,
+       "unit": "V"
+      },
+      {
+       "name": "v5",
+       "description": "MUX at the end of read 5, of address 5",
+       "value": 3.250624e-06,
+       "unit": "V"
+      },
+      {
+       "name": "v6",
+       "description": "MUX at the end of read 6, of address 6",
+       "value": 1.799997,
+       "unit": "V"
+      },
+      {
+       "name": "v7",
+       "description": "MUX at the end of read 7, of address 7",
+       "value": 1.8,
+       "unit": "V"
+      },
+      {
+       "name": "v8",
+       "description": "MUX at the end of read 8, of address 8",
+       "value": 1.799998,
+       "unit": "V"
+      },
+      {
+       "name": "v9",
+       "description": "MUX at the end of read 9, of address 9",
+       "value": 1.8,
+       "unit": "V"
+      },
+      {
+       "name": "v10",
+       "description": "MUX at the end of read 10, of address 10",
+       "value": 1.8,
+       "unit": "V"
+      },
+      {
+       "name": "v11",
+       "description": "MUX at the end of read 11, of address 11",
+       "value": 1.8,
+       "unit": "V"
+      },
+      {
+       "name": "v12",
+       "description": "MUX at the end of read 12, of address 12",
+       "value": 1.8,
+       "unit": "V"
+      },
+      {
+       "name": "v13",
+       "description": "MUX at the end of read 13, of address 13",
+       "value": 1.799997,
+       "unit": "V"
+      },
+      {
+       "name": "v14",
+       "description": "MUX at the end of read 14, of address 14",
+       "value": 1.799999,
+       "unit": "V"
+      },
+      {
+       "name": "v15",
+       "description": "MUX at the end of read 15, of address 15",
+       "value": 1.8,
+       "unit": "V"
+      },
+      {
+       "name": "v16",
+       "description": "MUX at the end of read 16, of address 0",
+       "value": 1.8,
+       "unit": "V"
+      },
+      {
+       "name": "t5",
+       "description": "When MUX last switches in read 5, which starts at 45.55 ns",
+       "value": 4.599011e-08,
+       "unit": "s"
+      },
+      {
+       "name": "t6",
+       "description": "When MUX last switches in read 6, which starts at 47.05 ns",
+       "value": 4.737158e-08,
+       "unit": "s"
+      },
+      {
+       "name": "i_scan",
+       "description": "Mean current of VPWR source while loading",
+       "value": -7.177721e-05,
+       "unit": "A"
+      },
+      {
+       "name": "i_read",
+       "description": "Mean current of VPWR source while reading",
+       "value": -2.552662e-05,
+       "unit": "A"
+      }
+     ],
+     "plot": "3eb3c06fd2c78b013af3",
+     "errors": [],
+     "seconds": 7.4
+    },
+    {
+     "name": "one_cold_6",
+     "status": "ok",
+     "results": {
+      "scan_power_uw": 131.554026,
+      "read_power_uw": 44.551565999999994,
+      "max_delay_ps": 441.49000000000115,
+      "mean_delay_ps": 387.3849999999991,
+      "slowest_read": "5 to 6"
+     },
+     "measurements": [
+      {
+       "name": "v0",
+       "description": "MUX at the end of read 0, of address 0",
+       "value": 1.8,
+       "unit": "V"
+      },
+      {
+       "name": "v1",
+       "description": "MUX at the end of read 1, of address 1",
+       "value": 1.8,
+       "unit": "V"
+      },
+      {
+       "name": "v2",
+       "description": "MUX at the end of read 2, of address 2",
+       "value": 1.8,
+       "unit": "V"
+      },
+      {
+       "name": "v3",
+       "description": "MUX at the end of read 3, of address 3",
+       "value": 1.8,
+       "unit": "V"
+      },
+      {
+       "name": "v4",
+       "description": "MUX at the end of read 4, of address 4",
+       "value": 1.8,
+       "unit": "V"
+      },
+      {
+       "name": "v5",
+       "description": "MUX at the end of read 5, of address 5",
+       "value": 1.8,
+       "unit": "V"
+      },
+      {
+       "name": "v6",
+       "description": "MUX at the end of read 6, of address 6",
+       "value": -7.243901e-06,
+       "unit": "V"
+      },
+      {
+       "name": "v7",
+       "description": "MUX at the end of read 7, of address 7",
+       "value": 1.800009,
+       "unit": "V"
+      },
+      {
+       "name": "v8",
+       "description": "MUX at the end of read 8, of address 8",
+       "value": 1.8,
+       "unit": "V"
+      },
+      {
+       "name": "v9",
+       "description": "MUX at the end of read 9, of address 9",
+       "value": 1.8,
+       "unit": "V"
+      },
+      {
+       "name": "v10",
+       "description": "MUX at the end of read 10, of address 10",
+       "value": 1.8,
+       "unit": "V"
+      },
+      {
+       "name": "v11",
+       "description": "MUX at the end of read 11, of address 11",
+       "value": 1.8,
+       "unit": "V"
+      },
+      {
+       "name": "v12",
+       "description": "MUX at the end of read 12, of address 12",
+       "value": 1.8,
+       "unit": "V"
+      },
+      {
+       "name": "v13",
+       "description": "MUX at the end of read 13, of address 13",
+       "value": 1.8,
+       "unit": "V"
+      },
+      {
+       "name": "v14",
+       "description": "MUX at the end of read 14, of address 14",
+       "value": 1.800001,
+       "unit": "V"
+      },
+      {
+       "name": "v15",
+       "description": "MUX at the end of read 15, of address 15",
+       "value": 1.799996,
+       "unit": "V"
+      },
+      {
+       "name": "v16",
+       "description": "MUX at the end of read 16, of address 0",
+       "value": 1.8,
+       "unit": "V"
+      },
+      {
+       "name": "t6",
+       "description": "When MUX last switches in read 6, which starts at 47.05 ns",
+       "value": 4.749149e-08,
+       "unit": "s"
+      },
+      {
+       "name": "t7",
+       "description": "When MUX last switches in read 7, which starts at 48.55 ns",
+       "value": 4.888328e-08,
+       "unit": "s"
+      },
+      {
+       "name": "i_scan",
+       "description": "Mean current of VPWR source while loading",
+       "value": -7.308557e-05,
+       "unit": "A"
+      },
+      {
+       "name": "i_read",
+       "description": "Mean current of VPWR source while reading",
+       "value": -2.475087e-05,
+       "unit": "A"
+      }
+     ],
+     "plot": "23b021f6a0d77ca763dc",
+     "errors": [],
+     "seconds": 7.3
+    },
+    {
+     "name": "one_cold_7",
+     "status": "ok",
+     "results": {
+      "scan_power_uw": 103.58739000000001,
+      "read_power_uw": 46.06889400000001,
+      "max_delay_ps": 438.6999999999985,
+      "mean_delay_ps": 315.66999999999837,
+      "slowest_read": "6 to 7"
+     },
+     "measurements": [
+      {
+       "name": "v0",
+       "description": "MUX at the end of read 0, of address 0",
+       "value": 1.8,
+       "unit": "V"
+      },
+      {
+       "name": "v1",
+       "description": "MUX at the end of read 1, of address 1",
+       "value": 1.8,
+       "unit": "V"
+      },
+      {
+       "name": "v2",
+       "description": "MUX at the end of read 2, of address 2",
+       "value": 1.8,
+       "unit": "V"
+      },
+      {
+       "name": "v3",
+       "description": "MUX at the end of read 3, of address 3",
+       "value": 1.8,
+       "unit": "V"
+      },
+      {
+       "name": "v4",
+       "description": "MUX at the end of read 4, of address 4",
+       "value": 1.800001,
+       "unit": "V"
+      },
+      {
+       "name": "v5",
+       "description": "MUX at the end of read 5, of address 5",
+       "value": 1.8,
+       "unit": "V"
+      },
+      {
+       "name": "v6",
+       "description": "MUX at the end of read 6, of address 6",
+       "value": 1.799999,
+       "unit": "V"
+      },
+      {
+       "name": "v7",
+       "description": "MUX at the end of read 7, of address 7",
+       "value": -3.419717e-07,
+       "unit": "V"
+      },
+      {
+       "name": "v8",
+       "description": "MUX at the end of read 8, of address 8",
+       "value": 1.800001,
+       "unit": "V"
+      },
+      {
+       "name": "v9",
+       "description": "MUX at the end of read 9, of address 9",
+       "value": 1.8,
+       "unit": "V"
+      },
+      {
+       "name": "v10",
+       "description": "MUX at the end of read 10, of address 10",
+       "value": 1.8,
+       "unit": "V"
+      },
+      {
+       "name": "v11",
+       "description": "MUX at the end of read 11, of address 11",
+       "value": 1.8,
+       "unit": "V"
+      },
+      {
+       "name": "v12",
+       "description": "MUX at the end of read 12, of address 12",
+       "value": 1.800001,
+       "unit": "V"
+      },
+      {
+       "name": "v13",
+       "description": "MUX at the end of read 13, of address 13",
+       "value": 1.8,
+       "unit": "V"
+      },
+      {
+       "name": "v14",
+       "description": "MUX at the end of read 14, of address 14",
+       "value": 1.8,
+       "unit": "V"
+      },
+      {
+       "name": "v15",
+       "description": "MUX at the end of read 15, of address 15",
+       "value": 1.799999,
+       "unit": "V"
+      },
+      {
+       "name": "v16",
+       "description": "MUX at the end of read 16, of address 0",
+       "value": 1.800001,
+       "unit": "V"
+      },
+      {
+       "name": "t7",
+       "description": "When MUX last switches in read 7, which starts at 48.55 ns",
+       "value": 4.89887e-08,
+       "unit": "s"
+      },
+      {
+       "name": "t8",
+       "description": "When MUX last switches in read 8, which starts at 50.05 ns",
+       "value": 5.024264e-08,
+       "unit": "s"
+      },
+      {
+       "name": "i_scan",
+       "description": "Mean current of VPWR source while loading",
+       "value": -5.754855e-05,
+       "unit": "A"
+      },
+      {
+       "name": "i_read",
+       "description": "Mean current of VPWR source while reading",
+       "value": -2.559383e-05,
+       "unit": "A"
+      }
+     ],
+     "plot": "fddc753d08e5c30c6481",
+     "errors": [],
+     "seconds": 6.3
+    },
+    {
+     "name": "one_cold_8",
+     "status": "ok",
+     "results": {
+      "scan_power_uw": 125.97809400000001,
+      "read_power_uw": 44.235774000000006,
+      "max_delay_ps": 433.3700000000001,
+      "mean_delay_ps": 383.86000000000035,
+      "slowest_read": "7 to 8"
+     },
+     "measurements": [
+      {
+       "name": "v0",
+       "description": "MUX at the end of read 0, of address 0",
+       "value": 1.8,
+       "unit": "V"
+      },
+      {
+       "name": "v1",
+       "description": "MUX at the end of read 1, of address 1",
+       "value": 1.8,
+       "unit": "V"
+      },
+      {
+       "name": "v2",
+       "description": "MUX at the end of read 2, of address 2",
+       "value": 1.8,
+       "unit": "V"
+      },
+      {
+       "name": "v3",
+       "description": "MUX at the end of read 3, of address 3",
+       "value": 1.8,
+       "unit": "V"
+      },
+      {
+       "name": "v4",
+       "description": "MUX at the end of read 4, of address 4",
+       "value": 1.8,
+       "unit": "V"
+      },
+      {
+       "name": "v5",
+       "description": "MUX at the end of read 5, of address 5",
+       "value": 1.8,
+       "unit": "V"
+      },
+      {
+       "name": "v6",
+       "description": "MUX at the end of read 6, of address 6",
+       "value": 1.799999,
+       "unit": "V"
+      },
+      {
+       "name": "v7",
+       "description": "MUX at the end of read 7, of address 7",
+       "value": 1.8,
+       "unit": "V"
+      },
+      {
+       "name": "v8",
+       "description": "MUX at the end of read 8, of address 8",
+       "value": -1.409471e-06,
+       "unit": "V"
+      },
+      {
+       "name": "v9",
+       "description": "MUX at the end of read 9, of address 9",
+       "value": 1.799997,
+       "unit": "V"
+      },
+      {
+       "name": "v10",
+       "description": "MUX at the end of read 10, of address 10",
+       "value": 1.799999,
+       "unit": "V"
+      },
+      {
+       "name": "v11",
+       "description": "MUX at the end of read 11, of address 11",
+       "value": 1.8,
+       "unit": "V"
+      },
+      {
+       "name": "v12",
+       "description": "MUX at the end of read 12, of address 12",
+       "value": 1.8,
+       "unit": "V"
+      },
+      {
+       "name": "v13",
+       "description": "MUX at the end of read 13, of address 13",
+       "value": 1.8,
+       "unit": "V"
+      },
+      {
+       "name": "v14",
+       "description": "MUX at the end of read 14, of address 14",
+       "value": 1.8,
+       "unit": "V"
+      },
+      {
+       "name": "v15",
+       "description": "MUX at the end of read 15, of address 15",
+       "value": 1.8,
+       "unit": "V"
+      },
+      {
+       "name": "v16",
+       "description": "MUX at the end of read 16, of address 0",
+       "value": 1.799999,
+       "unit": "V"
+      },
+      {
+       "name": "t8",
+       "description": "When MUX last switches in read 8, which starts at 50.05 ns",
+       "value": 5.048337e-08,
+       "unit": "s"
+      },
+      {
+       "name": "t9",
+       "description": "When MUX last switches in read 9, which starts at 51.55 ns",
+       "value": 5.188435e-08,
+       "unit": "s"
+      },
+      {
+       "name": "i_scan",
+       "description": "Mean current of VPWR source while loading",
+       "value": -6.998783e-05,
+       "unit": "A"
+      },
+      {
+       "name": "i_read",
+       "description": "Mean current of VPWR source while reading",
+       "value": -2.457543e-05,
+       "unit": "A"
+      }
+     ],
+     "plot": "8b18c15e89f587e91744",
+     "errors": [],
+     "seconds": 7.7
+    },
+    {
+     "name": "one_cold_9",
+     "status": "ok",
+     "results": {
+      "scan_power_uw": 127.70685000000002,
+      "read_power_uw": 45.913986,
+      "max_delay_ps": 439.729999999996,
+      "mean_delay_ps": 381.1999999999962,
+      "slowest_read": "8 to 9"
+     },
+     "measurements": [
+      {
+       "name": "v0",
+       "description": "MUX at the end of read 0, of address 0",
+       "value": 1.8,
+       "unit": "V"
+      },
+      {
+       "name": "v1",
+       "description": "MUX at the end of read 1, of address 1",
+       "value": 1.800004,
+       "unit": "V"
+      },
+      {
+       "name": "v2",
+       "description": "MUX at the end of read 2, of address 2",
+       "value": 1.799998,
+       "unit": "V"
+      },
+      {
+       "name": "v3",
+       "description": "MUX at the end of read 3, of address 3",
+       "value": 1.8,
+       "unit": "V"
+      },
+      {
+       "name": "v4",
+       "description": "MUX at the end of read 4, of address 4",
+       "value": 1.8,
+       "unit": "V"
+      },
+      {
+       "name": "v5",
+       "description": "MUX at the end of read 5, of address 5",
+       "value": 1.8,
+       "unit": "V"
+      },
+      {
+       "name": "v6",
+       "description": "MUX at the end of read 6, of address 6",
+       "value": 1.800001,
+       "unit": "V"
+      },
+      {
+       "name": "v7",
+       "description": "MUX at the end of read 7, of address 7",
+       "value": 1.8,
+       "unit": "V"
+      },
+      {
+       "name": "v8",
+       "description": "MUX at the end of read 8, of address 8",
+       "value": 1.8,
+       "unit": "V"
+      },
+      {
+       "name": "v9",
+       "description": "MUX at the end of read 9, of address 9",
+       "value": -2.421502e-06,
+       "unit": "V"
+      },
+      {
+       "name": "v10",
+       "description": "MUX at the end of read 10, of address 10",
+       "value": 1.8,
+       "unit": "V"
+      },
+      {
+       "name": "v11",
+       "description": "MUX at the end of read 11, of address 11",
+       "value": 1.8,
+       "unit": "V"
+      },
+      {
+       "name": "v12",
+       "description": "MUX at the end of read 12, of address 12",
+       "value": 1.799999,
+       "unit": "V"
+      },
+      {
+       "name": "v13",
+       "description": "MUX at the end of read 13, of address 13",
+       "value": 1.8,
+       "unit": "V"
+      },
+      {
+       "name": "v14",
+       "description": "MUX at the end of read 14, of address 14",
+       "value": 1.800001,
+       "unit": "V"
+      },
+      {
+       "name": "v15",
+       "description": "MUX at the end of read 15, of address 15",
+       "value": 1.8,
+       "unit": "V"
+      },
+      {
+       "name": "v16",
+       "description": "MUX at the end of read 16, of address 0",
+       "value": 1.799998,
+       "unit": "V"
+      },
+      {
+       "name": "t9",
+       "description": "When MUX last switches in read 9, which starts at 51.55 ns",
+       "value": 5.198973e-08,
+       "unit": "s"
+      },
+      {
+       "name": "t10",
+       "description": "When MUX last switches in read 10, which starts at 53.05 ns",
+       "value": 5.337267e-08,
+       "unit": "s"
+      },
+      {
+       "name": "i_scan",
+       "description": "Mean current of VPWR source while loading",
+       "value": -7.094825e-05,
+       "unit": "A"
+      },
+      {
+       "name": "i_read",
+       "description": "Mean current of VPWR source while reading",
+       "value": -2.550777e-05,
+       "unit": "A"
+      }
+     ],
+     "plot": "383288515d1c9e19a76d",
+     "errors": [],
+     "seconds": 7.6
+    },
+    {
+     "name": "one_cold_10",
+     "status": "ok",
+     "results": {
+      "scan_power_uw": 124.15435199999999,
+      "read_power_uw": 44.564472,
+      "max_delay_ps": 441.7600000000012,
+      "mean_delay_ps": 387.5850000000033,
+      "slowest_read": "9 to 10"
+     },
+     "measurements": [
+      {
+       "name": "v0",
+       "description": "MUX at the end of read 0, of address 0",
+       "value": 1.8,
+       "unit": "V"
+      },
+      {
+       "name": "v1",
+       "description": "MUX at the end of read 1, of address 1",
+       "value": 1.8,
+       "unit": "V"
+      },
+      {
+       "name": "v2",
+       "description": "MUX at the end of read 2, of address 2",
+       "value": 1.8,
+       "unit": "V"
+      },
+      {
+       "name": "v3",
+       "description": "MUX at the end of read 3, of address 3",
+       "value": 1.799996,
+       "unit": "V"
+      },
+      {
+       "name": "v4",
+       "description": "MUX at the end of read 4, of address 4",
+       "value": 1.8,
+       "unit": "V"
+      },
+      {
+       "name": "v5",
+       "description": "MUX at the end of read 5, of address 5",
+       "value": 1.8,
+       "unit": "V"
+      },
+      {
+       "name": "v6",
+       "description": "MUX at the end of read 6, of address 6",
+       "value": 1.8,
+       "unit": "V"
+      },
+      {
+       "name": "v7",
+       "description": "MUX at the end of read 7, of address 7",
+       "value": 1.8,
+       "unit": "V"
+      },
+      {
+       "name": "v8",
+       "description": "MUX at the end of read 8, of address 8",
+       "value": 1.8,
+       "unit": "V"
+      },
+      {
+       "name": "v9",
+       "description": "MUX at the end of read 9, of address 9",
+       "value": 1.8,
+       "unit": "V"
+      },
+      {
+       "name": "v10",
+       "description": "MUX at the end of read 10, of address 10",
+       "value": -5.863453e-06,
+       "unit": "V"
+      },
+      {
+       "name": "v11",
+       "description": "MUX at the end of read 11, of address 11",
+       "value": 1.800008,
+       "unit": "V"
+      },
+      {
+       "name": "v12",
+       "description": "MUX at the end of read 12, of address 12",
+       "value": 1.8,
+       "unit": "V"
+      },
+      {
+       "name": "v13",
+       "description": "MUX at the end of read 13, of address 13",
+       "value": 1.8,
+       "unit": "V"
+      },
+      {
+       "name": "v14",
+       "description": "MUX at the end of read 14, of address 14",
+       "value": 1.8,
+       "unit": "V"
+      },
+      {
+       "name": "v15",
+       "description": "MUX at the end of read 15, of address 15",
+       "value": 1.8,
+       "unit": "V"
+      },
+      {
+       "name": "v16",
+       "description": "MUX at the end of read 16, of address 0",
+       "value": 1.799999,
+       "unit": "V"
+      },
+      {
+       "name": "t10",
+       "description": "When MUX last switches in read 10, which starts at 53.05 ns",
+       "value": 5.349176e-08,
+       "unit": "s"
+      },
+      {
+       "name": "t11",
+       "description": "When MUX last switches in read 11, which starts at 54.55 ns",
+       "value": 5.488341e-08,
+       "unit": "s"
+      },
+      {
+       "name": "i_scan",
+       "description": "Mean current of VPWR source while loading",
+       "value": -6.897464e-05,
+       "unit": "A"
+      },
+      {
+       "name": "i_read",
+       "description": "Mean current of VPWR source while reading",
+       "value": -2.475804e-05,
+       "unit": "A"
+      }
+     ],
+     "plot": "87f608c254deb81d1a2d",
+     "errors": [],
+     "seconds": 7.4
+    },
+    {
+     "name": "one_cold_11",
+     "status": "ok",
+     "results": {
+      "scan_power_uw": 122.579316,
+      "read_power_uw": 45.94122,
+      "max_delay_ps": 440.03000000000554,
+      "mean_delay_ps": 367.46500000000185,
+      "slowest_read": "10 to 11"
+     },
+     "measurements": [
+      {
+       "name": "v0",
+       "description": "MUX at the end of read 0, of address 0",
+       "value": 1.8,
+       "unit": "V"
+      },
+      {
+       "name": "v1",
+       "description": "MUX at the end of read 1, of address 1",
+       "value": 1.8,
+       "unit": "V"
+      },
+      {
+       "name": "v2",
+       "description": "MUX at the end of read 2, of address 2",
+       "value": 1.8,
+       "unit": "V"
+      },
+      {
+       "name": "v3",
+       "description": "MUX at the end of read 3, of address 3",
+       "value": 1.800003,
+       "unit": "V"
+      },
+      {
+       "name": "v4",
+       "description": "MUX at the end of read 4, of address 4",
+       "value": 1.8,
+       "unit": "V"
+      },
+      {
+       "name": "v5",
+       "description": "MUX at the end of read 5, of address 5",
+       "value": 1.8,
+       "unit": "V"
+      },
+      {
+       "name": "v6",
+       "description": "MUX at the end of read 6, of address 6",
+       "value": 1.8,
+       "unit": "V"
+      },
+      {
+       "name": "v7",
+       "description": "MUX at the end of read 7, of address 7",
+       "value": 1.8,
+       "unit": "V"
+      },
+      {
+       "name": "v8",
+       "description": "MUX at the end of read 8, of address 8",
+       "value": 1.8,
+       "unit": "V"
+      },
+      {
+       "name": "v9",
+       "description": "MUX at the end of read 9, of address 9",
+       "value": 1.8,
+       "unit": "V"
+      },
+      {
+       "name": "v10",
+       "description": "MUX at the end of read 10, of address 10",
+       "value": 1.800001,
+       "unit": "V"
+      },
+      {
+       "name": "v11",
+       "description": "MUX at the end of read 11, of address 11",
+       "value": 3.943345e-06,
+       "unit": "V"
+      },
+      {
+       "name": "v12",
+       "description": "MUX at the end of read 12, of address 12",
+       "value": 1.799997,
+       "unit": "V"
+      },
+      {
+       "name": "v13",
+       "description": "MUX at the end of read 13, of address 13",
+       "value": 1.8,
+       "unit": "V"
+      },
+      {
+       "name": "v14",
+       "description": "MUX at the end of read 14, of address 14",
+       "value": 1.8,
+       "unit": "V"
+      },
+      {
+       "name": "v15",
+       "description": "MUX at the end of read 15, of address 15",
+       "value": 1.8,
+       "unit": "V"
+      },
+      {
+       "name": "v16",
+       "description": "MUX at the end of read 16, of address 0",
+       "value": 1.8,
+       "unit": "V"
+      },
+      {
+       "name": "t11",
+       "description": "When MUX last switches in read 11, which starts at 54.55 ns",
+       "value": 5.499003e-08,
+       "unit": "s"
+      },
+      {
+       "name": "t12",
+       "description": "When MUX last switches in read 12, which starts at 56.05 ns",
+       "value": 5.63449e-08,
+       "unit": "s"
+      },
+      {
+       "name": "i_scan",
+       "description": "Mean current of VPWR source while loading",
+       "value": -6.809962e-05,
+       "unit": "A"
+      },
+      {
+       "name": "i_read",
+       "description": "Mean current of VPWR source while reading",
+       "value": -2.55229e-05,
+       "unit": "A"
+      }
+     ],
+     "plot": "118d1eccc429da0aec2f",
+     "errors": [],
+     "seconds": 7.4
+    },
+    {
+     "name": "one_cold_12",
+     "status": "ok",
+     "results": {
+      "scan_power_uw": 119.419488,
+      "read_power_uw": 44.365464,
+      "max_delay_ps": 438.56999999999675,
+      "mean_delay_ps": 386.1650000000006,
+      "slowest_read": "11 to 12"
+     },
+     "measurements": [
+      {
+       "name": "v0",
+       "description": "MUX at the end of read 0, of address 0",
+       "value": 1.8,
+       "unit": "V"
+      },
+      {
+       "name": "v1",
+       "description": "MUX at the end of read 1, of address 1",
+       "value": 1.8,
+       "unit": "V"
+      },
+      {
+       "name": "v2",
+       "description": "MUX at the end of read 2, of address 2",
+       "value": 1.8,
+       "unit": "V"
+      },
+      {
+       "name": "v3",
+       "description": "MUX at the end of read 3, of address 3",
+       "value": 1.8,
+       "unit": "V"
+      },
+      {
+       "name": "v4",
+       "description": "MUX at the end of read 4, of address 4",
+       "value": 1.799999,
+       "unit": "V"
+      },
+      {
+       "name": "v5",
+       "description": "MUX at the end of read 5, of address 5",
+       "value": 1.799996,
+       "unit": "V"
+      },
+      {
+       "name": "v6",
+       "description": "MUX at the end of read 6, of address 6",
+       "value": 1.8,
+       "unit": "V"
+      },
+      {
+       "name": "v7",
+       "description": "MUX at the end of read 7, of address 7",
+       "value": 1.8,
+       "unit": "V"
+      },
+      {
+       "name": "v8",
+       "description": "MUX at the end of read 8, of address 8",
+       "value": 1.799998,
+       "unit": "V"
+      },
+      {
+       "name": "v9",
+       "description": "MUX at the end of read 9, of address 9",
+       "value": 1.8,
+       "unit": "V"
+      },
+      {
+       "name": "v10",
+       "description": "MUX at the end of read 10, of address 10",
+       "value": 1.8,
+       "unit": "V"
+      },
+      {
+       "name": "v11",
+       "description": "MUX at the end of read 11, of address 11",
+       "value": 1.8,
+       "unit": "V"
+      },
+      {
+       "name": "v12",
+       "description": "MUX at the end of read 12, of address 12",
+       "value": -1.127016e-06,
+       "unit": "V"
+      },
+      {
+       "name": "v13",
+       "description": "MUX at the end of read 13, of address 13",
+       "value": 1.799988,
+       "unit": "V"
+      },
+      {
+       "name": "v14",
+       "description": "MUX at the end of read 14, of address 14",
+       "value": 1.799999,
+       "unit": "V"
+      },
+      {
+       "name": "v15",
+       "description": "MUX at the end of read 15, of address 15",
+       "value": 1.8,
+       "unit": "V"
+      },
+      {
+       "name": "v16",
+       "description": "MUX at the end of read 16, of address 0",
+       "value": 1.8,
+       "unit": "V"
+      },
+      {
+       "name": "t12",
+       "description": "When MUX last switches in read 12, which starts at 56.05 ns",
+       "value": 5.648857e-08,
+       "unit": "s"
+      },
+      {
+       "name": "t13",
+       "description": "When MUX last switches in read 13, which starts at 57.55 ns",
+       "value": 5.788376e-08,
+       "unit": "s"
+      },
+      {
+       "name": "i_scan",
+       "description": "Mean current of VPWR source while loading",
+       "value": -6.634416e-05,
+       "unit": "A"
+      },
+      {
+       "name": "i_read",
+       "description": "Mean current of VPWR source while reading",
+       "value": -2.464748e-05,
+       "unit": "A"
+      }
+     ],
+     "plot": "de8cef9fa9471ca49cbf",
+     "errors": [],
+     "seconds": 7.3
+    },
+    {
+     "name": "one_cold_13",
+     "status": "ok",
+     "results": {
+      "scan_power_uw": 121.08591,
+      "read_power_uw": 45.929826,
+      "max_delay_ps": 438.93000000000563,
+      "mean_delay_ps": 379.90000000000197,
+      "slowest_read": "12 to 13"
+     },
+     "measurements": [
+      {
+       "name": "v0",
+       "description": "MUX at the end of read 0, of address 0",
+       "value": 1.8,
+       "unit": "V"
+      },
+      {
+       "name": "v1",
+       "description": "MUX at the end of read 1, of address 1",
+       "value": 1.8,
+       "unit": "V"
+      },
+      {
+       "name": "v2",
+       "description": "MUX at the end of read 2, of address 2",
+       "value": 1.8,
+       "unit": "V"
+      },
+      {
+       "name": "v3",
+       "description": "MUX at the end of read 3, of address 3",
+       "value": 1.8,
+       "unit": "V"
+      },
+      {
+       "name": "v4",
+       "description": "MUX at the end of read 4, of address 4",
+       "value": 1.8,
+       "unit": "V"
+      },
+      {
+       "name": "v5",
+       "description": "MUX at the end of read 5, of address 5",
+       "value": 1.799995,
+       "unit": "V"
+      },
+      {
+       "name": "v6",
+       "description": "MUX at the end of read 6, of address 6",
+       "value": 1.799999,
+       "unit": "V"
+      },
+      {
+       "name": "v7",
+       "description": "MUX at the end of read 7, of address 7",
+       "value": 1.8,
+       "unit": "V"
+      },
+      {
+       "name": "v8",
+       "description": "MUX at the end of read 8, of address 8",
+       "value": 1.8,
+       "unit": "V"
+      },
+      {
+       "name": "v9",
+       "description": "MUX at the end of read 9, of address 9",
+       "value": 1.8,
+       "unit": "V"
+      },
+      {
+       "name": "v10",
+       "description": "MUX at the end of read 10, of address 10",
+       "value": 1.8,
+       "unit": "V"
+      },
+      {
+       "name": "v11",
+       "description": "MUX at the end of read 11, of address 11",
+       "value": 1.8,
+       "unit": "V"
+      },
+      {
+       "name": "v12",
+       "description": "MUX at the end of read 12, of address 12",
+       "value": 1.799999,
+       "unit": "V"
+      },
+      {
+       "name": "v13",
+       "description": "MUX at the end of read 13, of address 13",
+       "value": -1.026488e-06,
+       "unit": "V"
+      },
+      {
+       "name": "v14",
+       "description": "MUX at the end of read 14, of address 14",
+       "value": 1.799989,
+       "unit": "V"
+      },
+      {
+       "name": "v15",
+       "description": "MUX at the end of read 15, of address 15",
+       "value": 1.8,
+       "unit": "V"
+      },
+      {
+       "name": "v16",
+       "description": "MUX at the end of read 16, of address 0",
+       "value": 1.799998,
+       "unit": "V"
+      },
+      {
+       "name": "t13",
+       "description": "When MUX last switches in read 13, which starts at 57.55 ns",
+       "value": 5.798893e-08,
+       "unit": "s"
+      },
+      {
+       "name": "t14",
+       "description": "When MUX last switches in read 14, which starts at 59.05 ns",
+       "value": 5.937087e-08,
+       "unit": "s"
+      },
+      {
+       "name": "i_scan",
+       "description": "Mean current of VPWR source while loading",
+       "value": -6.726995e-05,
+       "unit": "A"
+      },
+      {
+       "name": "i_read",
+       "description": "Mean current of VPWR source while reading",
+       "value": -2.551657e-05,
+       "unit": "A"
+      }
+     ],
+     "plot": "0656facc16dd6225f997",
+     "errors": [],
+     "seconds": 7.1
+    },
+    {
+     "name": "one_cold_14",
+     "status": "ok",
+     "results": {
+      "scan_power_uw": 117.71130600000001,
+      "read_power_uw": 44.529408000000004,
+      "max_delay_ps": 441.3999999999989,
+      "mean_delay_ps": 387.225000000001,
+      "slowest_read": "13 to 14"
+     },
+     "measurements": [
+      {
+       "name": "v0",
+       "description": "MUX at the end of read 0, of address 0",
+       "value": 1.8,
+       "unit": "V"
+      },
+      {
+       "name": "v1",
+       "description": "MUX at the end of read 1, of address 1",
+       "value": 1.8,
+       "unit": "V"
+      },
+      {
+       "name": "v2",
+       "description": "MUX at the end of read 2, of address 2",
+       "value": 1.8,
+       "unit": "V"
+      },
+      {
+       "name": "v3",
+       "description": "MUX at the end of read 3, of address 3",
+       "value": 1.8,
+       "unit": "V"
+      },
+      {
+       "name": "v4",
+       "description": "MUX at the end of read 4, of address 4",
+       "value": 1.8,
+       "unit": "V"
+      },
+      {
+       "name": "v5",
+       "description": "MUX at the end of read 5, of address 5",
+       "value": 1.8,
+       "unit": "V"
+      },
+      {
+       "name": "v6",
+       "description": "MUX at the end of read 6, of address 6",
+       "value": 1.799998,
+       "unit": "V"
+      },
+      {
+       "name": "v7",
+       "description": "MUX at the end of read 7, of address 7",
+       "value": 1.799996,
+       "unit": "V"
+      },
+      {
+       "name": "v8",
+       "description": "MUX at the end of read 8, of address 8",
+       "value": 1.800001,
+       "unit": "V"
+      },
+      {
+       "name": "v9",
+       "description": "MUX at the end of read 9, of address 9",
+       "value": 1.8,
+       "unit": "V"
+      },
+      {
+       "name": "v10",
+       "description": "MUX at the end of read 10, of address 10",
+       "value": 1.8,
+       "unit": "V"
+      },
+      {
+       "name": "v11",
+       "description": "MUX at the end of read 11, of address 11",
+       "value": 1.8,
+       "unit": "V"
+      },
+      {
+       "name": "v12",
+       "description": "MUX at the end of read 12, of address 12",
+       "value": 1.8,
+       "unit": "V"
+      },
+      {
+       "name": "v13",
+       "description": "MUX at the end of read 13, of address 13",
+       "value": 1.8,
+       "unit": "V"
+      },
+      {
+       "name": "v14",
+       "description": "MUX at the end of read 14, of address 14",
+       "value": -6.288754e-06,
+       "unit": "V"
+      },
+      {
+       "name": "v15",
+       "description": "MUX at the end of read 15, of address 15",
+       "value": 1.799993,
+       "unit": "V"
+      },
+      {
+       "name": "v16",
+       "description": "MUX at the end of read 16, of address 0",
+       "value": 1.799999,
+       "unit": "V"
+      },
+      {
+       "name": "t14",
+       "description": "When MUX last switches in read 14, which starts at 59.05 ns",
+       "value": 5.94914e-08,
+       "unit": "s"
+      },
+      {
+       "name": "t15",
+       "description": "When MUX last switches in read 15, which starts at 60.55 ns",
+       "value": 6.088305e-08,
+       "unit": "s"
+      },
+      {
+       "name": "i_scan",
+       "description": "Mean current of VPWR source while loading",
+       "value": -6.539517e-05,
+       "unit": "A"
+      },
+      {
+       "name": "i_read",
+       "description": "Mean current of VPWR source while reading",
+       "value": -2.473856e-05,
+       "unit": "A"
+      }
+     ],
+     "plot": "ffbf5b8a8180bbe17175",
+     "errors": [],
+     "seconds": 7.2
+    },
+    {
+     "name": "one_cold_15",
+     "status": "ok",
+     "results": {
+      "scan_power_uw": 116.13517199999998,
+      "read_power_uw": 46.035522,
+      "max_delay_ps": 438.5999999999997,
+      "mean_delay_ps": 339.61999999999966,
+      "slowest_read": "14 to 15"
+     },
+     "measurements": [
+      {
+       "name": "v0",
+       "description": "MUX at the end of read 0, of address 0",
+       "value": 1.8,
+       "unit": "V"
+      },
+      {
+       "name": "v1",
+       "description": "MUX at the end of read 1, of address 1",
+       "value": 1.8,
+       "unit": "V"
+      },
+      {
+       "name": "v2",
+       "description": "MUX at the end of read 2, of address 2",
+       "value": 1.8,
+       "unit": "V"
+      },
+      {
+       "name": "v3",
+       "description": "MUX at the end of read 3, of address 3",
+       "value": 1.8,
+       "unit": "V"
+      },
+      {
+       "name": "v4",
+       "description": "MUX at the end of read 4, of address 4",
+       "value": 1.800001,
+       "unit": "V"
+      },
+      {
+       "name": "v5",
+       "description": "MUX at the end of read 5, of address 5",
+       "value": 1.8,
+       "unit": "V"
+      },
+      {
+       "name": "v6",
+       "description": "MUX at the end of read 6, of address 6",
+       "value": 1.8,
+       "unit": "V"
+      },
+      {
+       "name": "v7",
+       "description": "MUX at the end of read 7, of address 7",
+       "value": 1.800002,
+       "unit": "V"
+      },
+      {
+       "name": "v8",
+       "description": "MUX at the end of read 8, of address 8",
+       "value": 1.8,
+       "unit": "V"
+      },
+      {
+       "name": "v9",
+       "description": "MUX at the end of read 9, of address 9",
+       "value": 1.8,
+       "unit": "V"
+      },
+      {
+       "name": "v10",
+       "description": "MUX at the end of read 10, of address 10",
+       "value": 1.8,
+       "unit": "V"
+      },
+      {
+       "name": "v11",
+       "description": "MUX at the end of read 11, of address 11",
+       "value": 1.8,
+       "unit": "V"
+      },
+      {
+       "name": "v12",
+       "description": "MUX at the end of read 12, of address 12",
+       "value": 1.799998,
+       "unit": "V"
+      },
+      {
+       "name": "v13",
+       "description": "MUX at the end of read 13, of address 13",
+       "value": 1.8,
+       "unit": "V"
+      },
+      {
+       "name": "v14",
+       "description": "MUX at the end of read 14, of address 14",
+       "value": 1.799999,
+       "unit": "V"
+      },
+      {
+       "name": "v15",
+       "description": "MUX at the end of read 15, of address 15",
+       "value": -8.753246e-07,
+       "unit": "V"
+      },
+      {
+       "name": "v16",
+       "description": "MUX at the end of read 16, of address 0",
+       "value": 1.800003,
+       "unit": "V"
+      },
+      {
+       "name": "t15",
+       "description": "When MUX last switches in read 15, which starts at 60.55 ns",
+       "value": 6.09886e-08,
+       "unit": "s"
+      },
+      {
+       "name": "t16",
+       "description": "When MUX last switches in read 16, which starts at 62.05 ns",
+       "value": 6.229064e-08,
+       "unit": "s"
+      },
+      {
+       "name": "i_scan",
+       "description": "Mean current of VPWR source while loading",
+       "value": -6.451954e-05,
+       "unit": "A"
+      },
+      {
+       "name": "i_read",
+       "description": "Mean current of VPWR source while reading",
+       "value": -2.557529e-05,
+       "unit": "A"
+      }
+     ],
+     "plot": "2cb72b83221d9c90ae68",
+     "errors": [],
+     "seconds": 6.5
+    }
+   ]
+  }
+ ]
+}
